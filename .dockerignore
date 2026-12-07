@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+media-data
+run-logs
+*.tsbuildinfo
+test-results
+.local-admin.txt
+docker-dist
+NOTES-build.md

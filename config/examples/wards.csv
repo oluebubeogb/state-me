@@ -1,0 +1,33 @@
+code,name,parent_code,lat,lng
+NFD-01,Northfield Riverside,NFD,9.5116,8.0271
+NFD-02,Northfield Station,NFD,9.6004,7.8878
+NFD-03,Northfield Old Town,NFD,9.7275,7.9685
+NFD-04,Northfield Junction,NFD,9.5346,7.8583
+RVB-01,Riverbend Riverside,RVB,9.0743,8.3494
+RVB-02,Riverbend Market,RVB,9.2507,8.4678
+RVB-03,Riverbend Farm Settlement,RVB,9.1291,8.5352
+RVB-04,Riverbend Valley,RVB,9.0694,8.4604
+HLC-01,Hillcrest Market,HLC,9.4494,7.3746
+HLC-02,Hillcrest Valley,HLC,9.5029,7.4433
+HLC-03,Hillcrest New Layout,HLC,9.321,7.4194
+HLC-04,Hillcrest Riverside,HLC,9.502,7.5566
+LKS-01,Lakeside Station,LKS,8.7957,7.756
+LKS-02,Lakeside Market,LKS,8.8286,7.8359
+LKS-03,Lakeside Junction,LKS,8.8496,7.909
+LKS-04,Lakeside Farm Settlement,LKS,8.7562,7.7501
+EGT-01,Eastgate Market,EGT,9.1398,8.8774
+EGT-02,Eastgate Riverside,EGT,9.1337,8.9683
+EGT-03,Eastgate Central,EGT,8.9935,8.9289
+EGT-04,Eastgate New Layout,EGT,9.0604,8.7365
+WMR-01,Westmoor Station,WMR,8.73,7.3006
+WMR-02,Westmoor Riverside,WMR,8.7964,7.3576
+WMR-03,Westmoor Hilltop,WMR,8.6671,7.2422
+WMR-04,Westmoor Valley,WMR,8.6193,7.2045
+GRV-01,Greenvale Central,GRV,9.8844,8.4603
+GRV-02,Greenvale New Layout,GRV,9.8341,8.4126
+GRV-03,Greenvale Riverside,GRV,9.7504,8.2981
+GRV-04,Greenvale Old Town,GRV,9.9284,8.4953
+STB-01,Stonebridge Market,STB,8.6668,8.0268
+STB-02,Stonebridge Farm Settlement,STB,8.4922,8.0806
+STB-03,Stonebridge Station,STB,8.647,8.081
+STB-04,Stonebridge Hilltop,STB,8.5761,8.1662

@@ -1,0 +1,927 @@
+{
+  "profile": {
+    "name": "Demo State",
+    "shortName": "Demo",
+    "officialName": "Demo State Government",
+    "country": "Federal Republic of Demoland",
+    "tagline": "Tracking every budget line, project and result, in the open.",
+    "executiveTitle": "Governor",
+    "meUnitName": "Directorate of Monitoring and Evaluation",
+    "contactEmail": "me@demo-state.example",
+    "contactPhone": "+000 000 0000",
+    "primaryColor": "#1F6F5C",
+    "accentColor": "#E0A526",
+    "logo": "demo-logo.svg",
+    "currency": {
+      "code": "DMC",
+      "symbol": "D$",
+      "locale": "en-GB",
+      "name": "Demo credit"
+    },
+    "timezone": "Etc/GMT-1",
+    "mapCenter": {
+      "lat": 9.2,
+      "lng": 8.0,
+      "zoom": 8
+    },
+    "fiscalYearStartMonth": 1,
+    "fiscalYears": [
+      {
+        "label": "2025",
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "published": true
+      },
+      {
+        "label": "2026",
+        "start": "2026-01-01",
+        "end": "2026-12-31",
+        "current": true,
+        "published": true
+      }
+    ],
+    "planTitle": "Demo State Development Plan 2025-2030"
+  },
+  "areaLevels": [
+    {
+      "key": "lga",
+      "label": "LGA",
+      "plural": "LGAs"
+    },
+    {
+      "key": "ward",
+      "label": "Ward",
+      "plural": "Wards"
+    },
+    {
+      "key": "community",
+      "label": "Community",
+      "plural": "Communities"
+    }
+  ],
+  "areas": [
+    {
+      "code": "NFD",
+      "name": "Northfield",
+      "lat": 9.62,
+      "lng": 7.95,
+      "children": [
+        {
+          "code": "NFD-01",
+          "name": "Northfield Riverside",
+          "lat": 9.5116,
+          "lng": 8.0271,
+          "children": [
+            {
+              "code": "NFD-01-1",
+              "name": "Esan",
+              "lat": 9.5166,
+              "lng": 8.0517
+            },
+            {
+              "code": "NFD-01-2",
+              "name": "Kemi",
+              "lat": 9.4945,
+              "lng": 8.0023
+            }
+          ]
+        },
+        {
+          "code": "NFD-02",
+          "name": "Northfield Station",
+          "lat": 9.6004,
+          "lng": 7.8878,
+          "children": [
+            {
+              "code": "NFD-02-1",
+              "name": "Udo",
+              "lat": 9.62,
+              "lng": 7.8652
+            },
+            {
+              "code": "NFD-02-2",
+              "name": "Akato",
+              "lat": 9.5838,
+              "lng": 7.8954
+            }
+          ]
+        },
+        {
+          "code": "NFD-03",
+          "name": "Northfield Old Town",
+          "lat": 9.7275,
+          "lng": 7.9685,
+          "children": [
+            {
+              "code": "NFD-03-1",
+              "name": "Tunga",
+              "lat": 9.7561,
+              "lng": 7.9413
+            },
+            {
+              "code": "NFD-03-2",
+              "name": "Akato",
+              "lat": 9.749,
+              "lng": 7.9559
+            }
+          ]
+        },
+        {
+          "code": "NFD-04",
+          "name": "Northfield Junction",
+          "lat": 9.5346,
+          "lng": 7.8583,
+          "children": [
+            {
+              "code": "NFD-04-1",
+              "name": "Oru",
+              "lat": 9.5536,
+              "lng": 7.8391
+            },
+            {
+              "code": "NFD-04-2",
+              "name": "Nadi",
+              "lat": 9.5395,
+              "lng": 7.8666
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "RVB",
+      "name": "Riverbend",
+      "lat": 9.18,
+      "lng": 8.42,
+      "children": [
+        {
+          "code": "RVB-01",
+          "name": "Riverbend Riverside",
+          "lat": 9.0743,
+          "lng": 8.3494,
+          "children": [
+            {
+              "code": "RVB-01-1",
+              "name": "Udo",
+              "lat": 9.0631,
+              "lng": 8.3545
+            },
+            {
+              "code": "RVB-01-2",
+              "name": "Tunga",
+              "lat": 9.0715,
+              "lng": 8.3374
+            }
+          ]
+        },
+        {
+          "code": "RVB-02",
+          "name": "Riverbend Market",
+          "lat": 9.2507,
+          "lng": 8.4678,
+          "children": [
+            {
+              "code": "RVB-02-1",
+              "name": "Moro",
+              "lat": 9.2552,
+              "lng": 8.4693
+            },
+            {
+              "code": "RVB-02-2",
+              "name": "Bemari",
+              "lat": 9.2732,
+              "lng": 8.4816
+            }
+          ]
+        },
+        {
+          "code": "RVB-03",
+          "name": "Riverbend Farm Settlement",
+          "lat": 9.1291,
+          "lng": 8.5352,
+          "children": [
+            {
+              "code": "RVB-03-1",
+              "name": "Esan",
+              "lat": 9.1242,
+              "lng": 8.5506
+            },
+            {
+              "code": "RVB-03-2",
+              "name": "Nadi",
+              "lat": 9.1082,
+              "lng": 8.5345
+            }
+          ]
+        },
+        {
+          "code": "RVB-04",
+          "name": "Riverbend Valley",
+          "lat": 9.0694,
+          "lng": 8.4604,
+          "children": [
+            {
+              "code": "RVB-04-1",
+              "name": "Pemba",
+              "lat": 9.0811,
+              "lng": 8.4661
+            },
+            {
+              "code": "RVB-04-2",
+              "name": "Kemi",
+              "lat": 9.0742,
+              "lng": 8.4578
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HLC",
+      "name": "Hillcrest",
+      "lat": 9.41,
+      "lng": 7.48,
+      "children": [
+        {
+          "code": "HLC-01",
+          "name": "Hillcrest Market",
+          "lat": 9.4494,
+          "lng": 7.3746,
+          "children": [
+            {
+              "code": "HLC-01-1",
+              "name": "Oru",
+              "lat": 9.4541,
+              "lng": 7.3855
+            },
+            {
+              "code": "HLC-01-2",
+              "name": "Pemba",
+              "lat": 9.4461,
+              "lng": 7.3876
+            }
+          ]
+        },
+        {
+          "code": "HLC-02",
+          "name": "Hillcrest Valley",
+          "lat": 9.5029,
+          "lng": 7.4433,
+          "children": [
+            {
+              "code": "HLC-02-1",
+              "name": "Wari",
+              "lat": 9.483,
+              "lng": 7.4203
+            },
+            {
+              "code": "HLC-02-2",
+              "name": "Kemi",
+              "lat": 9.4764,
+              "lng": 7.4594
+            }
+          ]
+        },
+        {
+          "code": "HLC-03",
+          "name": "Hillcrest New Layout",
+          "lat": 9.321,
+          "lng": 7.4194,
+          "children": [
+            {
+              "code": "HLC-03-1",
+              "name": "Tunga",
+              "lat": 9.3433,
+              "lng": 7.3942
+            },
+            {
+              "code": "HLC-03-2",
+              "name": "Wari",
+              "lat": 9.318,
+              "lng": 7.4224
+            }
+          ]
+        },
+        {
+          "code": "HLC-04",
+          "name": "Hillcrest Riverside",
+          "lat": 9.502,
+          "lng": 7.5566,
+          "children": [
+            {
+              "code": "HLC-04-1",
+              "name": "Nadi",
+              "lat": 9.4969,
+              "lng": 7.5481
+            },
+            {
+              "code": "HLC-04-2",
+              "name": "Sabo",
+              "lat": 9.5251,
+              "lng": 7.5841
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LKS",
+      "name": "Lakeside",
+      "lat": 8.86,
+      "lng": 7.82,
+      "children": [
+        {
+          "code": "LKS-01",
+          "name": "Lakeside Station",
+          "lat": 8.7957,
+          "lng": 7.756,
+          "children": [
+            {
+              "code": "LKS-01-1",
+              "name": "Yala",
+              "lat": 8.801,
+              "lng": 7.7418
+            },
+            {
+              "code": "LKS-01-2",
+              "name": "Udo",
+              "lat": 8.7659,
+              "lng": 7.7511
+            }
+          ]
+        },
+        {
+          "code": "LKS-02",
+          "name": "Lakeside Market",
+          "lat": 8.8286,
+          "lng": 7.8359,
+          "children": [
+            {
+              "code": "LKS-02-1",
+              "name": "Garu",
+              "lat": 8.8502,
+              "lng": 7.8629
+            },
+            {
+              "code": "LKS-02-2",
+              "name": "Sabo",
+              "lat": 8.8379,
+              "lng": 7.8503
+            }
+          ]
+        },
+        {
+          "code": "LKS-03",
+          "name": "Lakeside Junction",
+          "lat": 8.8496,
+          "lng": 7.909,
+          "children": [
+            {
+              "code": "LKS-03-1",
+              "name": "Tunga",
+              "lat": 8.8435,
+              "lng": 7.8852
+            },
+            {
+              "code": "LKS-03-2",
+              "name": "Lafo",
+              "lat": 8.8577,
+              "lng": 7.8827
+            }
+          ]
+        },
+        {
+          "code": "LKS-04",
+          "name": "Lakeside Farm Settlement",
+          "lat": 8.7562,
+          "lng": 7.7501,
+          "children": [
+            {
+              "code": "LKS-04-1",
+              "name": "Kemi",
+              "lat": 8.7466,
+              "lng": 7.7233
+            },
+            {
+              "code": "LKS-04-2",
+              "name": "Bemari",
+              "lat": 8.7262,
+              "lng": 7.7292
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EGT",
+      "name": "Eastgate",
+      "lat": 9.05,
+      "lng": 8.85,
+      "children": [
+        {
+          "code": "EGT-01",
+          "name": "Eastgate Market",
+          "lat": 9.1398,
+          "lng": 8.8774,
+          "children": [
+            {
+              "code": "EGT-01-1",
+              "name": "Garu",
+              "lat": 9.1249,
+              "lng": 8.8682
+            },
+            {
+              "code": "EGT-01-2",
+              "name": "Pemba",
+              "lat": 9.1316,
+              "lng": 8.8548
+            }
+          ]
+        },
+        {
+          "code": "EGT-02",
+          "name": "Eastgate Riverside",
+          "lat": 9.1337,
+          "lng": 8.9683,
+          "children": [
+            {
+              "code": "EGT-02-1",
+              "name": "Wari",
+              "lat": 9.1327,
+              "lng": 8.9435
+            },
+            {
+              "code": "EGT-02-2",
+              "name": "Moro",
+              "lat": 9.1098,
+              "lng": 8.9589
+            }
+          ]
+        },
+        {
+          "code": "EGT-03",
+          "name": "Eastgate Central",
+          "lat": 8.9935,
+          "lng": 8.9289,
+          "children": [
+            {
+              "code": "EGT-03-1",
+              "name": "Kemi",
+              "lat": 8.9649,
+              "lng": 8.956
+            },
+            {
+              "code": "EGT-03-2",
+              "name": "Nadi",
+              "lat": 8.9952,
+              "lng": 8.9077
+            }
+          ]
+        },
+        {
+          "code": "EGT-04",
+          "name": "Eastgate New Layout",
+          "lat": 9.0604,
+          "lng": 8.7365,
+          "children": [
+            {
+              "code": "EGT-04-1",
+              "name": "Oru",
+              "lat": 9.0822,
+              "lng": 8.7483
+            },
+            {
+              "code": "EGT-04-2",
+              "name": "Pemba",
+              "lat": 9.0461,
+              "lng": 8.7285
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "WMR",
+      "name": "Westmoor",
+      "lat": 8.72,
+      "lng": 7.3,
+      "children": [
+        {
+          "code": "WMR-01",
+          "name": "Westmoor Station",
+          "lat": 8.73,
+          "lng": 7.3006,
+          "children": [
+            {
+              "code": "WMR-01-1",
+              "name": "Moro",
+              "lat": 8.7487,
+              "lng": 7.3297
+            },
+            {
+              "code": "WMR-01-2",
+              "name": "Oru",
+              "lat": 8.7512,
+              "lng": 7.319
+            }
+          ]
+        },
+        {
+          "code": "WMR-02",
+          "name": "Westmoor Riverside",
+          "lat": 8.7964,
+          "lng": 7.3576,
+          "children": [
+            {
+              "code": "WMR-02-1",
+              "name": "Moro",
+              "lat": 8.7975,
+              "lng": 7.3489
+            },
+            {
+              "code": "WMR-02-2",
+              "name": "Esan",
+              "lat": 8.7681,
+              "lng": 7.3293
+            }
+          ]
+        },
+        {
+          "code": "WMR-03",
+          "name": "Westmoor Hilltop",
+          "lat": 8.6671,
+          "lng": 7.2422,
+          "children": [
+            {
+              "code": "WMR-03-1",
+              "name": "Sabo",
+              "lat": 8.6856,
+              "lng": 7.2556
+            },
+            {
+              "code": "WMR-03-2",
+              "name": "Moro",
+              "lat": 8.6581,
+              "lng": 7.2707
+            }
+          ]
+        },
+        {
+          "code": "WMR-04",
+          "name": "Westmoor Valley",
+          "lat": 8.6193,
+          "lng": 7.2045,
+          "children": [
+            {
+              "code": "WMR-04-1",
+              "name": "Yala",
+              "lat": 8.6096,
+              "lng": 7.2035
+            },
+            {
+              "code": "WMR-04-2",
+              "name": "Esan",
+              "lat": 8.6484,
+              "lng": 7.2111
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GRV",
+      "name": "Greenvale",
+      "lat": 9.85,
+      "lng": 8.38,
+      "children": [
+        {
+          "code": "GRV-01",
+          "name": "Greenvale Central",
+          "lat": 9.8844,
+          "lng": 8.4603,
+          "children": [
+            {
+              "code": "GRV-01-1",
+              "name": "Esan",
+              "lat": 9.8777,
+              "lng": 8.473
+            },
+            {
+              "code": "GRV-01-2",
+              "name": "Wari",
+              "lat": 9.8664,
+              "lng": 8.4836
+            }
+          ]
+        },
+        {
+          "code": "GRV-02",
+          "name": "Greenvale New Layout",
+          "lat": 9.8341,
+          "lng": 8.4126,
+          "children": [
+            {
+              "code": "GRV-02-1",
+              "name": "Dulo",
+              "lat": 9.8609,
+              "lng": 8.4259
+            },
+            {
+              "code": "GRV-02-2",
+              "name": "Tunga",
+              "lat": 9.8319,
+              "lng": 8.4272
+            }
+          ]
+        },
+        {
+          "code": "GRV-03",
+          "name": "Greenvale Riverside",
+          "lat": 9.7504,
+          "lng": 8.2981,
+          "children": [
+            {
+              "code": "GRV-03-1",
+              "name": "Garu",
+              "lat": 9.7295,
+              "lng": 8.3224
+            },
+            {
+              "code": "GRV-03-2",
+              "name": "Akato",
+              "lat": 9.7688,
+              "lng": 8.2769
+            }
+          ]
+        },
+        {
+          "code": "GRV-04",
+          "name": "Greenvale Old Town",
+          "lat": 9.9284,
+          "lng": 8.4953,
+          "children": [
+            {
+              "code": "GRV-04-1",
+              "name": "Sabo",
+              "lat": 9.9313,
+              "lng": 8.4732
+            },
+            {
+              "code": "GRV-04-2",
+              "name": "Dulo",
+              "lat": 9.8993,
+              "lng": 8.5236
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "STB",
+      "name": "Stonebridge",
+      "lat": 8.55,
+      "lng": 8.1,
+      "children": [
+        {
+          "code": "STB-01",
+          "name": "Stonebridge Market",
+          "lat": 8.6668,
+          "lng": 8.0268,
+          "children": [
+            {
+              "code": "STB-01-1",
+              "name": "Lafo",
+              "lat": 8.6519,
+              "lng": 8.0144
+            },
+            {
+              "code": "STB-01-2",
+              "name": "Akato",
+              "lat": 8.6512,
+              "lng": 8.032
+            }
+          ]
+        },
+        {
+          "code": "STB-02",
+          "name": "Stonebridge Farm Settlement",
+          "lat": 8.4922,
+          "lng": 8.0806,
+          "children": [
+            {
+              "code": "STB-02-1",
+              "name": "Garu",
+              "lat": 8.5168,
+              "lng": 8.0718
+            },
+            {
+              "code": "STB-02-2",
+              "name": "Akato",
+              "lat": 8.4897,
+              "lng": 8.0856
+            }
+          ]
+        },
+        {
+          "code": "STB-03",
+          "name": "Stonebridge Station",
+          "lat": 8.647,
+          "lng": 8.081,
+          "children": [
+            {
+              "code": "STB-03-1",
+              "name": "Garu",
+              "lat": 8.6261,
+              "lng": 8.0816
+            },
+            {
+              "code": "STB-03-2",
+              "name": "Nadi",
+              "lat": 8.6694,
+              "lng": 8.0976
+            }
+          ]
+        },
+        {
+          "code": "STB-04",
+          "name": "Stonebridge Hilltop",
+          "lat": 8.5761,
+          "lng": 8.1662,
+          "children": [
+            {
+              "code": "STB-04-1",
+              "name": "Garu",
+              "lat": 8.5546,
+              "lng": 8.1733
+            },
+            {
+              "code": "STB-04-2",
+              "name": "Dulo",
+              "lat": 8.5533,
+              "lng": 8.1399
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "code": "INF",
+      "name": "Infrastructure"
+    },
+    {
+      "code": "HLT",
+      "name": "Health"
+    },
+    {
+      "code": "EDU",
+      "name": "Education"
+    },
+    {
+      "code": "AGR",
+      "name": "Agriculture"
+    },
+    {
+      "code": "WAS",
+      "name": "Water and Sanitation"
+    },
+    {
+      "code": "GOV",
+      "name": "Governance"
+    },
+    {
+      "code": "ENV",
+      "name": "Environment"
+    },
+    {
+      "code": "SOC",
+      "name": "Social Protection"
+    }
+  ],
+  "mdas": [
+    {
+      "code": "MWI",
+      "name": "Ministry of Works and Infrastructure",
+      "shortName": "Works",
+      "kind": "ministry",
+      "sector": "INF"
+    },
+    {
+      "code": "MOH",
+      "name": "Ministry of Health",
+      "shortName": "Health",
+      "kind": "ministry",
+      "sector": "HLT"
+    },
+    {
+      "code": "PHC",
+      "name": "Primary Healthcare Development Agency",
+      "shortName": "PHC Agency",
+      "kind": "agency",
+      "sector": "HLT"
+    },
+    {
+      "code": "MOE",
+      "name": "Ministry of Education",
+      "shortName": "Education",
+      "kind": "ministry",
+      "sector": "EDU"
+    },
+    {
+      "code": "UBE",
+      "name": "Universal Basic Education Board",
+      "shortName": "Basic Education Board",
+      "kind": "agency",
+      "sector": "EDU"
+    },
+    {
+      "code": "MAR",
+      "name": "Ministry of Agriculture and Rural Development",
+      "shortName": "Agriculture",
+      "kind": "ministry",
+      "sector": "AGR"
+    },
+    {
+      "code": "MWR",
+      "name": "Ministry of Water Resources",
+      "shortName": "Water Resources",
+      "kind": "ministry",
+      "sector": "WAS"
+    },
+    {
+      "code": "MFB",
+      "name": "Ministry of Finance, Budget and Economic Planning",
+      "shortName": "Finance & Planning",
+      "kind": "ministry",
+      "sector": "GOV"
+    },
+    {
+      "code": "MEN",
+      "name": "Ministry of Environment",
+      "shortName": "Environment",
+      "kind": "ministry",
+      "sector": "ENV"
+    },
+    {
+      "code": "MWS",
+      "name": "Ministry of Women Affairs and Social Development",
+      "shortName": "Women & Social Dev.",
+      "kind": "ministry",
+      "sector": "SOC"
+    },
+    {
+      "code": "RAA",
+      "name": "Rural Access Roads Agency",
+      "shortName": "Rural Roads Agency",
+      "kind": "agency",
+      "sector": "INF"
+    }
+  ],
+  "economicClassifications": [
+    {
+      "code": "21",
+      "name": "Personnel cost",
+      "kind": "recurrent"
+    },
+    {
+      "code": "22",
+      "name": "Overhead cost",
+      "kind": "recurrent"
+    },
+    {
+      "code": "23",
+      "name": "Capital expenditure",
+      "kind": "capital"
+    }
+  ],
+  "citizenCategories": [
+    "Project not started",
+    "Poor quality work",
+    "Abandoned project",
+    "Health service",
+    "School / education",
+    "Water supply",
+    "Roads and transport",
+    "Environment / sanitation",
+    "Corruption or fraud concern",
+    "Other"
+  ],
+  "settings": {
+    "ragGreenGap": 10,
+    "ragAmberGap": 25,
+    "stalledDays": 90,
+    "citizenRateLimitPerHour": 5,
+    "uploadMaxMb": 15
+  },
+  "ai": {
+    "enabled": true,
+    "monthlyBudgetUsd": 20,
+    "costPerSecondUsd": 0.0014,
+    "models": {
+      "text": "meta/meta-llama-3-70b-instruct",
+      "fast": "meta/meta-llama-3-8b-instruct",
+      "vision": "yorickvp/llava-13b"
+    }
+  }
+}

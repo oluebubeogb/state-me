@@ -1,0 +1,12 @@
+code,name,short_name,kind,sector_code
+MWI,Ministry of Works and Infrastructure,Works,ministry,INF
+MOH,Ministry of Health,Health,ministry,HLT
+PHC,Primary Healthcare Development Agency,PHC Agency,agency,HLT
+MOE,Ministry of Education,Education,ministry,EDU
+UBE,Universal Basic Education Board,Basic Education Board,agency,EDU
+MAR,Ministry of Agriculture and Rural Development,Agriculture,ministry,AGR
+MWR,Ministry of Water Resources,Water Resources,ministry,WAS
+MFB,"Ministry of Finance, Budget and Economic Planning",Finance & Planning,ministry,GOV
+MEN,Ministry of Environment,Environment,ministry,ENV
+MWS,Ministry of Women Affairs and Social Development,Women & Social Dev.,ministry,SOC
+RAA,Rural Access Roads Agency,Rural Roads Agency,agency,INF

@@ -1,0 +1,10 @@
+{
+  "_comment": "Terms that must never be hard-coded. This file is the only place they may appear (it is excluded from the scan). State-specific values belong in the database via the setup wizard or config/*.json.",
+  "everywhere": [
+    "Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue", "Borno", "Cross River", "Delta",
+    "Ebonyi", "Edo", "Ekiti", "Enugu", "Gombe", "Imo", "Jigawa", "Kaduna", "Kano", "Katsina", "Kebbi", "Kogi",
+    "Kwara", "Lagos", "Nasarawa", "Nassarawa", "Niger", "Ogun", "Ondo", "Osun", "Oyo", "Plateau", "Rivers",
+    "Sokoto", "Taraba", "Yobe", "Zamfara", "FCT", "Abuja"
+  ],
+  "sourceOnly": ["Naira", "naira", "NGN", "₦", "Nigeria", "Nigerian"]
+}

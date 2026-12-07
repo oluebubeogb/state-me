@@ -1,0 +1,24 @@
+import Link from "next/link";
+import MapView from "@/components/MapView";
+import FilterBar from "@/components/FilterBar";
+import { Card, PageHeader } from "@/components/ui";
+import { pageCtx, type Sp } from "@/lib/page";
+import { parseFilters, toQuery } from "@/lib/drill";
+import { mapData } from "@/lib/map-data";
+import { RAG_COLORS } from "@/lib/rag-colors";
+
+export const metadata = { title: "Project map" };
+export default async function Page({ searchParams }: { searchParams: Sp }) {
+  const { s, lk } = await pageCtx();
+  const f = parseFilters(await searchParams);
+  const d = await mapData(f, s, lk, { publicOnly: true, base: "/open-data/explore", projectBase: "/open-data/projects" });
+  return (
+    <div>
+      <PageHeader title="Project map" subtitle={<>{d.count} published projects. Click a {s.areaLevels[0]?.label} bubble for its breakdown, or zoom in to see each site.</>} actions={<Link href={`/open-data/explore/projects.count${toQuery(f, { by: "area" })}`} className="btn-soft btn-sm">Table view</Link>} />
+      <FilterBar f={f} action="/open-data/map" show={["mda", "sector", "area", "status"]} />
+      <Card><MapView points={d.points} bubbles={d.bubbles} center={s.profile.mapCenter} />
+        <div className="mt-2 flex flex-wrap gap-3 text-xs">{Object.entries(RAG_COLORS).map(([k, c]) => <Link key={k} href={`/open-data/map${toQuery({ ...f, rag: k })}`} className="inline-flex items-center gap-1 drill"><span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: c }} />{k === "grey" ? "not rated" : k}</Link>)}</div>
+      </Card>
+    </div>
+  );
+}

@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+media-data
+run-logs
+*.tsbuildinfo
+next-env.d.ts
+test-results
+.local-admin.txt
+docker-dist
