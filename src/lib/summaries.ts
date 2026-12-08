@@ -3,6 +3,7 @@
  * page_summary with scope {page, id}; they follow the normal lifecycle, so the public only ever sees a
  * human-approved (published) summary. Figures are live [[tokens]]; AI (optional) only rewords around them.
  */
+import { inSentence } from "@/lib/text";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { getSettings } from "./settings";
@@ -39,7 +40,7 @@ export async function rulesSummary(page: SummaryPage, id: string): Promise<{ hea
   const fy = lk.fys.find((x) => x.isCurrent) ?? lk.fys.at(-1);
   const F: Filters = fy ? { fy: fy.id } : {};
   const ratio = (a: number, b: number) => (b ? a / b : 0);
-  const plural = (s.areaLevels[0]?.plural ?? "areas").toLowerCase();
+  const plural = inSentence(s.areaLevels[0]?.plural ?? "areas");
   if (page === "home" || page === "open_data" || page === "dashboard") {
     const [bud, rel, sp, n, red, green] = await Promise.all([measureTotal("budget.revised", F, s, lk, o), measureTotal("budget.released", F, s, lk, o), measureTotal("budget.spent", F, s, lk, o), measureTotal("projects.count", {}, s, lk, o), measureTotal("projects.count", { rag: "red" }, s, lk, o), measureTotal("projects.count", { rag: "green" }, s, lk, o)]);
     const headline = ratio(rel, bud) >= 0.5 ? (ratio(red, n) > 0.25 ? "More money is reaching sites, but too many projects need attention." : "Money is flowing and most projects are on track.") : ratio(red, n) > 0.25 ? "Releases are slow and a number of projects are behind." : "Releases are slow, but most projects are holding up.";

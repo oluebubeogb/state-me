@@ -27,7 +27,7 @@ export default async function PlacePage({ kind, id, title, eyebrow, sub, about }
         <div className="absolute inset-0 -z-10">{cover ? <img src={cover} alt="" className="img-cover" /> : <div className="h-full w-full bg-[linear-gradient(135deg,var(--brand-dark),var(--brand))]" />}<div className="shade absolute inset-0" /></div>
         <div className="mx-auto flex min-h-[360px] max-w-[1240px] flex-col justify-end px-5 pb-8 pt-24 md:min-h-[440px] md:px-8 md:pb-12">
           <span className="chip2 glass w-fit text-[var(--ink)]"><Icon size={13} />{eyebrow}</span>
-          <h1 className="display mt-4 max-w-[900px] text-[36px] text-white md:text-[58px]">{title}</h1>
+          <h1 className="display mt-4 max-w-[900px] text-[18px] text-white">{title}</h1>
           {sub && <p className="mt-3 text-[15px] text-white/80">{sub}</p>}
         </div>
       </section>

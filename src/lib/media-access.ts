@@ -28,7 +28,19 @@ export async function isMediaPublic(m: Media): Promise<boolean> {
       const [r] = await db.select({ lc: schema.projects.lifecycle }).from(schema.projects).where(eq(schema.projects.id, m.ownerId));
       return r?.lc === "published";
     }
-    case "mda_cover": case "area_cover": case "site_banner": return true;
+    case "mda_cover": case "area_cover": case "site_banner": case "office": return true;
+    case "leader": {
+      const [r] = await db.select({ v: schema.leaders.visible }).from(schema.leaders).where(eq(schema.leaders.id, m.ownerId));
+      return !!r?.v;
+    }
+    case "me_report": {
+      const [r] = await db.select({ lc: schema.meReports.lifecycle }).from(schema.meReports).where(eq(schema.meReports.id, m.ownerId));
+      return r?.lc === "published";
+    }
+    case "content_cover": {
+      const [r] = await db.select({ lc: schema.contentItems.lifecycle }).from(schema.contentItems).where(eq(schema.contentItems.id, m.ownerId));
+      return r?.lc === "published";
+    }
     default: return false;
   }
 }

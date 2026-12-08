@@ -8,3 +8,4 @@ next-env.d.ts
 test-results
 .local-admin.txt
 docker-dist
+.tmp-sheet/

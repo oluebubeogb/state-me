@@ -78,3 +78,17 @@ Built by hand on this box (no Cursor cloud agents). Reference apps: /workspace/p
 - npm test: 14 files / 84 tests pass; npm run build: OK at 6a4ee02. Zip /workspace/state-me.zip unchanged.
 - Final shots: /workspace/state-me-shots/final/ (scripts/dev/final-shots.mjs).
 - Docker image not built locally (no Docker on box).
+
+## State seed content and M&E office features (2026-12-08)
+- `config/abia.json` (17 LGAs, towns, MDAs, sectors, NGN/₦/en-NG, fiscal years 2025-2026) with `"seed": "abia/seed.json"`.
+  Seed content: budget totals per MDA that add up exactly to the published appropriations (2025 ₦750.28bn, 2026 ₦1,016,228,072,652),
+  35 named projects with matched before/during/after photo sets, 5 stories, 8 dated news items with source URLs, 12 M&E reports,
+  the M&E office profile and leadership. Images: `config/abia/images` (39 AI-generated webp, ≤290 KB; prompts in PROMPTS.json).
+  The SA's portrait (`config/abia/people/sa-me-okoroafor.jpg`) is stored byte-for-byte; no AI image of any real person.
+- Generic code reads the content through `src/seed/content-file.ts` / `content-seed.ts`; the no-state check allows only
+  `config/abia.json` and `config/abia/` (`allow` in scripts/no-state/terms.json).
+- Visit photos always show the works (never an officer), so before/after sliders compare one subject.
+- Framework: M&E reports (migration 0002, `/me-reports`, `/publications`), office & leadership admin (`/admin/office`,
+  `office.manage`), featured headlines, env admin bootstrap (`src/lib/admin-bootstrap.ts`), feed-style type scale.
+- npm test: 15 files / 96 tests pass; npm run build OK. Shots: /workspace/state-me-shots/abia/.
+- Zip: /workspace/state-me-abia.zip (built with Python zipfile; see the report for size and file count).

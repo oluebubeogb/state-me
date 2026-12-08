@@ -38,7 +38,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <div className="space-y-4">
           <Card title="Preview">
             {hero && <div className="mb-4 aspect-[16/10] overflow-hidden rounded-2xl bg-[var(--brand-mist)]"><img src={hero.url} alt="" className="img-cover" /></div>}
-            <div className="serif text-[24px] font-semibold leading-tight">{st.title}</div>
+            <div className="serif text-[18px] font-semibold leading-tight">{st.title}</div>
             {st.dek && <p className="mt-2 ink2">{st.dek}</p>}
             <div className="mt-4 text-[15px]"><RichBody text={st.body} publicOnly={false} actor={v.actor} /></div>
           </Card>

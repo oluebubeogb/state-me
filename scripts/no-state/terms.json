@@ -6,5 +6,7 @@
     "Kwara", "Lagos", "Nasarawa", "Nassarawa", "Niger", "Ogun", "Ondo", "Osun", "Oyo", "Plateau", "Rivers",
     "Sokoto", "Taraba", "Yobe", "Zamfara", "FCT", "Abuja"
   ],
+  "allow": ["config/abia.json", "config/abia/"],
+  "_allow": "State config and seed content files may name real places. Only config files belong here, never application code.",
   "sourceOnly": ["Naira", "naira", "NGN", "₦", "Nigeria", "Nigerian"]
 }

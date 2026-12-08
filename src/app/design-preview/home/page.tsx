@@ -27,8 +27,8 @@ export default async function HomePreview() {
           <div className="absolute inset-0 -z-10"><img src={IMG.borehole} alt="Families collecting water at a new solar borehole" className="img-cover" /><div className="shade-side absolute inset-0" /><div className="shade absolute inset-0 md:hidden" /></div>
           <div className="mx-auto flex min-h-[78vh] max-w-[1240px] flex-col justify-end px-5 pb-10 pt-40 md:min-h-[640px] md:justify-center md:px-8 md:pb-16">
             <div className="eyebrow text-white/75">{s.profile.officialName} · Open monitoring</div>
-            <h1 className="display mt-4 max-w-[760px] text-[44px] text-white md:text-[76px]">See where public money goes, and what it changes.</h1>
-            <p className="mt-5 max-w-[560px] text-[17px] leading-relaxed text-white/85 md:text-[19px]">Follow every project from the first photo to the last payment, read what communities say, and tell us what you see.</p>
+            <h1 className="display mt-4 max-w-[760px] text-[18px] text-white">See where public money goes, and what it changes.</h1>
+            <p className="mt-5 max-w-[560px] text-[17px] leading-relaxed text-white/85">Follow every project from the first photo to the last payment, read what communities say, and tell us what you see.</p>
             <div className="mt-8"><SearchTrigger variant="hero" /></div>
             <div className="mt-4 flex flex-wrap gap-2 text-[13px]">{["Roads near me", "Is my clinic finished?", "Budget for schools"].map((t) => <span key={t} className="chip2 btn2-ghost min-h-[36px]">{t}</span>)}</div>
             <div className="mt-6 text-[12px] text-white/60"><Camera size={12} className="mr-1 inline" />Photo: verified site visit, {d.lgas[1]?.name}</div>
@@ -40,7 +40,7 @@ export default async function HomePreview() {
           <div className="grid gap-10 md:grid-cols-[1fr_1.35fr] md:gap-16">
             <div>
               <div className="eyebrow">This year in plain words</div>
-              <h2 className="serif mt-3 text-[32px] font-semibold leading-tight md:text-[42px]">More money is reaching sites, but a third of projects need attention.</h2>
+              <h2 className="serif mt-3 text-[18px] font-semibold leading-tight">More money is reaching sites, but a third of projects need attention.</h2>
               <div className="mt-5 flex items-center gap-2 text-[13px] muted2"><ShieldCheck size={15} className="text-[var(--brand)]" />Reviewed and approved by the {s.profile.meUnitName}</div>
             </div>
             <div className="prose2">
@@ -61,7 +61,7 @@ export default async function HomePreview() {
               {nearby.map((p) => (
                 <Link key={p.title} href="/design-preview/project" className="panel panel-lift group block w-[78vw] overflow-hidden sm:w-[340px] md:w-auto">
                   <div className="relative aspect-[4/3] overflow-hidden"><img src={p.img} alt="" className="img-cover transition duration-500 group-hover:scale-[1.03]" /><span className={`chip2 tone-${p.tone} absolute left-3 top-3`}><CircleCheck size={13} />{p.status}</span></div>
-                  <div className="p-5"><h3 className="serif text-[19px] font-semibold leading-snug">{p.title}</h3><div className="mt-2 flex items-center gap-1 text-[13px] muted2"><MapPin size={13} />{p.place}</div></div>
+                  <div className="p-5"><h3 className="serif text-[17px] font-semibold leading-snug">{p.title}</h3><div className="mt-2 flex items-center gap-1 text-[13px] muted2"><MapPin size={13} />{p.place}</div></div>
                 </Link>
               ))}
             </div>
@@ -78,7 +78,7 @@ export default async function HomePreview() {
 
         {/* Photo strip */}
         <section className="pb-14 md:pb-20">
-          <div className="mx-auto mb-5 flex max-w-[1240px] items-center gap-3 px-5 md:px-8"><IconChip icon={Camera} tone="sky" size={36} /><div><div className="eyebrow">Seen on site</div><div className="serif text-[22px] font-semibold md:text-[26px]">Verified photos from monitoring visits</div></div></div>
+          <div className="mx-auto mb-5 flex max-w-[1240px] items-center gap-3 px-5 md:px-8"><IconChip icon={Camera} tone="sky" size={36} /><div><div className="eyebrow">Seen on site</div><div className="serif text-[18px] font-semibold">Verified photos from monitoring visits</div></div></div>
           <div className="snap-all px-5 md:px-[max(2rem,calc((100vw-1240px)/2+2rem))]">
             {strip.map(([src, cap]) => <figure key={src} className="relative h-[260px] w-[72vw] overflow-hidden rounded-[22px] sm:w-[300px] md:h-[300px] md:w-[380px]"><img src={src} alt={cap} className="img-cover" /><div className="shade absolute inset-0" /><figcaption className="absolute inset-x-4 bottom-3 text-[14px] font-medium text-white">{cap}</figcaption></figure>)}
           </div>
@@ -101,7 +101,7 @@ export default async function HomePreview() {
             <div className="grid md:grid-cols-[1.1fr_1fr]">
               <div className="p-7 md:p-12">
                 <IconChip icon={Megaphone} tone="accent" size={44} />
-                <h2 className="serif mt-5 text-[30px] font-semibold leading-tight text-white md:text-[40px]">Seen a problem? Tell us in two minutes.</h2>
+                <h2 className="serif mt-5 text-[18px] font-semibold leading-tight text-white">Seen a problem? Tell us in two minutes.</h2>
                 <ol className="mt-6 space-y-4 text-[15.5px] text-white/85">
                   {[[Camera, "Take a photo and say what you saw, in any language."], [MapPin, "Share your location or pick your ward."], [Search, "Get a tracking code and follow the reply."]].map(([I, t], i) => { const Icon = I as typeof Camera; return <li key={i} className="flex items-start gap-3"><span className="ic h-9 w-9 bg-white/12 text-white"><Icon size={18} /></span><span className="pt-1.5">{t as string}</span></li>; })}
                 </ol>
@@ -113,7 +113,7 @@ export default async function HomePreview() {
           </div>
         </section>
 
-        <footer className="bg-white py-10 text-[13px] muted2"><div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-3 px-5 md:px-8"><Droplets size={15} className="text-[var(--brand)]" />{s.profile.name} · {s.profile.meUnitName} · Published data only<span className="ml-auto">Illustrative images are AI-generated for this demo.</span></div></footer>
+        <footer className="bg-white py-10 text-[13px] muted2"><div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-3 px-5 md:px-8"><Droplets size={15} className="text-[var(--brand)]" />{s.profile.name} · {s.profile.meUnitName} · Published data only<span className="ml-auto">Images are AI-generated.</span></div></footer>
       </PublicChrome>
     </>
   );

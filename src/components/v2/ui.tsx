@@ -19,7 +19,7 @@ export function StatCard({ icon, tone = "brand", label, value, caption, href, me
         <ArrowUpRight size={18} className="text-[var(--ink-3)] opacity-0 transition group-hover:opacity-100" />
       </div>
       <div className="mt-4 text-[13px] font-medium muted2">{label}</div>
-      <div className="serif mt-0.5 text-[30px] font-semibold leading-tight md:text-[34px]">{value}</div>
+      <div className="serif mt-0.5 text-[20px] font-semibold leading-tight md:text-[24px]">{value}</div>
       {meter && <div className="bar-track mt-3"><div className="bar-fill" style={{ width: `${Math.min(100, meter.pct)}%`, background: meter.color }} /></div>}
       <p className="mt-3 text-[14px] leading-snug ink2">{caption}</p>
     </Link>
@@ -33,7 +33,7 @@ export function SectionHead({ icon, tone = "brand", eyebrow, title, action }: { 
         {icon && <IconChip icon={icon} tone={tone} size={36} />}
         <div>
           {eyebrow && <div className="eyebrow">{eyebrow}</div>}
-          <h2 className="serif text-[24px] font-semibold leading-tight md:text-[30px]">{title}</h2>
+          <h2 className="serif text-[18px] font-semibold leading-tight">{title}</h2>
         </div>
       </div>
       {action}
@@ -50,7 +50,7 @@ export function StoryCard({ st, big = false, href }: { st: StoryCardLike; big?: 
         {st.lifecycle && st.lifecycle !== "published" && <span className="chip2 tone-amber absolute right-3 top-3">{st.lifecycle.replace("_", " ")}</span>}
       </div>
       <div className="p-5">
-        <h3 className={`serif font-semibold leading-snug ${big ? "text-[24px] md:text-[28px]" : "text-[19px]"}`}>{st.title}</h3>
+        <h3 className={`serif font-semibold leading-snug ${big ? "text-[18px]" : "text-[17px]"}`}>{st.title}</h3>
         <p className="mt-2 line-clamp-2 text-[14.5px] ink2">{st.dek}</p>
         <div className="mt-3 flex items-center gap-4 text-[12.5px] muted2">{st.place && <span className="flex items-center gap-1"><MapPin size={13} />{st.place}</span>}<span className="flex items-center gap-1"><Clock size={13} />{st.minutes} min read</span></div>
       </div>
@@ -61,7 +61,7 @@ export function StoryCard({ st, big = false, href }: { st: StoryCardLike; big?: 
 export function PreviewBanner({ label }: { label: string }) {
   return (
     <div className="bg-[var(--ink)] px-4 py-1.5 text-center text-[12px] text-white/80">
-      Design preview · {label} · demo data and generated illustrations · <Link href="/design-preview" className="underline underline-offset-2">all previews</Link>
+      Design preview · {label} · seeded data and generated illustrations · <Link href="/design-preview" className="hover:underline underline-offset-2">all previews</Link>
     </div>
   );
 }

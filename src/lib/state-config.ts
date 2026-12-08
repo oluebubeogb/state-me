@@ -37,6 +37,8 @@ export const StateConfigSchema = z.object({
   economicClassifications: z.array(z.object({ code: z.string(), name: z.string(), kind: z.string().optional() })).default([]),
   citizenCategories: z.array(z.string()).default(["Other"]),
   settings: z.record(z.string(), z.number()).optional(),
+  /** Optional seed content file (projects, stories, reports, imagery), relative to the config file. Used only by the seed. */
+  seed: z.string().optional(),
   ai: z.object({ enabled: z.boolean().optional(), monthlyBudgetUsd: z.number().optional(), costPerSecondUsd: z.number().optional(), models: z.object({ text: z.string().optional(), fast: z.string().optional(), vision: z.string().optional() }).optional() }).optional(),
 });
 export type StateConfig = z.infer<typeof StateConfigSchema>;

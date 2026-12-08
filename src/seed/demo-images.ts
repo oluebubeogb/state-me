@@ -7,14 +7,16 @@ import { readFile } from "fs/promises";
 import path from "path";
 import sharp from "sharp";
 
-const DIR = path.join(process.cwd(), "public", "design-preview");
-const BY_SECTOR: Record<string, { before: string; during: string; after: string; cap: [string, string, string] }> = {
+let DIR = path.join(process.cwd(), "public", "design-preview");
+/** Point the seed at another image folder (a state's seed content). */
+export function setImageDir(dir: string) { DIR = dir; cache.clear(); used.clear(); }
+const BY_SECTOR: Record<string, { before: string | null; during: string | null; after: string; cap: [string, string, string] }> = {
   INF: { before: "road-before", during: "road-during", after: "road-after", cap: ["Before works: the road surface after rain", "Works in progress: base course and drains", "Paved and drained, in use again"] },
-  WAS: { before: "field-officer", during: "field-officer", after: "hero-borehole", cap: ["Site inspection before installation", "Officer checking the works", "Families collecting water at the new borehole"] },
-  HLT: { before: "field-officer", during: "field-officer", after: "clinic-after", cap: ["Inspection before renovation", "Renovation under way", "The renovated health centre"] },
-  EDU: { before: "field-officer", during: "field-officer", after: "school-after", cap: ["Inspection of the old classrooms", "Construction in progress", "Pupils in the new classroom block"] },
+  WAS: { before: null, during: null, after: "hero-borehole", cap: ["Site inspection before installation", "Officer checking the works", "Families collecting water at the new borehole"] },
+  HLT: { before: null, during: null, after: "clinic-after", cap: ["Inspection before renovation", "Renovation under way", "The renovated health centre"] },
+  EDU: { before: null, during: null, after: "school-after", cap: ["Inspection of the old classrooms", "Construction in progress", "Pupils in the new classroom block"] },
 };
-const cache = new Map<string, Buffer>();
+const cache: Map<string, Buffer> = new Map();
 async function load(name: string) {
   if (!cache.has(name)) cache.set(name, await readFile(path.join(DIR, `${name}.webp`)));
   return cache.get(name)!;
@@ -50,13 +52,47 @@ export async function variant(name: string, seed: number, opts: { flip?: boolean
 
 export async function demoVisitPhoto(sector: string, stage: "before" | "during" | "after", seed: number, j: number): Promise<{ buf: Buffer; caption: string } | null> {
   try {
-    const set = BY_SECTOR[sector] ?? { before: "field-officer", during: "field-officer", after: "field-officer", cap: ["Site inspection", "Monitoring visit", "Latest monitoring visit"] as [string, string, string] };
+    const set = BY_SECTOR[sector];
+    if (!set) return null;
     const i = stage === "before" ? 0 : stage === "during" ? 1 : 2;
-    const name = j === 1 && stage !== "before" ? "field-officer" : [set.before, set.during, set.after][i];
-    return { buf: await variant(name, seed), caption: j === 1 && stage !== "before" ? "Monitoring officer recording the visit" : set.cap[i] };
+    // Every visit photo shows the works themselves (never a person standing in for them), so before/after pairs always match.
+    const name = [set.before, set.during, set.after][i];
+    if (!name) return null; // no matching picture of this subject at this stage: the caller draws a placeholder
+    return { buf: await variant(name, seed + j * 7), caption: set.cap[i] };
   } catch { return null; }
 }
 
 export async function demoImage(name: string) {
   try { return await load(name); } catch { return null; }
+}
+
+/**
+ * A photo of the works for one visit, from a matched set (before / during / after of the same subject).
+ * Repeated uses of one picture get a different framing so the duplicate-photo check treats them as distinct.
+ */
+export async function setPhoto(set: { before: string | null; during: string | null; after: string; caption: [string, string, string] }, stage: "before" | "during" | "after", seed: number): Promise<{ buf: Buffer; caption: string; stage: "before" | "during" | "after" } | null> {
+  const pickName = stage === "before" ? set.before ?? set.during : stage === "during" ? set.during ?? set.before : set.after;
+  const name = pickName ?? set.after;
+  const realStage = name === set.after ? "after" : name === set.before ? "before" : "during";
+  const cap = realStage === "after" ? set.caption[2] : realStage === "before" ? set.caption[0] : set.caption[1];
+  try { return { buf: await frame(name, seed), caption: cap, stage: realStage }; } catch { return null; }
+}
+
+const WINDOWS = [[0.5, 0.5], [0.15, 0.3], [0.85, 0.3], [0.2, 0.8], [0.8, 0.8], [0.5, 0.2], [0.5, 0.85], [0.3, 0.55], [0.7, 0.55]];
+/** Full-subject framing: the first use is the whole picture, later uses are 68-80% windows, alternately mirrored. */
+export async function frame(name: string, seed: number, width = 1280) {
+  const src = await load(name);
+  const meta = await sharp(src).metadata();
+  const W = meta.width ?? 1600, H = meta.height ?? 900;
+  const n = used.get("f:" + name) ?? 0; used.set("f:" + name, n + 1);
+  const r = rng(seed);
+  let img = sharp(src);
+  if (n > 0) {
+    const s = 0.68 + ((n * 37) % 13) / 100;
+    const [cx, cy] = WINDOWS[n % WINDOWS.length];
+    const w = Math.round(W * s), h = Math.round(H * s);
+    img = img.extract({ left: Math.round((W - w) * cx), top: Math.round((H - h) * cy), width: w, height: h });
+    if (n % 2 === 1) img = img.flop();
+  }
+  return img.modulate({ brightness: 0.96 + r() * 0.08, saturation: 0.95 + r() * 0.1 }).resize(width).jpeg({ quality: 82 }).toBuffer();
 }

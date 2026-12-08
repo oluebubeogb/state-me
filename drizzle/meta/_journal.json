@@ -15,6 +15,13 @@
       "when": 1796591198575,
       "tag": "0001_stories_media_search",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796722830162,
+      "tag": "0002_reports_office",
+      "breakpoints": true
     }
   ]
 }

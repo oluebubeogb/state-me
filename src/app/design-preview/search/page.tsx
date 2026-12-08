@@ -62,7 +62,7 @@ export default async function SearchPreview() {
       <PreviewBanner label="Site-wide search" />
       <StaffChrome name={s.profile.name} unit={s.profile.meUnitName} user={`${s.profile.executiveTitle}'s office`} active="overview" searchOpen searchData={data}>
         <div aria-hidden className="mx-auto max-w-[1180px] px-4 pt-6 md:px-10 md:pt-10">
-          <div className="eyebrow">Executive overview</div><h1 className="display mt-2 text-[34px] md:text-[48px]">The state of delivery</h1>
+          <div className="eyebrow">Executive overview</div><h1 className="display mt-2 text-[18px]">The state of delivery</h1>
           <div className="panel mt-8 h-[260px]" /><div className="mt-6 grid gap-5 md:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="panel h-[200px]" />)}</div><div className="panel mt-6 h-[320px]" />
         </div>
       </StaffChrome>

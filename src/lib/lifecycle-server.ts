@@ -13,6 +13,7 @@ export const CONTENT_TYPES = {
   evaluation: schema.evaluations,
   narrative: schema.narratives,
   story: schema.stories,
+  me_report: schema.meReports,
 } as const;
 export type ContentType = keyof typeof CONTENT_TYPES;
 export const isContentType = (t: string): t is ContentType => t in CONTENT_TYPES;
@@ -61,7 +62,7 @@ export async function transition(actor: Actor, type: ContentType, id: string, ac
     if (action === "publish") { set.approvedBy = actor.id; set.approvedAt = new Date(); }
     if (action === "return" && note) set.reviewNote = note;
   }
-  if (type === "content_item" && action === "publish") set.publishedAt = new Date();
+  if ((type === "content_item" || type === "me_report") && action === "publish") set.publishedAt = new Date();
   if (type === "narrative" && action === "publish") set.approvedBy = actor.id;
   if (type === "story" && action === "publish") { set.publishedAt = new Date(); set.approvedBy = actor.id; }
   await db.update(t).set(set as never).where(eq(t.id, id));

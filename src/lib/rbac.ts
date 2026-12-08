@@ -24,7 +24,7 @@ export type Permission =
   | "budget.edit" | "project.edit" | "visit.create" | "visit.verify"
   | "actual.submit" | "actual.verify" | "actual.approve"
   | "content.edit" | "content.publish" | "content.purge"
-  | "feedback.triage" | "feedback.respond" | "ingest.upload" | "ingest.review" | "ai.use" | "evaluation.edit";
+  | "feedback.triage" | "feedback.respond" | "ingest.upload" | "ingest.review" | "ai.use" | "evaluation.edit" | "office.manage";
 
 const MATRIX: Record<Permission, Role[]> = {
   "settings.manage": ["super_admin"],
@@ -47,6 +47,8 @@ const MATRIX: Record<Permission, Role[]> = {
   "ingest.review": ["super_admin", "me_directorate", "mda_officer"],
   "ai.use": ["super_admin", "me_directorate", "mda_officer", "field_officer", "lga_officer"],
   "evaluation.edit": ["super_admin", "me_directorate"],
+  /** M&E office profile, leadership list and featured headlines on the public site. */
+  "office.manage": ["super_admin", "me_directorate"],
 };
 
 export const can = (a: Actor | null | undefined, p: Permission) => !!a && MATRIX[p].includes(a.role);

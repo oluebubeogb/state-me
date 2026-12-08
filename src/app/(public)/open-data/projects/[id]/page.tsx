@@ -55,7 +55,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             {mda && <Link href={`/open-data/mdas/${mda.id}`} className="chip2 glass text-[var(--ink)] no-underline"><Building2 size={13} />{mda.shortName || mda.name}</Link>}
             <RagChip rag={ragKey(rag, p.status)} />
           </div>
-          <h1 className="display mt-4 max-w-[900px] text-[36px] text-white md:text-[60px]">{p.title}</h1>
+          <h1 className="display mt-4 max-w-[900px] text-[18px] text-white">{p.title}</h1>
           <p className="mt-3 text-[14px] text-white/75">{p.code} · started {fmtDate(p.startDate, tz)} · due {fmtDate(p.endDate, tz)}{contractor[0] ? ` · ${contractor[0].name}` : ""}</p>
         </div>
       </section>
@@ -73,8 +73,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               <Ring center={`${Math.round(phys)}%`} sub="built" size={120} parts={[{ value: phys, color: RAG_COLORS[rag] === RAG_COLORS.grey ? "#12a26b" : RAG_COLORS[rag], href: "#photos", label: "Built" }, { value: Math.max(0, 100 - phys), color: "#eef0ee", href: "#milestones", label: "Remaining" }]} />
               <div><div className="text-[13px] muted2">Physical vs financial</div><div className="mt-1 text-[15px] leading-snug"><b>{Math.round(phys)}%</b> built, <b>{Math.round(fin)}%</b> paid.</div><div className="mt-2 text-[13px] ink2">{fin > phys + 10 ? "Payments are ahead of verified work; the M&E team is watching this." : "Healthy: money follows verified work."}</div></div>
             </div>
-            <Link href={`${ex}/projects.contract${toQuery({ mda: p.mdaId })}`} className="panel panel-lift p-4"><IconChip icon={Receipt} size={36} /><div className="mt-3 text-[12.5px] muted2">Contract sum</div><div className="serif text-[22px] font-semibold">{money(p.contractSum)}</div><div className="mt-1 text-[12.5px] ink2">Agreed price for the works.</div></Link>
-            <a href="#payments" className="panel panel-lift p-4"><IconChip icon={Coins} tone="accent" size={36} /><div className="mt-3 text-[12.5px] muted2">Paid so far</div><div className="serif text-[22px] font-semibold">{money(paid)}</div><div className="mt-1 text-[12.5px] ink2">{Math.round(fin)} of every 100 in the contract.</div></a>
+            <Link href={`${ex}/projects.contract${toQuery({ mda: p.mdaId })}`} className="panel panel-lift p-4"><IconChip icon={Receipt} size={36} /><div className="mt-3 text-[12.5px] muted2">Contract sum</div><div className="serif text-[20px] font-semibold md:text-[24px]">{money(p.contractSum)}</div><div className="mt-1 text-[12.5px] ink2">Agreed price for the works.</div></Link>
+            <a href="#payments" className="panel panel-lift p-4"><IconChip icon={Coins} tone="accent" size={36} /><div className="mt-3 text-[12.5px] muted2">Paid so far</div><div className="serif text-[20px] font-semibold md:text-[24px]">{money(paid)}</div><div className="mt-1 text-[12.5px] ink2">{Math.round(fin)} of every 100 in the contract.</div></a>
           </div>
         </div>
       </section>
@@ -93,8 +93,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             <div className="relative min-h-[300px] bg-[var(--brand-mist)] md:min-h-[440px]">{(lead.hero?.url ?? stories[0].img) && <img src={lead.hero?.url ?? stories[0].img!} alt="" className="img-cover absolute inset-0" />}</div>
             <div className="flex flex-col justify-center p-7 md:p-12">
               <div className="eyebrow">Story · {stories[0].kindLabel}</div>
-              {leadQuote ? <><Quote size={34} className="mt-4 text-[var(--accent)]" /><blockquote className="serif mt-2 text-[26px] leading-[1.35] md:text-[34px]">{leadQuote.text}</blockquote><div className="mt-4 text-[14px] muted2">{leadQuote.by}{leadQuote.role ? `, ${leadQuote.role}` : ""}</div></>
-                : <><h2 className="serif mt-3 text-[28px] font-semibold leading-tight md:text-[36px]">{lead.st.title}</h2><p className="mt-3 text-[16px] ink2">{lead.st.dek}</p></>}
+              {leadQuote ? <><Quote size={34} className="mt-4 text-[var(--accent)]" /><blockquote className="serif mt-2 text-[18px] leading-[1.35]">{leadQuote.text}</blockquote><div className="mt-4 text-[14px] muted2">{leadQuote.by}{leadQuote.role ? `, ${leadQuote.role}` : ""}</div></>
+                : <><h2 className="serif mt-3 text-[18px] font-semibold leading-tight">{lead.st.title}</h2><p className="mt-3 text-[16px] ink2">{lead.st.dek}</p></>}
               <div className="mt-7 inline-flex items-center gap-2 font-semibold text-[var(--brand)]">Read “{lead.st.title}”<ArrowRight size={17} className="transition group-hover:translate-x-1" /></div>
             </div>
           </Link>

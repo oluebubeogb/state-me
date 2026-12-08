@@ -12,7 +12,7 @@ import LifecycleActions from "@/components/LifecycleActions";
 
 export const metadata = { title: "Content" };
 interface Row { type: ContentType; id: string; title: string; kind: string; lifecycle: Lifecycle; prevLifecycle: Lifecycle | null; mdaId: string | null; href: string; at: Date | null; generated: boolean }
-const TYPE_LABEL: Record<ContentType, string> = { content_item: "Content", project: "Project", budget_line: "Budget line", indicator_actual: "Indicator value", evaluation: "Evaluation", narrative: "Narrative", story: "Story" };
+const TYPE_LABEL: Record<ContentType, string> = { content_item: "Content", project: "Project", budget_line: "Budget line", indicator_actual: "Indicator value", evaluation: "Evaluation", narrative: "Narrative", story: "Story", me_report: "M&E report" };
 
 export default async function Page({ searchParams }: { searchParams: Sp }) {
   const sp = await searchParams;
@@ -20,9 +20,9 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const { s, lk } = await pageCtx();
   const state = (one(sp.state) || "draft") as Lifecycle;
   const type = one(sp.type) as ContentType | "";
-  const [ci, pr, bl, ia, ev, na, st, inds] = await Promise.all([
+  const [ci, pr, bl, ia, ev, na, st, inds, mr] = await Promise.all([
     db.select().from(schema.contentItems), db.select().from(schema.projects), db.select().from(schema.budgetLines), db.select().from(schema.indicatorActuals),
-    db.select().from(schema.evaluations), db.select().from(schema.narratives), db.select().from(schema.stories), db.select({ id: schema.indicators.id, code: schema.indicators.code, mdaId: schema.indicators.mdaId }).from(schema.indicators),
+    db.select().from(schema.evaluations), db.select().from(schema.narratives), db.select().from(schema.stories), db.select({ id: schema.indicators.id, code: schema.indicators.code, mdaId: schema.indicators.mdaId }).from(schema.indicators), db.select().from(schema.meReports),
   ]);
   const indBy = new Map(inds.map((i) => [i.id, i]));
   const rows: Row[] = [
@@ -33,6 +33,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
     ...ev.map((e) => ({ type: "evaluation" as const, id: e.id, title: e.title, kind: "evaluation", lifecycle: e.lifecycle, prevLifecycle: e.prevLifecycle, mdaId: e.mdaId, href: `/evaluations/${e.id}`, at: e.createdAt, generated: !!e.sourceFileId })),
     ...na.map((n) => ({ type: "narrative" as const, id: n.id, title: `${NARRATIVE_LABEL[n.kind as NarrativeKind] ?? n.kind} · ${n.period}`, kind: "narrative", lifecycle: n.lifecycle, prevLifecycle: n.prevLifecycle, mdaId: n.scope.mda ?? null, href: `/reports/${n.id}`, at: n.updatedAt, generated: n.source === "ai" })),
     ...st.map((x) => ({ type: "story" as const, id: x.id, title: x.title, kind: `story · ${x.kind.replace(/_/g, " ")}`, lifecycle: x.lifecycle, prevLifecycle: x.prevLifecycle, mdaId: x.mdaId, href: `/newsroom/${x.id}`, at: x.updatedAt, generated: x.source !== "manual" })),
+    ...mr.map((x) => ({ type: "me_report" as const, id: x.id, title: x.title, kind: `M&E report · ${x.periodType}`, lifecycle: x.lifecycle, prevLifecycle: x.prevLifecycle, mdaId: x.mdaId, href: `/publications/${x.id}`, at: x.updatedAt, generated: false })),
   ].filter((r) => inScope(v.actor, { mdaId: r.mdaId }) || !r.mdaId);
   const list = rows.filter((r) => r.lifecycle === state && (!type || r.type === type)).sort((a, b) => (b.at?.getTime() ?? 0) - (a.at?.getTime() ?? 0)).slice(0, 300);
   const q = (st: string, ty: string) => `/content?state=${st}${ty ? `&type=${ty}` : ""}`;

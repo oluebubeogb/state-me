@@ -1,5 +1,6 @@
 /** Standard reports as data tables, rendered to PDF (pdfkit) or Excel (exceljs). Branding from settings. */
 import PDFDocument from "pdfkit";
+import { pdfSafe } from "./pdf-text";
 import ExcelJS from "exceljs";
 import sharp from "sharp";
 import { and, desc, eq } from "drizzle-orm";
@@ -84,6 +85,8 @@ export async function renderPdf(t: ReportTable): Promise<Buffer> {
   doc.on("data", (c) => chunks.push(c));
   const done = new Promise<Buffer>((res) => doc.on("end", () => res(Buffer.concat(chunks))));
   const brand = s.profile.primaryColor;
+  const T = (x: string | number) => pdfSafe(String(x), s.profile.currency);
+  t = { ...t, title: T(t.title), subtitle: T(t.subtitle), narrative: t.narrative ? T(t.narrative) : t.narrative, rows: t.rows.map((r) => r.map(T)), totals: t.totals?.map(T), columns: t.columns.map((c) => ({ ...c, label: T(c.label) })) };
   if (logo) doc.image(logo, 36, 30, { width: 44 });
   doc.fillColor(brand).fontSize(16).font("Helvetica-Bold").text(t.title, logo ? 90 : 36, 34);
   doc.fillColor("#444").fontSize(9).font("Helvetica").text(t.subtitle, logo ? 90 : 36, 56);

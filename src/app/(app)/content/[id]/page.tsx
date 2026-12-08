@@ -10,6 +10,7 @@ import { Card, PageHeader, Notice } from "@/components/ui";
 import LifecycleActions from "@/components/LifecycleActions";
 import SourceNote from "@/components/SourceNote";
 import ContentForm from "@/components/ContentForm";
+import { featureNewsAction } from "@/app/actions/office";
 
 export default async function Page({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Sp }) {
   const { id } = await params;
@@ -30,6 +31,16 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           {editable ? <ContentForm c={c} lk={lk} lockMda={v.actor.role === "mda_officer" ? v.actor.mdaId : null} /> : <div className="whitespace-pre-wrap">{c.body}</div>}
           <div className="mt-3"><SourceNote fileId={c.sourceFileId} sourceRef={c.sourceRef} /></div>
         </Card>
+        {c.kind === "news" && can(v.actor, "office.manage") && (
+          <Card title="Public headline">
+            <form action={featureNewsAction} className="space-y-2 text-sm">
+              <input type="hidden" name="id" value={c.id} /><input type="hidden" name="back" value={`/content/${c.id}`} />
+              <label className="flex items-center gap-2"><input type="checkbox" name="featured" defaultChecked={c.featured} />Feature on the home page (shown first once published)</label>
+              <div><label className="label">Cover image</label><input type="file" name="cover" accept="image/jpeg,image/png,image/webp" className="input" />{c.coverMediaId && <p className="mt-1 text-xs muted">A cover image is set.</p>}</div>
+              <button className="btn-primary btn-sm">Save</button>
+            </form>
+          </Card>
+        )}
         <Card title="History">
           <ol className="space-y-1 text-xs">{hist.map((h) => <li key={h.id}><b>{h.action}</b> · {fmtDateTime(h.at, s.profile.timezone)}</li>)}</ol>
         </Card>

@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { inSentence } from "@/lib/text";
 import { and, desc, eq } from "drizzle-orm";
-import { ArrowRight, Camera, Coins, HardHat, MapPin, Megaphone, MessageSquareText, Newspaper, PiggyBank, Search, Sparkles } from "lucide-react";
+import { ArrowRight, FileStack, Camera, Coins, HardHat, MapPin, Megaphone, MessageSquareText, Newspaper, PiggyBank, Search, Sparkles } from "lucide-react";
 import { db, schema } from "@/db";
 import { pageCtx, one, type Sp } from "@/lib/page";
 import { measureTotal, projectRows, type FactOpts } from "@/lib/explore";
@@ -14,6 +15,11 @@ import { IconChip, SectionHead, StatCard } from "@/components/v2/ui";
 import { PageSummary, StoryRow } from "@/components/v2/blocks";
 import { ProjectCard, ragKey } from "@/components/v2/ProjectCard";
 import SearchTrigger from "@/components/v2/SearchTrigger";
+import { getOffice, officePhoto, listLeaders } from "@/lib/office";
+import { latestByType } from "@/lib/me-reports";
+import { Avatar, LeadershipStrip, ReportCard } from "@/components/v2/office";
+import { photoUrl } from "@/lib/media-access";
+import { inArray } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";
 
@@ -31,8 +37,13 @@ export default async function Home({ searchParams }: { searchParams: Sp }) {
   const [budget, released, nProj, green, nRep, rows, stories, photos, hero, news] = await Promise.all([
     measureTotal("budget.revised", f, s, lk, o), measureTotal("budget.released", f, s, lk, o), measureTotal("projects.count", {}, s, lk, o), measureTotal("projects.count", { rag: "green" }, s, lk, o), measureTotal("reports.count", {}, s, lk, o),
     projectRows({ publicOnly: true }), listStories({ publicOnly: true, limit: 3, featuredFirst: true }), publicPhotos(8), heroFor("home"),
-    db.select().from(schema.contentItems).where(and(eq(schema.contentItems.lifecycle, "published"), eq(schema.contentItems.kind, "news"))).orderBy(desc(schema.contentItems.publishedAt)).limit(3),
+    db.select().from(schema.contentItems).where(and(eq(schema.contentItems.lifecycle, "published"), eq(schema.contentItems.kind, "news"))).orderBy(desc(schema.contentItems.featured), desc(schema.contentItems.publishedAt)).limit(3),
   ]);
+  const [office, leaders, latestReports] = await Promise.all([getOffice(), listLeaders(true), latestByType()]);
+  const headPhoto = office.enabled ? await officePhoto(office) : null;
+  const coverIds = news.map((n) => n.coverMediaId).filter((x): x is string => !!x);
+  const coverMedia = coverIds.length ? await db.select().from(schema.media).where(inArray(schema.media.id, coverIds)) : [];
+  const newsCover = new Map(coverMedia.map((m) => [m.id, photoUrl(m, "thumb")]));
   // Projects near you: top-level areas that have published projects.
   const topOf = (p: string | null) => p?.split("/").filter(Boolean)[0] ?? null;
   const areas = lk.areas.filter((a) => a.level === 0).map((a) => ({ a, n: rows.filter((r) => topOf(r.areaPath) === a.id).length })).filter((x) => x.n > 0).sort((x, y) => y.n - x.n);
@@ -46,8 +57,8 @@ export default async function Home({ searchParams }: { searchParams: Sp }) {
         <div className="absolute inset-0 -z-10">{hero ? <img src={hero.url} alt={hero.caption} className="img-cover" /> : <div className="h-full w-full bg-[linear-gradient(135deg,var(--brand-dark),var(--brand))]" />}<div className="shade-side absolute inset-0" /><div className="shade absolute inset-0 md:hidden" /></div>
         <div className="mx-auto flex min-h-[78vh] max-w-[1240px] flex-col justify-end px-5 pb-10 pt-40 md:min-h-[640px] md:justify-center md:px-8 md:pb-16">
           <div className="eyebrow text-white/75">{s.profile.officialName || s.profile.name} · Open monitoring</div>
-          <h1 className="display mt-4 max-w-[760px] text-[44px] text-white md:text-[76px]">{s.profile.tagline || "See where public money goes, and what it changes."}</h1>
-          <p className="mt-5 max-w-[560px] text-[17px] leading-relaxed text-white/85 md:text-[19px]">Follow every project from the first photo to the last payment, read what communities say, and tell the {s.profile.meUnitName} what you see.</p>
+          <h1 className="display mt-4 max-w-[760px] text-[18px] text-white">{s.profile.tagline || "See where public money goes, and what it changes."}</h1>
+          <p className="mt-5 max-w-[560px] text-[17px] leading-relaxed text-white/85">Follow every project from the first photo to the last payment, read what communities say, and tell the {s.profile.meUnitName} what you see.</p>
           <div className="mt-8"><SearchTrigger variant="hero" scope="public" /></div>
           <div className="mt-4 flex flex-wrap gap-2 text-[13px]">
             <Link href="/open-data/map" className="chip2 btn2-ghost min-h-[36px] no-underline"><MapPin size={13} />Projects near me</Link>
@@ -65,7 +76,7 @@ export default async function Home({ searchParams }: { searchParams: Sp }) {
       {sel && (
         <section className="bg-white py-14 md:py-20">
           <div className="mx-auto max-w-[1240px] px-5 md:px-8">
-            <SectionHead icon={MapPin} tone="green" eyebrow="Projects near you" title={`What is being built in your ${top?.label.toLowerCase() ?? "area"}`} action={<Link href="/open-data/map" className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:flex">Open the map<ArrowRight size={16} /></Link>} />
+            <SectionHead icon={MapPin} tone="green" eyebrow="Projects near you" title={`What is being built in your ${top ? inSentence(top.label) : "area"}`} action={<Link href="/open-data/map" className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:flex">Open the map<ArrowRight size={16} /></Link>} />
             <div className="snap -mx-5 px-5 pb-2 md:mx-0 md:flex-wrap md:px-0" style={{ gap: 8 }}>
               {areas.map(({ a, n }) => <Link key={a.id} href={`/?area=${a.id}#near`} scroll={false} className={`chip2 min-h-[42px] px-4 text-[14px] no-underline ${a.id === sel.id ? "bg-[var(--ink)] text-white" : "tone-slate"}`}><MapPin size={14} />{a.name}<span className="opacity-60">{n}</span></Link>)}
             </div>
@@ -83,7 +94,7 @@ export default async function Home({ searchParams }: { searchParams: Sp }) {
       {/* Photo strip */}
       {photos.length > 0 && (
         <section className="pb-14 md:pb-20">
-          <div className="mx-auto mb-5 flex max-w-[1240px] items-center gap-3 px-5 md:px-8"><IconChip icon={Camera} tone="sky" size={36} /><div><div className="eyebrow">Seen on site</div><div className="serif text-[22px] font-semibold md:text-[26px]">Verified photos from monitoring visits</div></div></div>
+          <div className="mx-auto mb-5 flex max-w-[1240px] items-center gap-3 px-5 md:px-8"><IconChip icon={Camera} tone="sky" size={36} /><div><div className="eyebrow">Seen on site</div><div className="serif text-[18px] font-semibold">Verified photos from monitoring visits</div></div></div>
           <div className="snap-all px-5 md:px-[max(2rem,calc((100vw-1240px)/2+2rem))]">
             {photos.map((p) => <Link key={p.id} href={p.href} className="relative block h-[260px] w-[72vw] overflow-hidden rounded-[22px] sm:w-[300px] md:h-[300px] md:w-[380px]"><img src={p.thumb} alt={p.caption} className="img-cover" loading="lazy" /><div className="shade absolute inset-0" /><div className="absolute inset-x-4 bottom-3 text-white"><div className="line-clamp-2 text-[14px] font-medium">{p.caption}</div>{p.place && <div className="text-[12px] text-white/75">{p.place}</div>}</div></Link>)}
           </div>
@@ -101,12 +112,32 @@ export default async function Home({ searchParams }: { searchParams: Sp }) {
         </div>
       </section>
 
-      {news.length > 0 && (
-        <section className="mx-auto max-w-[1240px] px-5 pb-14 md:px-8 md:pb-20">
-          <SectionHead icon={Newspaper} tone="slate" eyebrow="Latest" title="News and reports" />
-          <div className="grid gap-4 md:grid-cols-3">{news.map((n) => <Link key={n.id} href={`/open-data/news/${n.id}`} className="panel panel-lift block p-5"><div className="text-[12.5px] muted2">{fmtDate(n.publishedAt, s.profile.timezone)}</div><div className="serif mt-1 text-[18px] font-semibold leading-snug">{n.title}</div><p className="mt-2 line-clamp-3 text-[14px] ink2">{n.body}</p></Link>)}</div>
+      {/* M&E reports */}
+      {latestReports.length > 0 && (
+        <section className="bg-white py-12 md:py-16">
+          <div className="mx-auto max-w-[1240px] px-5 md:px-8">
+            <SectionHead icon={FileStack} tone="brand" eyebrow="M&E reports" title="Annual, quarterly and monthly reports" action={<Link href="/me-reports" className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:flex">All reports<ArrowRight size={16} /></Link>} />
+            <div className="grid gap-4 md:grid-cols-3 md:gap-6">{latestReports.map((r) => <ReportCard key={r.id} r={r} meta={r.publishedAt ? `Published ${fmtDate(r.publishedAt, s.profile.timezone)}` : null} />)}</div>
+            {office.enabled && office.headName && (
+              <Link href="/about" className="panel panel-lift mt-6 flex items-center gap-4 p-4 no-underline md:p-5">
+                <Avatar name={office.headName} photo={headPhoto} size={56} />
+                <div className="min-w-0 flex-1"><div className="text-[13px] muted2">Published by</div><div className="text-[15px] font-semibold text-[var(--ink)]">{office.name}</div><div className="text-[13.5px] ink2">{office.headName}{office.headTitle ? ` · ${office.headTitle}` : ""}</div></div>
+                <ArrowRight size={18} className="flex-none text-[var(--brand)]" />
+              </Link>
+            )}
+            <Link href="/me-reports" className="mt-5 inline-flex items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:hidden">All reports<ArrowRight size={16} /></Link>
+          </div>
         </section>
       )}
+
+      {news.length > 0 && (
+        <section className="mx-auto max-w-[1240px] px-5 pb-14 md:px-8 md:pb-20">
+          <SectionHead icon={Newspaper} tone="slate" eyebrow="Latest" title="News and headlines" />
+          <div className="grid gap-4 md:grid-cols-3">{news.map((n) => <Link key={n.id} href={`/open-data/news/${n.id}`} className="panel panel-lift block overflow-hidden no-underline">{n.coverMediaId && newsCover.get(n.coverMediaId) && <img src={newsCover.get(n.coverMediaId)!} alt="" className="aspect-[16/9] w-full object-cover" loading="lazy" />}<div className="p-5"><div className="text-[12.5px] muted2">{n.featured && <span className="chip2 tone-accent mr-2 min-h-0 px-2 py-0.5 text-[11px]">Featured</span>}{fmtDate(n.publishedAt, s.profile.timezone)}</div><div className="serif mt-1 text-[18px] font-semibold leading-snug">{n.title}</div><p className="mt-2 line-clamp-3 text-[14px] ink2">{n.body}</p></div></Link>)}</div>
+        </section>
+      )}
+
+      {leaders.length > 0 && <section className="mx-auto max-w-[1240px] px-5 pb-14 md:px-8 md:pb-20"><LeadershipStrip leaders={leaders.slice(0, 4)} /></section>}
 
       {/* Report an issue */}
       <section className="mx-auto max-w-[1240px] px-5 pb-16 md:px-8 md:pb-24">
@@ -114,9 +145,9 @@ export default async function Home({ searchParams }: { searchParams: Sp }) {
           <div className="grid md:grid-cols-[1.1fr_1fr]">
             <div className="p-7 md:p-12">
               <IconChip icon={Megaphone} tone="accent" size={44} />
-              <h2 className="serif mt-5 text-[30px] font-semibold leading-tight text-white md:text-[40px]">Seen a problem? Tell us in two minutes.</h2>
+              <h2 className="serif mt-5 text-[18px] font-semibold leading-tight text-white">Seen a problem? Tell us in two minutes.</h2>
               <ol className="mt-6 space-y-4 text-[15.5px] text-white/85">
-                {([[Camera, "Take a photo and say what you saw, in any language."], [MapPin, `Share your location or pick your ${s.areaLevels.at(-1)?.label.toLowerCase() ?? "area"}.`], [Search, "Get a tracking code and follow the reply."]] as const).map(([I, t], i) => <li key={i} className="flex items-start gap-3"><span className="ic h-9 w-9 bg-white/12 text-white"><I size={18} /></span><span className="pt-1.5">{t}</span></li>)}
+                {([[Camera, "Take a photo and say what you saw, in any language."], [MapPin, `Share your location or pick your ${inSentence(s.areaLevels.at(-1)?.label ?? "") ?? "area"}.`], [Search, "Get a tracking code and follow the reply."]] as const).map(([I, t], i) => <li key={i} className="flex items-start gap-3"><span className="ic h-9 w-9 bg-white/12 text-white"><I size={18} /></span><span className="pt-1.5">{t}</span></li>)}
               </ol>
               <div className="mt-8 flex flex-wrap gap-3"><Link href="/report" className="btn2 btn2-light no-underline">Report an issue<ArrowRight size={16} /></Link><Link href="/track" className="btn2 btn2-ghost no-underline">Track a report</Link></div>
               <p className="mt-5 flex items-center gap-1.5 text-[12.5px] text-white/60"><Sparkles size={13} />No account needed. Your name and phone number are never published.</p>

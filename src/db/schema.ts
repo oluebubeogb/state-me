@@ -300,9 +300,59 @@ export const contentItems = pgTable("content_items", {
   authorId: uuid("author_id"),
   sourceFileId: uuid("source_file_id"),
   sourceRef: text("source_ref"),
+  /** Featured headlines show first on the public home page and news list. */
+  featured: boolean("featured").notNull().default(false),
+  coverMediaId: uuid("cover_media_id"),
   createdAt: created(),
   updatedAt: updated(),
 }, (t) => [index("content_kind_idx").on(t.kind, t.lifecycle)]);
+
+/* ---------------- periodic M&E reports (annual / quarterly / monthly) ---------------- */
+
+export const reportPeriodEnum = pgEnum("report_period", ["annual", "quarterly", "monthly"]);
+
+/**
+ * Published M&E reports by period. Same lifecycle as other content (draft > in_review > published > archived, trash).
+ * The PDF is the uploaded file when present, otherwise generated from the body on download.
+ */
+export const meReports = pgTable("me_reports", {
+  id: id(),
+  slug: text("slug").notNull(),
+  title: text("title").notNull(),
+  periodType: reportPeriodEnum("period_type").notNull(),
+  year: integer("year").notNull(),
+  quarter: integer("quarter"),
+  month: integer("month"),
+  summary: text("summary").notNull().default(""),
+  body: text("body").notNull().default(""),
+  highlights: jsonb("highlights").$type<{ label: string; value: string; note?: string }[]>().notNull().default([]),
+  mdaId: uuid("mda_id").references(() => mdas.id, { onDelete: "set null" }),
+  sectorId: uuid("sector_id").references(() => sectors.id, { onDelete: "set null" }),
+  coverMediaId: uuid("cover_media_id"),
+  fileKey: text("file_key"),
+  fileName: text("file_name"),
+  publisher: text("publisher"),
+  lifecycle: lifecycleEnum("lifecycle").notNull().default("draft"),
+  prevLifecycle: lifecycleEnum("prev_lifecycle"),
+  publishedAt: timestamp("published_at", { withTimezone: true }),
+  authorId: uuid("author_id"),
+  createdAt: created(),
+  updatedAt: updated(),
+}, (t) => [uniqueIndex("me_reports_slug_uq").on(t.slug), index("me_reports_period_idx").on(t.periodType, t.year, t.lifecycle)]);
+
+/** Public leadership list (e.g. the executive, the head of the M&E office, commissioners), admin-managed. */
+export const leaders = pgTable("leaders", {
+  id: id(),
+  name: text("name").notNull(),
+  title: text("title").notNull(),
+  grouping: text("grouping").notNull().default("executive"), // executive | office | cabinet
+  bio: text("bio"),
+  photoMediaId: uuid("photo_media_id"),
+  sortOrder: integer("sort_order").notNull().default(0),
+  visible: boolean("visible").notNull().default(true),
+  createdAt: created(),
+  updatedAt: updated(),
+});
 
 /* ---------------- results framework ---------------- */
 

@@ -19,6 +19,13 @@ for (const [name, vp, mobile] of [["desktop", { width: 1440, height: 900 }, fals
   await shot(a, `/stories/${P.story}`, "05-story");
   await shot(a, "/search?q=road", "06-search-public");
   await shot(s, "/find?q=How%20much%20has%20been%20spent%20on%20health", "07-search-staff-answer");
+  await shot(a, "/me-reports", "08-me-reports");
+  await shot(a, "/me-reports?type=quarterly&year=2026", "09-me-reports-filtered");
+  if (P.report) await shot(a, `/me-reports/${P.report}`, "10-me-report-detail");
+  await shot(a, "/about", "11-about-office");
+  await shot(s, "/admin/office", "12-admin-office");
+  await shot(s, "/publications", "13-publications-staff");
+  await shot(a, "/search?q=Q2%202026%20report", "14-search-report");
   await staff.close(); await anon.close();
 }
 await browser.close();

@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { mkdtempSync, writeFileSync, mkdirSync } from "fs";
 import path from "path";
 import os from "os";
-import { scanRepo, scanFiles, loadTerms } from "../scripts/check-no-state";
+import { scanRepo, scanFiles, loadTerms, isAllowed } from "../scripts/check-no-state";
 
 describe("no hard-coded state", () => {
   it("the repository contains no state names, country or currency literals", () => {
@@ -27,5 +27,20 @@ describe("no hard-coded state", () => {
     const f = path.join(dir, "x.ts");
     writeFileSync(f, "const a = 'Abcdef'; const b = 'xAbc';\nconst c = 'Abc';\n");
     expect(scanFiles([f], terms, dir).map((h) => h.line)).toEqual([2]);
+  });
+
+  it("allows named places only in state config and seed content files", () => {
+    const terms = loadTerms();
+    for (const a of terms.allow ?? []) expect(a.startsWith("config/"), a).toBe(true);
+    expect(isAllowed("config/x/seed.json", ["config/x/"])).toBe(true);
+    expect(isAllowed("config/x.json", ["config/x.json"])).toBe(true);
+    expect(isAllowed("src/lib/x.ts", ["config/x/"])).toBe(false);
+    expect(isAllowed("config/xy.json", ["config/x.json"])).toBe(false);
+    const dir = mkdtempSync(path.join(os.tmpdir(), "nostate-"));
+    mkdirSync(path.join(dir, "config", "s"), { recursive: true });
+    const f = path.join(dir, "config", "s", "seed.json");
+    writeFileSync(f, `{"name": "${terms.everywhere[0]}"}`);
+    expect(scanFiles([f], { ...terms, allow: ["config/s/"] }, dir)).toEqual([]);
+    expect(scanFiles([f], { ...terms, allow: [] }, dir).length).toBe(1);
   });
 });

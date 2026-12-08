@@ -28,7 +28,7 @@ export default async function DashboardPreview() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <div className="eyebrow flex items-center gap-2"><CalendarDays size={13} />Executive overview · {d.fy?.label} · fourth quarter</div>
-              <h1 className="display mt-2 text-[34px] md:text-[48px]">The state of delivery</h1>
+              <h1 className="display mt-2 text-[18px]">The state of delivery</h1>
             </div>
             <div className="flex gap-2"><button className="btn2 btn2-soft min-h-[42px] text-[14px]">All MDAs</button><button className="btn2 btn2-primary min-h-[42px] text-[14px]">Export brief</button></div>
           </div>
@@ -39,7 +39,7 @@ export default async function DashboardPreview() {
               <div className="relative min-h-[220px]"><img src={IMG.officer} alt="An M&E officer verifying a culvert" className="img-cover absolute inset-0" /><span className="chip2 glass absolute bottom-3 left-3 text-[var(--ink)]">Verified visit · {d.lgas[2]?.name}</span></div>
               <div className="p-6 md:p-9">
                 <div className="flex flex-wrap items-center gap-2"><IconChip icon={Sparkles} tone="violet" size={32} /><span className="text-[13px] font-semibold">The quarter in brief</span><span className="chip2 tone-green ml-auto"><ShieldCheck size={13} />Approved by the M&E Director</span></div>
-                <p className="serif mt-4 text-[20px] leading-[1.55] md:text-[23px]">
+                <p className="serif mt-4 text-[17px] leading-[1.55] md:text-[18px]">
                   Money is moving faster than work on the ground. We have released <Link href={q("budget.released", f)} className="fig">{money(d.released)}</Link>, {perHundred(d.released, d.budget, sym)} budgeted, yet only <Link href={q("budget.spent", f)} className="fig">{money(d.spent)}</Link> has been spent. {best && <>{best.name} leads at <Link href={q("budget.spent", { ...f, mda: best.id })} className="fig">{pct(best.pct)}</Link></>}{worst && <>, while {worst.name} trails at <Link href={q("budget.spent", { ...f, mda: worst.id })} className="fig">{pct(worst.pct)}</Link></>}. <Link href={q("projects.count", { rag: "red" })} className="fig">{num(d.ragN("red"))} projects</Link> are off track and need a decision this month.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3 text-[13px] muted2"><span className="flex items-center gap-1.5"><Clock size={14} />3 min read</span><Link href="/reports" className="flex items-center gap-1 font-medium text-[var(--brand)]">Read the full brief with photos<ArrowRight size={15} /></Link></div>
@@ -56,7 +56,7 @@ export default async function DashboardPreview() {
           </section>
           <section className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
             {([[HardHat, "brand", "Projects", num(d.nProj), q("projects.count")], [Receipt, "sky", "Contract sums", money(d.contract), q("projects.contract")], [Coins, "accent", "Paid to contractors", money(d.paid), q("projects.paid")], [MessageSquareText, "violet", "Citizen reports", num(d.nRep), q("reports.count", {}, "status")]] as const).map(([I, t, l, v, h]) => (
-              <Link key={l} href={h} className="panel panel-lift flex items-center gap-3 p-4"><IconChip icon={I} tone={t} size={38} /><div className="min-w-0"><div className="truncate text-[12.5px] muted2">{l}</div><div className="serif text-[20px] font-semibold leading-tight">{v}</div></div></Link>
+              <Link key={l} href={h} className="panel panel-lift flex items-center gap-3 p-4"><IconChip icon={I} tone={t} size={38} /><div className="min-w-0"><div className="truncate text-[12.5px] muted2">{l}</div><div className="serif text-[17px] font-semibold leading-tight">{v}</div></div></Link>
             ))}
           </section>
 

@@ -7,6 +7,7 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { isMediaPublic } from "../media-access";
 import { embedText } from "./embed";
+import { periodKeywords, periodLong, type PeriodType } from "../me-reports";
 
 export interface Doc {
   chunk?: number; title: string; body?: string; sub?: string; url: string; publicUrl?: string; facets?: Record<string, string>;
@@ -89,6 +90,16 @@ export async function buildDocs(type: string, id: string, n?: Names): Promise<Do
       if (!c || c.lifecycle === "trashed") return [];
       const pub = c.lifecycle === "published";
       return [{ title: c.title, body: clip(c.body), sub: c.kind.replace(/_/g, " "), url: `/content/${id}`, publicUrl: pub ? `/open-data/news/${id}` : "", facets: { kind: "news" }, visibility: pub ? "public" : "internal", published: pub, mdaId: c.mdaId, areaPath: areaPath(c.areaId) }];
+    }
+    case "me_report": {
+      const [r] = await db.select().from(schema.meReports).where(eq(schema.meReports.id, id));
+      if (!r || r.lifecycle === "trashed") return [];
+      const pub = r.lifecycle === "published";
+      const mda = r.mdaId ? N.mda.get(r.mdaId) : null;
+      const p = { periodType: r.periodType as PeriodType, year: r.year, quarter: r.quarter, month: r.month };
+      const thumb = r.coverMediaId ? (await db.select({ t: schema.media.thumbKey }).from(schema.media).where(eq(schema.media.id, r.coverMediaId)))[0]?.t ?? null : null;
+      return [{ title: r.title, body: clip(`${r.summary} ${r.highlights.map((h) => `${h.label} ${h.value}`).join(" ")} ${r.body}`), sub: [periodLong(p), mda?.shortName ?? mda?.name, r.publisher].filter(Boolean).join(" · "),
+        url: `/publications/${id}`, publicUrl: pub ? `/me-reports/${r.slug}` : "", facets: { kind: "me_report", period: periodKeywords(p), mda: mda?.name ?? "" }, visibility: pub ? "public" : "internal", published: pub, mdaId: r.mdaId, thumbKey: thumb }];
     }
     case "citizen_report": {
       const [r] = await db.select().from(schema.citizenReports).where(eq(schema.citizenReports.id, id));
@@ -178,7 +189,7 @@ export async function reindexAll() {
   const sets: [string, string[]][] = [
     ["project", await ids("projects")], ["budget_line", await ids("budget_lines")], ["mda", [...N.mda.keys()]], ["area", [...N.area.keys()]],
     ["indicator", await ids("indicators")], ["evaluation", await ids("evaluations")], ["story", await ids("stories")], ["content_item", await ids("content_items")],
-    ["citizen_report", await ids("citizen_reports")], ["source_file", await ids("source_files")],
+    ["citizen_report", await ids("citizen_reports")], ["source_file", await ids("source_files")], ["me_report", await ids("me_reports")],
     ["photo", (await db.select({ id: schema.media.id }).from(schema.media).where(inArray(schema.media.ownerType, ["site_visit", "story", "citizen_report"]))).map((r) => r.id)],
   ];
   const { embedAvailable } = await import("./embed");

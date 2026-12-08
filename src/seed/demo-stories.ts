@@ -1,6 +1,6 @@
 /**
- * Demo stories, page summaries, hero image and search index. Uses the normal libraries (saveStory, transition,
- * rulesSummary) so the demo exercises the same lifecycle and audit trail as real use.
+ * Seeded stories, page summaries, hero images and search index. Uses the normal libraries (saveStory, transition,
+ * rulesSummary) so seeded content goes through the same lifecycle and audit trail as real use.
  */
 import { randomUUID } from "crypto";
 import { eq } from "drizzle-orm";
@@ -13,9 +13,11 @@ import { putObject } from "@/lib/storage";
 import { publicCopy, thumbnail } from "@/lib/images";
 import { setHero } from "@/lib/imagery";
 import { reindexAll } from "@/lib/search/index";
-import { demoImage, variant } from "./demo-images";
+import { demoImage, variant, frame } from "./demo-images";
+import type { LoadedContent } from "./content-file";
 
-export async function seedStories() {
+export async function seedStories(L: LoadedContent | null = null) {
+  const C = L?.content ?? null;
   const [dirU] = await db.select().from(schema.users).where(eq(schema.users.username, "me.director"));
   const [analystU] = await db.select().from(schema.users).where(eq(schema.users.username, "me.analyst"));
   if (!dirU) return { stories: 0 };
@@ -51,7 +53,26 @@ export async function seedStories() {
     }) },
   ];
   let n = 0;
-  for (const d of defs) {
+  if (C?.stories?.length) {
+    const all = await db.select().from(schema.projects);
+    for (const cs of C.stories) {
+      const p = projects.find((x) => x.code === cs.project) ?? all.find((x) => x.code === cs.project);
+      if (!p) continue;
+      const fill = (t: string) => t.replaceAll("{place}", place(p)).replaceAll("{progress}", `[[project.progress:${p.id}]]`).replaceAll("{paid}", `[[project.paid:${p.id}]]`).replaceAll("{contract}", `[[project.contract:${p.id}]]`);
+      const input: StoryInput = { kind: cs.kind as StoryInput["kind"], title: cs.title, dek: cs.dek, byline: cs.byline, featured: !!cs.featured, projectId: p.id, quotes: cs.quotes, body: fill(cs.body) };
+      const st = await saveStory(author, null, input, { source: "manual", sources: [{ type: "project", id: p.id, label: `${p.code} · ${p.title}` }, ...visits.filter((v) => v.projectId === p.id).slice(0, 3).map((v) => ({ type: "site_visit" as const, id: v.id, label: `Verified site visit, ${v.visitedAt.toISOString().slice(0, 10)}` }))] });
+      const files = [];
+      for (const [k, [name, caption]] of ([[cs.hero, `${cs.title}, ${place(p)}`], ...(cs.gallery ?? [])] as [string, string][]).entries()) {
+        const buf = await frame(name, 9000 + n * 17 + k, 1600).catch(() => null);
+        if (buf) files.push({ name: `${name}.jpg`, type: "image/jpeg", data: buf, caption });
+      }
+      if (files.length) { await addStoryPhotos(author, st.id, files.slice(0, 1), "hero"); if (files.length > 1) await addStoryPhotos(author, st.id, files.slice(1), "gallery"); }
+      await transition(author, "story", st.id, "submit");
+      await transition(director, "story", st.id, "publish");
+      n++;
+    }
+  }
+  for (const d of C?.stories?.length ? [] : defs) {
     const p = best(d.sec);
     if (!p) continue;
     const st = await saveStory(author, null, d.input(p), { source: "manual", sources: [{ type: "project", id: p.id, label: `${p.code} · ${p.title}` }, ...visits.filter((v) => v.projectId === p.id).slice(0, 3).map((v) => ({ type: "site_visit" as const, id: v.id, label: `Verified site visit, ${v.visitedAt.toISOString().slice(0, 10)}` }))] });
@@ -75,20 +96,24 @@ export async function seedStories() {
   for (const [page, id] of pages) {
     try {
       const r = await rulesSummary(page, id);
-      await db.insert(schema.narratives).values({ kind: "page_summary", period: fy?.label ?? "current", scope: { page, id }, body: [`## ${r.headline}`, ...r.paras].join("\n\n"), source: "rules", lifecycle: "published", authorId: director.id, approvedBy: director.id });
+      const paras = page === "dashboard" && C?.dashboardNote ? [...r.paras, C.dashboardNote] : r.paras;
+      await db.insert(schema.narratives).values({ kind: "page_summary", period: fy?.label ?? "current", scope: { page, id }, body: [`## ${r.headline}`, ...paras].join("\n\n"), source: "rules", lifecycle: "published", authorId: director.id, approvedBy: director.id });
     } catch { /* skip pages without data */ }
   }
 
-  /* state hero image */
-  const hero = await demoImage("hero-borehole");
-  if (hero) {
-    const key = `site/home-${randomUUID()}.webp`;
-    await putObject(key, hero, "image/webp");
-    const tk = key.replace(/\.webp$/, "-thumb.webp"), pk = key.replace(/\.webp$/, "-public.webp");
+  /* hero images */
+  const heroes: [string, string, string][] = C?.heroes ? Object.entries(C.heroes).map(([slot, h]) => [slot, h!.image, h!.caption]) : [["home", "hero-borehole", "A solar borehole serving three communities"]];
+  for (const [i, [slot, name, caption]] of heroes.entries()) {
+    const hero = C ? await frame(name, 31 + i, 1920).catch(() => null) : await demoImage(name);
+    if (!hero) continue;
+    const ext = C ? "jpg" : "webp", type = C ? "image/jpeg" : "image/webp";
+    const key = `site/${slot}-${randomUUID()}.${ext}`;
+    await putObject(key, hero, type);
+    const tk = key.replace(/\.\w+$/, "-thumb.webp"), pk = key.replace(/\.\w+$/, "-public.webp");
     await putObject(tk, await thumbnail(hero), "image/webp");
     await putObject(pk, await publicCopy(hero), "image/webp");
-    const [m] = await db.insert(schema.media).values({ ownerType: "site_banner", ownerId: randomUUID(), key, thumbKey: tk, publicKey: pk, contentType: "image/webp", filename: "hero.webp", size: hero.length, caption: "Illustrative photo: a solar borehole serving three communities", approved: true }).returning();
-    await setHero("home", m.id, "Illustrative photo: a solar borehole serving three communities");
+    const [m] = await db.insert(schema.media).values({ ownerType: "site_banner", ownerId: randomUUID(), key, thumbKey: tk, publicKey: pk, contentType: type, filename: `${slot}.${ext}`, size: hero.length, caption, approved: true }).returning();
+    await setHero(slot as Parameters<typeof setHero>[0], m.id, caption);
   }
   const docs = await reindexAll();
   return { stories: n, docs };

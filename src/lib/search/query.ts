@@ -13,7 +13,7 @@ export const TYPE_GROUP: Record<string, { key: string; label: string }> = {
   project: { key: "project", label: "Projects" }, story: { key: "story", label: "Stories" }, budget_line: { key: "budget", label: "Budget lines" },
   mda: { key: "mda", label: "MDAs" }, area: { key: "place", label: "Places" }, indicator: { key: "indicator", label: "Indicators" },
   evaluation: { key: "evaluation", label: "Evaluations" }, content_item: { key: "news", label: "News & reports" }, citizen_report: { key: "report", label: "Citizen reports" },
-  source_file: { key: "document", label: "Documents" }, photo: { key: "photo", label: "Photos" },
+  source_file: { key: "document", label: "Documents" }, me_report: { key: "me_report", label: "M&E reports" }, photo: { key: "photo", label: "Photos" },
 };
 /** Scope chip (group key) -> entity types. "place" covers areas and MDAs; "document" covers uploads and news. */
 export function typesForGroup(key: string): string[] {

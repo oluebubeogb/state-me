@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { inSentence } from "@/lib/text";
 import { desc, eq, ne } from "drizzle-orm";
 import { ArrowRight, Building2, Coins, HardHat, Layers, MapPin, MessageSquareText, PiggyBank, Receipt, Target, TriangleAlert, Wallet, FileText } from "lucide-react";
 import { db, schema } from "@/db";
@@ -84,7 +85,7 @@ export default async function Dashboard({ f, base = "/explore", publicMode = fal
       </section>
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
         {([[HardHat, "brand", "Projects", num(nProj), q("projects.count", pf)], [Receipt, "sky", "Contract sums", money(contract), q("projects.contract", pf)], [Coins, "accent", "Paid to contractors", money(paid), q("projects.paid", pf)], [MessageSquareText, "violet", publicMode ? "Citizen reports" : "Open citizen reports", num(publicMode ? nRep : openRep), q("reports.count", rf, "status")]] as const).map(([I, t, l, val, h]) => (
-          <Link key={l} href={h} className="panel panel-lift flex items-center gap-3 p-4"><IconChip icon={I} tone={t} size={38} /><div className="min-w-0"><div className="truncate text-[12.5px] muted2">{l}</div><div className="serif text-[20px] font-semibold leading-tight">{val}</div></div></Link>
+          <Link key={l} href={h} className="panel panel-lift flex items-center gap-3 p-4"><IconChip icon={I} tone={t} size={38} /><div className="min-w-0"><div className="truncate text-[12.5px] muted2">{l}</div><div className="serif text-[17px] font-semibold leading-tight">{val}</div></div></Link>
         ))}
       </section>
 
@@ -139,7 +140,7 @@ export default async function Dashboard({ f, base = "/explore", publicMode = fal
 
       {byArea.groups.length > 0 && (
         <section className="panel p-5 md:p-7">
-          <div className="mb-4 flex items-center gap-3"><IconChip icon={MapPin} tone="green" size={34} /><h3 className="text-[16px] font-semibold">Projects by {areaLevel?.label.toLowerCase() ?? "area"}</h3><Link href={q("projects.count", pf, "area")} className="ml-auto text-[13px] text-[var(--brand)]">Breakdown</Link></div>
+          <div className="mb-4 flex items-center gap-3"><IconChip icon={MapPin} tone="green" size={34} /><h3 className="text-[16px] font-semibold">Projects by {inSentence(areaLevel?.label ?? "") ?? "area"}</h3><Link href={q("projects.count", pf, "area")} className="ml-auto text-[13px] text-[var(--brand)]">Breakdown</Link></div>
           <ul className="grid gap-x-8 gap-y-3 md:grid-cols-2">{byArea.groups.slice(0, 12).map((g) => <li key={g.key}><Link href={g.key === "__none" ? q("projects.count", { ...pf, area: g.key }) : publicMode ? `/open-data/places/${g.key}` : `/dashboard/area/${g.key}`} className="block"><div className="flex justify-between text-[14px]"><span className="truncate">{g.label}</span><span className="serif font-semibold">{num(g.value)}</span></div><div className="bar-track mt-1"><div className="bar-fill" style={{ width: `${(g.value / maxArea) * 100}%`, background: "var(--brand)" }} /></div></Link></li>)}</ul>
         </section>
       )}

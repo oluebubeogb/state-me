@@ -15,7 +15,7 @@ export default function ReportForm({ categories, projects, areas, areaLabel, ini
     <div className="card p-6 text-center">
       <h2>Thank you, your report was received</h2>
       <p className="mt-2">Your tracking code is</p>
-      <div className="my-3 font-mono text-3xl font-bold tracking-widest text-brand">{state.code}</div>
+      <div className="my-3 font-mono text-[18px] font-bold tracking-widest text-brand">{state.code}</div>
       <p className="text-sm muted">Keep this code. Use it on the <a href={`/track?code=${state.code}`}>track page</a> to follow what happens next.</p>
     </div>
   );

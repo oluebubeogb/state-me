@@ -48,7 +48,7 @@ export default async function Setup({ searchParams }: { searchParams: Promise<{ 
             <div className="grid gap-6 md:grid-cols-2">
               <form action={setupLoadConfig} className="space-y-3">
                 <h2>Load a state config file</h2>
-                <p className="text-sm muted">Upload a JSON file shaped like <code>config/state.example.json</code> (profile, admin levels, areas, sectors, MDAs, economic classes, fiscal years, AI models). Leave empty to load the server&apos;s STATE_CONFIG file (a fictional demo state by default).</p>
+                <p className="text-sm muted">Upload a JSON file shaped like <code>config/state.example.json</code> (profile, admin levels, areas, sectors, MDAs, economic classes, fiscal years, AI models). Leave empty to load the server&apos;s STATE_CONFIG file.</p>
                 <input type="file" name="config" accept="application/json,.json" className="input" />
                 <button className="btn-primary">Load config</button>
               </form>
@@ -60,8 +60,8 @@ export default async function Setup({ searchParams }: { searchParams: Promise<{ 
             </div>
           ) : step === 1 ? (
             <form action={setupProfile} className="grid gap-4 md:grid-cols-2">
-              {field("name", "State name *", p.name, { required: true, placeholder: "e.g. Demo State" })}
-              {field("officialName", "Official name", p.officialName, { placeholder: "e.g. Demo State Government" })}
+              {field("name", "State name *", p.name, { required: true, placeholder: "e.g. <Name> State" })}
+              {field("officialName", "Official name", p.officialName, { placeholder: "e.g. <Name> State Government" })}
               {field("shortName", "Short name", p.shortName)}
               {field("country", "Country", p.country)}
               {field("executiveTitle", "Title of the chief executive", p.executiveTitle, { placeholder: "e.g. Governor" })}

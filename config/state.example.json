@@ -14,7 +14,7 @@
     "logo": "demo-logo.svg",
     "currency": {
       "code": "DMC",
-      "symbol": "D$",
+      "symbol": "¤",
       "locale": "en-GB",
       "name": "Demo credit"
     },

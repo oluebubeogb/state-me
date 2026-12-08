@@ -23,7 +23,7 @@ export function ProjectCard({ href, title, img, rag, place, progress, className 
         <RagChip rag={rag} className="absolute left-3 top-3" />
       </div>
       <div className="p-5">
-        <h3 className="serif line-clamp-2 text-[19px] font-semibold leading-snug">{title}</h3>
+        <h3 className="serif line-clamp-2 text-[17px] font-semibold leading-snug">{title}</h3>
         <div className="mt-3 flex items-center gap-3 text-[13px] muted2">{place && <span className="flex min-w-0 items-center gap-1 truncate"><MapPin size={13} />{place}</span>}<span className="ml-auto font-medium text-[var(--ink)]">{Math.round(progress)}% built</span></div>
         <div className="bar-track mt-2"><div className="bar-fill" style={{ width: `${Math.min(100, progress)}%`, background: RAG_CHIP[rag].tone === "red" ? "#d64545" : RAG_CHIP[rag].tone === "amber" ? "#e39a1b" : "#12a26b" }} /></div>
       </div>

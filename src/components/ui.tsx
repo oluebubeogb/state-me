@@ -50,7 +50,7 @@ export function Kpi({ label, value, sub, caption, href, tone, icon = ChartColumn
     <Link href={href} className="panel panel-lift group block p-5 text-[var(--ink)] no-underline md:p-6" title="Open the breakdown">
       <div className="flex items-center justify-between"><IconChip icon={icon} tone={t} /><ArrowUpRight size={18} className="text-[var(--ink-3)] opacity-0 transition group-hover:opacity-100" /></div>
       <div className="mt-4 text-[13px] font-medium muted2">{label}</div>
-      <div className="serif mt-0.5 text-[28px] font-semibold leading-tight num md:text-[32px]">{value}</div>
+      <div className="serif mt-0.5 text-[20px] font-semibold leading-tight num md:text-[24px]">{value}</div>
       {meter && <div className="bar-track mt-3"><div className="bar-fill" style={{ width: `${Math.max(0, Math.min(100, meter.pct))}%`, background: meterColor }} /></div>}
       {(caption ?? sub) && <p className="mt-3 text-[14px] leading-snug ink2">{caption ?? sub}</p>}
     </Link>

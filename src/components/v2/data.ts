@@ -37,7 +37,7 @@ export async function previewData(mode: "public" | "internal") {
   return { s, lk, money, fy, f, q, budget, released, spent, nProj, contract, paid, nRep, nInd, quarters, ragN, indN, mdaPerf, lgas, byArea: byArea.groups };
 }
 
-/** Per 100 units of currency: "D$58 of every D$100". */
+/** Per 100 units of currency: "₦58 of every ₦100" (symbol from settings). */
 export function perHundred(part: number, whole: number, symbol: string) {
   const n = whole ? Math.round((part / whole) * 100) : 0;
   return `${symbol}${n} of every ${symbol}100`;

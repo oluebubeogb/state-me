@@ -12,7 +12,7 @@ export interface SearchAnswer { question: string; parts: (string | { text: strin
 export interface SearchData { query: string; answer?: SearchAnswer; groups: SearchGroup[]; photos?: { src: string; caption: string; href: string }[] }
 
 export const SUGGESTIONS = ["Which projects are behind schedule?", "How much has been released this quarter?", "Boreholes completed this year", "Schools with new classrooms", "Reports about flooding"];
-const SCOPES: { key: string; label: string }[] = [{ key: "all", label: "All" }, { key: "project", label: "Projects" }, { key: "budget", label: "Budget" }, { key: "place", label: "Places" }, { key: "story", label: "Stories" }, { key: "document", label: "Documents" }, { key: "photo", label: "Photos" }, { key: "report", label: "Citizen reports" }];
+const SCOPES: { key: string; label: string }[] = [{ key: "all", label: "All" }, { key: "project", label: "Projects" }, { key: "budget", label: "Budget" }, { key: "place", label: "Places" }, { key: "story", label: "Stories" }, { key: "me_report", label: "M&E reports" }, { key: "document", label: "Documents" }, { key: "photo", label: "Photos" }, { key: "report", label: "Citizen reports" }];
 
 function Ic({ k, size = 40 }: { k: IconKey; size?: number }) { const I = ICONS[k]; return <span className={`ic ${TONE[k]}`} style={{ width: size, height: size, borderRadius: size * 0.32 }}><I size={size * 0.46} strokeWidth={1.9} /></span>; }
 
@@ -24,7 +24,7 @@ export default function SearchPalette({ data, onClose, query, onQuery, loading =
         <div className="flex items-center gap-3 px-4 pt-3 pb-2 md:px-6 md:pt-5">
           <button onClick={onClose} className="ic tone-slate h-11 w-11 md:hidden" aria-label="Close search"><ArrowLeft size={20} /></button>
           <Search size={22} className="hidden text-[var(--brand)] md:block" />
-          <input autoFocus value={q} onChange={(e) => onQuery?.(e.target.value)} placeholder="Ask anything, or search projects, places, budgets…" aria-label="Search" className="min-w-0 flex-1 bg-transparent py-2 text-[17px] outline-none placeholder:text-[var(--ink-3)] md:text-[19px]" />
+          <input autoFocus value={q} onChange={(e) => onQuery?.(e.target.value)} placeholder="Ask anything, or search projects, places, budgets…" aria-label="Search" className="min-w-0 flex-1 bg-transparent py-2 text-[17px] outline-none placeholder:text-[var(--ink-3)]" />
           {loading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--brand)] border-t-transparent" />}
           {q && <button onClick={() => onQuery?.("")} className="ic tone-slate h-8 w-8" aria-label="Clear"><X size={15} /></button>}
           <span className="kbd hidden md:inline-flex">esc</span>
@@ -36,7 +36,7 @@ export default function SearchPalette({ data, onClose, query, onQuery, loading =
           {q && data?.answer && (
             <section className="rounded-[20px] p-5 md:p-6" style={{ background: "linear-gradient(135deg, var(--tint) 0%, #fff 70%)", boxShadow: "inset 0 0 0 1px var(--line)" }}>
               <div className="flex items-center gap-2.5"><span className="ic tone-violet h-8 w-8"><Sparkles size={16} /></span><span className="text-[13px] font-semibold">Answer</span><span className="chip2 tone-slate ml-auto text-[11.5px]"><ShieldCheck size={12} />{mode === "public" ? "From published records" : "Only records you may see"}</span></div>
-              <p className="serif mt-3 text-[19px] leading-relaxed md:text-[21px]">{data.answer.parts.map((p, i) => typeof p === "string" ? <span key={i}>{p}</span> : <Link key={i} href={p.href} className="fig">{p.text}</Link>)}</p>
+              <p className="serif mt-3 text-[17px] leading-relaxed">{data.answer.parts.map((p, i) => typeof p === "string" ? <span key={i}>{p}</span> : <Link key={i} href={p.href} className="fig">{p.text}</Link>)}</p>
               <div className="mt-4 flex flex-wrap gap-2">{data.answer.drills.map((d) => <Link key={d.href} href={d.href} className="btn2 btn2-soft min-h-[40px] px-4 text-[13.5px]">{d.label}<ArrowRight size={15} /></Link>)}</div>
               <div className="mt-4 text-[12px] font-semibold uppercase tracking-[.12em] muted2">Sources</div>
               <ol className="mt-2 grid gap-2 sm:grid-cols-3">{data.answer.sources.map((s, i) => <li key={s.href}><Link href={s.href} className="flex items-center gap-2 rounded-xl bg-white p-2 text-[13px] shadow-[var(--shadow-sm)]"><span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-[var(--ink)] text-[11px] font-bold text-white">{i + 1}</span><span className="line-clamp-2 leading-snug">{s.label}</span></Link></li>)}</ol>

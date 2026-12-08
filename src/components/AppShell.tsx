@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { headers } from "next/headers";
 import type { LucideIcon } from "lucide-react";
-import { Activity, BookOpen, Building2, ChartColumn, ClipboardCheck, Cog, FileStack, FileText, FlaskConical, Globe, Image as ImageIcon, LayoutGrid, Map, Menu, MessageSquareText, Route, ScrollText, Sparkles, Target, TriangleAlert, Users, Wallet, Camera, Library } from "lucide-react";
+import { Activity, BookOpen, Building2, ChartColumn, ClipboardCheck, Cog, FileStack, FileText, FlaskConical, Globe, Image as ImageIcon, LayoutGrid, Map, Menu, MessageSquareText, Route, ScrollText, Sparkles, Target, TriangleAlert, Users, Wallet, Camera, Library, Landmark } from "lucide-react";
 import { getSettings } from "@/lib/settings";
 import { getViewer } from "@/lib/auth";
 import { can, roleLabel, type Permission } from "@/lib/rbac";
@@ -26,8 +26,10 @@ const NAV: Item[] = [
   { href: "/newsroom", label: "Stories", group: "Content", icon: BookOpen },
   { href: "/ingest", label: "Documents & imports", group: "Content", perm: "ingest.upload", icon: FileStack },
   { href: "/content", label: "Content & lifecycle", group: "Content", icon: Library },
-  { href: "/reports", label: "Reports & exports", group: "Content", icon: FileText },
+  { href: "/publications", label: "M&E reports", group: "Content", icon: FileStack },
+  { href: "/reports", label: "Exports & narratives", group: "Content", icon: FileText },
   { href: "/admin/settings", label: "State settings", group: "Admin", perm: "settings.manage", icon: Cog },
+  { href: "/admin/office", label: "M&E office & leadership", group: "Admin", perm: "office.manage", icon: Landmark },
   { href: "/admin/geography", label: "Geography & MDAs", group: "Admin", perm: "settings.manage", icon: Globe },
   { href: "/admin/users", label: "Users & roles", group: "Admin", perm: "users.manage", icon: Users },
   { href: "/admin/ai", label: "AI settings", group: "Admin", perm: "settings.manage", icon: Sparkles },

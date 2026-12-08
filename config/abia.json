@@ -1,0 +1,691 @@
+{
+  "seed": "abia/seed.json",
+  "profile": {
+    "name": "Abia State",
+    "shortName": "Abia",
+    "officialName": "Abia State Government",
+    "country": "Federal Republic of Nigeria",
+    "tagline": "See where public money goes, and what it changes in every community.",
+    "executiveTitle": "Governor",
+    "meUnitName": "Office of the Special Adviser to the Governor on Monitoring and Evaluation",
+    "contactEmail": "",
+    "contactPhone": "",
+    "primaryColor": "#0E6B3A",
+    "accentColor": "#C99A2E",
+    "logo": "abia/emblem.svg",
+    "currency": {
+      "code": "NGN",
+      "symbol": "₦",
+      "locale": "en-NG",
+      "name": "Naira"
+    },
+    "timezone": "Africa/Lagos",
+    "mapCenter": {
+      "lat": 5.45,
+      "lng": 7.52,
+      "zoom": 9
+    },
+    "fiscalYearStartMonth": 1,
+    "fiscalYears": [
+      {
+        "label": "2025",
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "published": true
+      },
+      {
+        "label": "2026",
+        "start": "2026-01-01",
+        "end": "2026-12-31",
+        "current": true,
+        "published": true
+      }
+    ],
+    "planTitle": "Abia State budget and development programme"
+  },
+  "areaLevels": [
+    {
+      "key": "lga",
+      "label": "LGA",
+      "plural": "LGAs"
+    },
+    {
+      "key": "community",
+      "label": "Town",
+      "plural": "Towns"
+    }
+  ],
+  "areas": [
+    {
+      "code": "ABN",
+      "name": "Aba North",
+      "lat": 5.135,
+      "lng": 7.37,
+      "children": [
+        {
+          "code": "ABN-01",
+          "name": "Ogbor Hill",
+          "lat": 5.141,
+          "lng": 7.372
+        },
+        {
+          "code": "ABN-02",
+          "name": "Eziama",
+          "lat": 5.126,
+          "lng": 7.358
+        },
+        {
+          "code": "ABN-03",
+          "name": "Osusu",
+          "lat": 5.132,
+          "lng": 7.351
+        },
+        {
+          "code": "ABN-04",
+          "name": "Umuola",
+          "lat": 5.146,
+          "lng": 7.385
+        }
+      ]
+    },
+    {
+      "code": "ABS",
+      "name": "Aba South",
+      "lat": 5.105,
+      "lng": 7.36,
+      "children": [
+        {
+          "code": "ABS-01",
+          "name": "Ariaria",
+          "lat": 5.107,
+          "lng": 7.338
+        },
+        {
+          "code": "ABS-02",
+          "name": "Eziukwu",
+          "lat": 5.112,
+          "lng": 7.355
+        },
+        {
+          "code": "ABS-03",
+          "name": "Ngwa Road",
+          "lat": 5.098,
+          "lng": 7.372
+        },
+        {
+          "code": "ABS-04",
+          "name": "Asa Triangle",
+          "lat": 5.116,
+          "lng": 7.363
+        }
+      ]
+    },
+    {
+      "code": "ARO",
+      "name": "Arochukwu",
+      "lat": 5.39,
+      "lng": 7.91,
+      "children": [
+        {
+          "code": "ARO-01",
+          "name": "Arochukwu",
+          "lat": 5.385,
+          "lng": 7.913
+        },
+        {
+          "code": "ARO-02",
+          "name": "Ihechiowa",
+          "lat": 5.43,
+          "lng": 7.86
+        },
+        {
+          "code": "ARO-03",
+          "name": "Ututu",
+          "lat": 5.45,
+          "lng": 7.96
+        }
+      ]
+    },
+    {
+      "code": "BEN",
+      "name": "Bende",
+      "lat": 5.56,
+      "lng": 7.63,
+      "children": [
+        {
+          "code": "BEN-01",
+          "name": "Bende",
+          "lat": 5.559,
+          "lng": 7.634
+        },
+        {
+          "code": "BEN-02",
+          "name": "Uzuakoli",
+          "lat": 5.628,
+          "lng": 7.565
+        },
+        {
+          "code": "BEN-03",
+          "name": "Item",
+          "lat": 5.69,
+          "lng": 7.7
+        },
+        {
+          "code": "BEN-04",
+          "name": "Alayi",
+          "lat": 5.58,
+          "lng": 7.6
+        },
+        {
+          "code": "BEN-05",
+          "name": "Igbere",
+          "lat": 5.67,
+          "lng": 7.66
+        }
+      ]
+    },
+    {
+      "code": "IKW",
+      "name": "Ikwuano",
+      "lat": 5.43,
+      "lng": 7.57,
+      "children": [
+        {
+          "code": "IKW-01",
+          "name": "Oloko",
+          "lat": 5.415,
+          "lng": 7.6
+        },
+        {
+          "code": "IKW-02",
+          "name": "Ariam",
+          "lat": 5.46,
+          "lng": 7.53
+        },
+        {
+          "code": "IKW-03",
+          "name": "Umudike",
+          "lat": 5.478,
+          "lng": 7.544
+        }
+      ]
+    },
+    {
+      "code": "INN",
+      "name": "Isiala Ngwa North",
+      "lat": 5.37,
+      "lng": 7.39,
+      "children": [
+        {
+          "code": "INN-01",
+          "name": "Okpuala Ngwa",
+          "lat": 5.372,
+          "lng": 7.392
+        },
+        {
+          "code": "INN-02",
+          "name": "Nsulu",
+          "lat": 5.355,
+          "lng": 7.41
+        }
+      ]
+    },
+    {
+      "code": "INS",
+      "name": "Isiala Ngwa South",
+      "lat": 5.26,
+      "lng": 7.4,
+      "children": [
+        {
+          "code": "INS-01",
+          "name": "Omoba",
+          "lat": 5.268,
+          "lng": 7.426
+        },
+        {
+          "code": "INS-02",
+          "name": "Owerrinta",
+          "lat": 5.235,
+          "lng": 7.32
+        }
+      ]
+    },
+    {
+      "code": "ISU",
+      "name": "Isuikwuato",
+      "lat": 5.74,
+      "lng": 7.46,
+      "children": [
+        {
+          "code": "ISU-01",
+          "name": "Mbalano",
+          "lat": 5.73,
+          "lng": 7.46
+        },
+        {
+          "code": "ISU-02",
+          "name": "Ovim",
+          "lat": 5.752,
+          "lng": 7.482
+        },
+        {
+          "code": "ISU-03",
+          "name": "Uturu",
+          "lat": 5.83,
+          "lng": 7.4
+        }
+      ]
+    },
+    {
+      "code": "OBN",
+      "name": "Obi Ngwa",
+      "lat": 5.17,
+      "lng": 7.43,
+      "children": [
+        {
+          "code": "OBN-01",
+          "name": "Mgboko",
+          "lat": 5.17,
+          "lng": 7.42
+        },
+        {
+          "code": "OBN-02",
+          "name": "Ohanze",
+          "lat": 5.11,
+          "lng": 7.5
+        },
+        {
+          "code": "OBN-03",
+          "name": "Obete",
+          "lat": 5.06,
+          "lng": 7.52
+        }
+      ]
+    },
+    {
+      "code": "OHA",
+      "name": "Ohafia",
+      "lat": 5.62,
+      "lng": 7.83,
+      "children": [
+        {
+          "code": "OHA-01",
+          "name": "Ebem Ohafia",
+          "lat": 5.615,
+          "lng": 7.834
+        },
+        {
+          "code": "OHA-02",
+          "name": "Abiriba",
+          "lat": 5.65,
+          "lng": 7.69
+        },
+        {
+          "code": "OHA-03",
+          "name": "Nkporo",
+          "lat": 5.69,
+          "lng": 7.86
+        }
+      ]
+    },
+    {
+      "code": "OSI",
+      "name": "Osisioma",
+      "lat": 5.15,
+      "lng": 7.33,
+      "children": [
+        {
+          "code": "OSI-01",
+          "name": "Osisioma",
+          "lat": 5.152,
+          "lng": 7.33
+        },
+        {
+          "code": "OSI-02",
+          "name": "Aro Ngwa",
+          "lat": 5.18,
+          "lng": 7.32
+        }
+      ]
+    },
+    {
+      "code": "UGW",
+      "name": "Ugwunagbo",
+      "lat": 5.03,
+      "lng": 7.33,
+      "children": [
+        {
+          "code": "UGW-01",
+          "name": "Ugwunagbo",
+          "lat": 5.03,
+          "lng": 7.33
+        },
+        {
+          "code": "UGW-02",
+          "name": "Ahaba",
+          "lat": 5.05,
+          "lng": 7.35
+        }
+      ]
+    },
+    {
+      "code": "UKE",
+      "name": "Ukwa East",
+      "lat": 4.88,
+      "lng": 7.43,
+      "children": [
+        {
+          "code": "UKE-01",
+          "name": "Akwete",
+          "lat": 4.85,
+          "lng": 7.42
+        },
+        {
+          "code": "UKE-02",
+          "name": "Azumini",
+          "lat": 4.89,
+          "lng": 7.5
+        },
+        {
+          "code": "UKE-03",
+          "name": "Obohia",
+          "lat": 4.93,
+          "lng": 7.45
+        }
+      ]
+    },
+    {
+      "code": "UKW",
+      "name": "Ukwa West",
+      "lat": 4.96,
+      "lng": 7.26,
+      "children": [
+        {
+          "code": "UKW-01",
+          "name": "Oke-Ikpe",
+          "lat": 4.98,
+          "lng": 7.27
+        },
+        {
+          "code": "UKW-02",
+          "name": "Obehie",
+          "lat": 5,
+          "lng": 7.23
+        },
+        {
+          "code": "UKW-03",
+          "name": "Owaza",
+          "lat": 4.97,
+          "lng": 7.21
+        }
+      ]
+    },
+    {
+      "code": "UMN",
+      "name": "Umuahia North",
+      "lat": 5.53,
+      "lng": 7.49,
+      "children": [
+        {
+          "code": "UMN-01",
+          "name": "Umuahia",
+          "lat": 5.526,
+          "lng": 7.489
+        },
+        {
+          "code": "UMN-02",
+          "name": "Ibeku",
+          "lat": 5.54,
+          "lng": 7.5
+        },
+        {
+          "code": "UMN-03",
+          "name": "Ndume Ibeku",
+          "lat": 5.55,
+          "lng": 7.47
+        }
+      ]
+    },
+    {
+      "code": "UMS",
+      "name": "Umuahia South",
+      "lat": 5.48,
+      "lng": 7.46,
+      "children": [
+        {
+          "code": "UMS-01",
+          "name": "Apumiri",
+          "lat": 5.49,
+          "lng": 7.46
+        },
+        {
+          "code": "UMS-02",
+          "name": "Ubakala",
+          "lat": 5.475,
+          "lng": 7.45
+        },
+        {
+          "code": "UMS-03",
+          "name": "Old Umuahia",
+          "lat": 5.51,
+          "lng": 7.44
+        }
+      ]
+    },
+    {
+      "code": "UMU",
+      "name": "Umu Nneochi",
+      "lat": 5.97,
+      "lng": 7.41,
+      "children": [
+        {
+          "code": "UMU-01",
+          "name": "Isuochi",
+          "lat": 5.96,
+          "lng": 7.4
+        },
+        {
+          "code": "UMU-02",
+          "name": "Lomara",
+          "lat": 5.99,
+          "lng": 7.38
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "code": "INF",
+      "name": "Roads and infrastructure"
+    },
+    {
+      "code": "HLT",
+      "name": "Health"
+    },
+    {
+      "code": "EDU",
+      "name": "Education"
+    },
+    {
+      "code": "AGR",
+      "name": "Agriculture"
+    },
+    {
+      "code": "WAS",
+      "name": "Water and power"
+    },
+    {
+      "code": "ENV",
+      "name": "Environment"
+    },
+    {
+      "code": "GOV",
+      "name": "Governance and finance"
+    },
+    {
+      "code": "SOC",
+      "name": "Social protection"
+    }
+  ],
+  "mdas": [
+    {
+      "code": "MWK",
+      "name": "Ministry of Works",
+      "shortName": "Works",
+      "kind": "ministry",
+      "sector": "INF"
+    },
+    {
+      "code": "GADA",
+      "name": "Greater Aba Development Authority",
+      "shortName": "GADA",
+      "kind": "agency",
+      "sector": "INF"
+    },
+    {
+      "code": "RAMP",
+      "name": "Rural Access and Agricultural Marketing Project (Abia RAAMP)",
+      "shortName": "Abia RAAMP",
+      "kind": "agency",
+      "sector": "INF"
+    },
+    {
+      "code": "MOH",
+      "name": "Ministry of Health",
+      "shortName": "Health",
+      "kind": "ministry",
+      "sector": "HLT"
+    },
+    {
+      "code": "PHCDA",
+      "name": "Abia State Primary Health Care Development Agency",
+      "shortName": "PHC Agency",
+      "kind": "agency",
+      "sector": "HLT"
+    },
+    {
+      "code": "MBSE",
+      "name": "Ministry of Basic and Secondary Education",
+      "shortName": "Basic & Secondary Education",
+      "kind": "ministry",
+      "sector": "EDU"
+    },
+    {
+      "code": "SUBEB",
+      "name": "Abia State Universal Basic Education Board",
+      "shortName": "ASUBEB",
+      "kind": "agency",
+      "sector": "EDU"
+    },
+    {
+      "code": "MTE",
+      "name": "Ministry of Tertiary Education",
+      "shortName": "Tertiary Education",
+      "kind": "ministry",
+      "sector": "EDU"
+    },
+    {
+      "code": "MAG",
+      "name": "Ministry of Agriculture",
+      "shortName": "Agriculture",
+      "kind": "ministry",
+      "sector": "AGR"
+    },
+    {
+      "code": "MPU",
+      "name": "Ministry of Power and Public Utilities",
+      "shortName": "Power & Public Utilities",
+      "kind": "ministry",
+      "sector": "WAS"
+    },
+    {
+      "code": "MEN",
+      "name": "Ministry of Environment",
+      "shortName": "Environment",
+      "kind": "ministry",
+      "sector": "ENV"
+    },
+    {
+      "code": "ASEPA",
+      "name": "Abia State Environmental Protection Agency",
+      "shortName": "ASEPA",
+      "kind": "agency",
+      "sector": "ENV"
+    },
+    {
+      "code": "MBP",
+      "name": "Ministry of Budget and Economic Planning",
+      "shortName": "Budget & Planning",
+      "kind": "ministry",
+      "sector": "GOV"
+    },
+    {
+      "code": "MOF",
+      "name": "Ministry of Finance",
+      "shortName": "Finance",
+      "kind": "ministry",
+      "sector": "GOV"
+    },
+    {
+      "code": "MWA",
+      "name": "Ministry of Women Affairs",
+      "shortName": "Women Affairs",
+      "kind": "ministry",
+      "sector": "SOC"
+    },
+    {
+      "code": "OTH",
+      "name": "Other MDAs and statutory charges",
+      "shortName": "Other MDAs",
+      "kind": "group",
+      "sector": "GOV"
+    }
+  ],
+  "economicClassifications": [
+    {
+      "code": "21",
+      "name": "Personnel cost",
+      "kind": "recurrent"
+    },
+    {
+      "code": "22",
+      "name": "Overhead cost",
+      "kind": "recurrent"
+    },
+    {
+      "code": "23",
+      "name": "Capital expenditure",
+      "kind": "capital"
+    }
+  ],
+  "citizenCategories": [
+    "Project not started",
+    "Poor quality work",
+    "Abandoned project",
+    "Health service",
+    "School / education",
+    "Water supply",
+    "Roads and transport",
+    "Erosion / flooding",
+    "Environment / sanitation",
+    "Corruption or fraud concern",
+    "Other"
+  ],
+  "settings": {
+    "ragGreenGap": 10,
+    "ragAmberGap": 25,
+    "stalledDays": 90,
+    "citizenRateLimitPerHour": 5,
+    "uploadMaxMb": 15
+  },
+  "ai": {
+    "enabled": true,
+    "monthlyBudgetUsd": 20,
+    "costPerSecondUsd": 0.0014,
+    "models": {
+      "text": "meta/meta-llama-3-70b-instruct",
+      "fast": "meta/meta-llama-3-8b-instruct",
+      "vision": "yorickvp/llava-13b"
+    }
+  }
+}

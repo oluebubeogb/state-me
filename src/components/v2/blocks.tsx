@@ -22,8 +22,10 @@ export async function RichBody({ text, publicOnly, actor, dropcap = true }: { te
   const paras = text.split(/\n{2,}/).map((x) => x.trim()).filter(Boolean);
   return (
     <div className="prose2">
-      {paras.map((p, i) => p.startsWith(">") ? (
-        <blockquote key={i} className="not-prose my-8 rounded-[24px] bg-white p-6 shadow-[var(--shadow)] md:p-8"><Quote size={28} className="text-[var(--accent)]" /><p className="serif mt-2 text-[22px] leading-[1.4] md:text-[26px]">{p.replace(/^>\s?/gm, "")}</p></blockquote>
+      {paras.map((p, i) => p.startsWith("## ") ? <h3 key={i} className="serif mb-3 mt-9 text-[18px] font-semibold text-[var(--ink)]">{p.slice(3)}</h3>
+        : /^[-*] /.test(p) ? <ul key={i} className="mb-5 space-y-2 pl-1">{p.split("\n").map((li, j) => <li key={j} className="flex gap-3 text-[17px] leading-relaxed text-[var(--ink-2)]"><span className="mt-[11px] h-1.5 w-1.5 flex-none rounded-full bg-[var(--brand)]" /><span><FigText text={li.replace(/^[-*] /, "")} publicOnly={publicOnly} actor={actor} /></span></li>)}</ul>
+        : p.startsWith(">") ? (
+        <blockquote key={i} className="not-prose my-8 rounded-[24px] bg-white p-6 shadow-[var(--shadow)] md:p-8"><Quote size={28} className="text-[var(--accent)]" /><p className="serif mt-2 text-[18px] leading-[1.4]">{p.replace(/^>\s?/gm, "")}</p></blockquote>
       ) : <p key={i} className={i === 0 && dropcap ? "dropcap" : undefined}><FigText text={p} publicOnly={publicOnly} actor={actor} /></p>)}
     </div>
   );
@@ -39,7 +41,7 @@ export async function PageSummary({ page, id = "", publicOnly, actor, back, vari
     <div className="grid gap-8 md:grid-cols-[1fr_1.35fr] md:gap-16">
       <div>
         <div className="eyebrow">In plain words</div>
-        {headline && <h2 className="serif mt-3 text-[32px] font-semibold leading-tight md:text-[42px]">{headline}</h2>}
+        {headline && <h2 className="serif mt-3 text-[18px] font-semibold leading-tight">{headline}</h2>}
         {n.lifecycle === "published" ? <div className="mt-5 flex items-center gap-2 text-[13px] muted2"><ShieldCheck size={15} className="text-[var(--brand)]" />Reviewed and approved before publication</div> : <Link href={`/reports/${n.id}`} className="chip2 tone-amber mt-4">{n.lifecycle.replace("_", " ")} · not public yet</Link>}
       </div>
       <div className="prose2">{paras.map((p, i) => <p key={i}><FigText text={p} publicOnly={publicOnly} actor={actor} /></p>)}</div>
@@ -54,7 +56,7 @@ export async function PageSummary({ page, id = "", publicOnly, actor, back, vari
       </div>
       {n ? (
         <>
-          {headline && <h2 className="serif mt-3 text-[24px] font-semibold leading-tight md:text-[30px]">{headline}</h2>}
+          {headline && <h2 className="serif mt-3 text-[18px] font-semibold leading-tight">{headline}</h2>}
           <div className="mt-3 space-y-3 text-[16px] leading-relaxed ink2 md:text-[17px]">{paras.map((p, i) => <p key={i}><FigText text={p} publicOnly={publicOnly} actor={actor} /></p>)}</div>
         </>
       ) : <p className="mt-3 text-[14.5px] muted2">No summary yet. Draft one from the live figures; it stays private until someone approves it.</p>}
@@ -98,7 +100,7 @@ export function ProjectImagery({ photos, tz, timeline, publicNote = true }: { ph
       )}
       {steps.length > 1 && (
         <>
-          <div className="mt-12 flex items-center gap-3"><IconChip icon={CalendarDays} size={34} /><h3 className="serif text-[22px] font-semibold">Photo timeline</h3></div>
+          <div className="mt-12 flex items-center gap-3"><IconChip icon={CalendarDays} size={34} /><h3 className="serif text-[18px] font-semibold">Photo timeline</h3></div>
           <div className={`snap -mx-5 mt-5 px-5 md:mx-0 md:grid md:gap-6 md:px-0 ${steps.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
             {(steps.length > 3 ? [steps[0], steps[steps.length - 2], steps[steps.length - 1]] : steps).map((t, i, a) => (
               <figure key={t.id} className="w-[78vw] sm:w-[340px] md:w-auto">
@@ -118,7 +120,7 @@ export function Gallery({ photos, className = "", title = "All photos" }: { phot
   if (!photos.length) return null;
   return (
     <div className={className}>
-      <div className="mb-4 flex items-center gap-3"><IconChip icon={Camera} tone="sky" size={34} /><h3 className="serif text-[22px] font-semibold">{title}</h3><span className="ml-auto text-[13px] muted2">{photos.length} photos</span></div>
+      <div className="mb-4 flex items-center gap-3"><IconChip icon={Camera} tone="sky" size={34} /><h3 className="serif text-[18px] font-semibold">{title}</h3><span className="ml-auto text-[13px] muted2">{photos.length} photos</span></div>
       <div className="snap-all -mx-5 px-5 md:mx-0 md:px-0">
         {photos.map((p) => <a key={p.id} href={p.url} target="_blank" rel="noreferrer" className="block w-[70vw] sm:w-[300px]"><div className="aspect-[4/3] overflow-hidden rounded-[18px] bg-[var(--brand-mist)]"><img src={p.thumb} alt={p.caption} className="img-cover" loading="lazy" /></div>{p.caption && <div className="mt-2 line-clamp-2 text-[13px] ink2">{p.caption}</div>}</a>)}
       </div>

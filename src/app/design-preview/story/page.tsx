@@ -23,8 +23,8 @@ export default async function StoryPreview() {
         <article>
           <header className="mx-auto max-w-[900px] px-5 pt-10 text-center md:pt-20">
             <div className="flex flex-wrap justify-center gap-2"><span className="chip2 tone-amber"><BookOpen size={13} />Before & after</span><span className="chip2 tone-slate"><MapPin size={13} />{place}</span></div>
-            <h1 className="display mt-5 text-[40px] md:text-[68px]">The road that brought the market back</h1>
-            <p className="serif mx-auto mt-5 max-w-[680px] text-[19px] leading-relaxed ink2 md:text-[23px]">Two rainy seasons of mud cut traders off from their customers. A rebuilt township road changed the morning commute and the evening takings.</p>
+            <h1 className="display mt-5 text-[18px]">The road that brought the market back</h1>
+            <p className="serif mx-auto mt-5 max-w-[680px] text-[17px] leading-relaxed ink2 md:text-[18px]">Two rainy seasons of mud cut traders off from their customers. A rebuilt township road changed the morning commute and the evening takings.</p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13.5px] muted2">
               <span className="flex items-center gap-2"><span className="ic tone-brand h-8 w-8 rounded-full"><UserRound size={16} /></span>Amina Y., M&E officer</span>
               <span className="flex items-center gap-1.5"><Clock size={14} />4 min read</span>
@@ -45,7 +45,7 @@ export default async function StoryPreview() {
               <figure className="not-prose my-10 overflow-hidden rounded-[24px] bg-white shadow-[var(--shadow)] md:-mx-10">
                 <div className="grid sm:grid-cols-[200px_minmax(0,1fr)]">
                   <img src={IMG.trader} alt="Grace, vegetable trader" className="h-64 w-full object-cover sm:h-full" />
-                  <blockquote className="p-6 md:p-8"><Quote size={30} className="text-[var(--accent)]" /><p className="serif mt-2 !text-[24px] !leading-[1.4] !text-[var(--ink)] md:!text-[28px]">In the rains, nobody came. Now the buses stop right here and I sell out before noon.</p><footer className="mt-3 text-[14px] muted2">Grace A., vegetable trader</footer></blockquote>
+                  <blockquote className="p-6 md:p-8"><Quote size={30} className="text-[var(--accent)]" /><p className="serif mt-2 !text-[18px] !leading-[1.4] !text-[var(--ink)] md:!text-[18px]">In the rains, nobody came. Now the buses stop right here and I sell out before noon.</p><footer className="mt-3 text-[14px] muted2">Grace A., vegetable trader</footer></blockquote>
                 </div>
               </figure>
 
@@ -60,7 +60,7 @@ export default async function StoryPreview() {
               <div className="panel p-5">
                 <div className="eyebrow mb-3">Key figures</div>
                 {([[Route, "green", `${Math.round(phys)}%`, "of works verified on site", proj], [Building2, "accent", money(paid), "paid to the contractor", `${ex}/projects.paid`], [MessageSquareText, "sky", "2 of 2", "flooding reports resolved", `${ex}/reports.count`]] as const).map(([I, t, v, l, h]) => (
-                  <Link key={l} href={h} className="flex items-center gap-3 rounded-2xl p-2 hover:bg-black/[.03]"><IconChip icon={I} tone={t} size={40} /><div><div className="serif text-[22px] font-semibold leading-none">{v}</div><div className="mt-1 text-[13px] muted2">{l}</div></div></Link>
+                  <Link key={l} href={h} className="flex items-center gap-3 rounded-2xl p-2 hover:bg-black/[.03]"><IconChip icon={I} tone={t} size={40} /><div><div className="serif text-[18px] font-semibold leading-none">{v}</div><div className="mt-1 text-[13px] muted2">{l}</div></div></Link>
                 ))}
               </div>
               <div className="panel p-5">
@@ -85,7 +85,7 @@ export default async function StoryPreview() {
           </div>
 
           <section className="pb-12">
-            <div className="mx-auto mb-5 flex max-w-[1180px] items-center gap-3 px-5 md:px-8"><IconChip icon={Camera} tone="sky" size={36} /><h2 className="serif text-[24px] font-semibold">Gallery</h2><span className="ml-auto text-[13px] muted2">Swipe</span></div>
+            <div className="mx-auto mb-5 flex max-w-[1180px] items-center gap-3 px-5 md:px-8"><IconChip icon={Camera} tone="sky" size={36} /><h2 className="serif text-[18px] font-semibold">Gallery</h2><span className="ml-auto text-[13px] muted2">Swipe</span></div>
             <div className="snap-all px-5 md:px-[max(2rem,calc((100vw-1180px)/2+2rem))]">{gallery.map(([src, c]) => <figure key={src} className="w-[80vw] sm:w-[420px]"><div className="aspect-[4/3] overflow-hidden rounded-[22px]"><img src={src} alt={c} className="img-cover" /></div><figcaption className="mt-2 text-[13.5px] ink2">{c}</figcaption></figure>)}</div>
           </section>
 

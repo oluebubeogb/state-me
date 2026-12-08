@@ -33,6 +33,9 @@ for document parsing · optional Replicate models for AI.
 | Document ingestion | Upload CSV, XLSX/XLS, PDF, DOCX → parsed in the worker → column mapping (AI suggestions optional) → review queue with side-by-side preview → human approval writes records that link back to the file and page/row. |
 | Lifecycle & visibility | All content follows draft → in_review → published → archived, plus trash/restore/purge, with audit. Each source file is public or private; the public sees "Source: internal document" for private sources. |
 | RBAC & audit | Six roles (super admin, M&E directorate, MDA officer, field officer, LGA officer, read-only viewer), MDA/LGA scoping, approvals, full audit trail. |
+| M&E reports | Annual, quarterly and monthly reports (`/me-reports`, "M&E reports" in the main nav) with type/year/quarter/month filters, newest first; detail pages with highlights and a PDF (uploaded or generated); a home-page block; search by period ("Q2 2025 report", "annual report 2024"). Staff create them under **M&E reports** (`/publications`) and they follow draft → review → published with RBAC and audit. |
+| M&E office & leadership | **Admin → M&E office & leadership** (`office.manage`): office name, head, title, photo (optionally stored exactly as uploaded), mandate, functions and contact, plus a leadership list with display order and show/hide. Rendered on `/about`, as a compact strip on the home page and as the publisher of reports. |
+| Featured headlines | News items can be marked as public headlines with a cover photo (content editor); featured items lead the home page's news block. |
 | AI (optional) | Triage + translation of citizen reports, photo checks, narrative drafts, anomaly flags, and Q&A that answers only from database queries and lists its sources. Model names are admin settings; usage and cost are audited. Every AI output is a suggestion a human accepts. Without `REPLICATE_API_TOKEN` everything works with rule-based or manual steps. |
 
 ## Run locally
@@ -43,13 +46,17 @@ Requirements: Node 24, PostgreSQL 15+, Redis 7, `poppler-utils` (for PDF ingesti
 cp .env.example .env          # set DATABASE_URL, REDIS_URL, SESSION_SECRET (long random string)
 npm install
 npm run db:migrate
-npm run seed:demo             # optional: wipes data and loads the fictional "Demo State"
+npm run seed:demo -- config/abia.json   # optional: WIPES data and loads a state's full seed data
 npm run dev                   # http://localhost:3300
 npm run worker                # in another terminal: background jobs
 ```
 
-`seed:demo` writes the demo logins to `.local-admin.txt` (mode 600, git-ignored); the password is
-never printed. Without the demo seed, open `/setup` for the first-run wizard.
+`seed:demo` takes a state config (default `STATE_CONFIG`, else `config/state.example.json`). If the config
+names a seed content file (`"seed": "abia/seed.json"`), that file's budget totals, projects, matched photo
+sets, stories, news, M&E reports, office profile and leadership are loaded; anything it leaves out is
+generated around the config's own places and MDAs. Images are read from the content folder
+(`config/<state>/images`) and copied into media storage. Logins go to `.local-admin.txt` (mode 600,
+git-ignored); the password is never printed. Without seed data, open `/setup` for the first-run wizard.
 
 Create another admin at any time: `npm run admin:create -- <username> "Full Name"` (password from
 `ADMIN_PASSWORD` or generated, appended to `.local-admin.txt`).
@@ -69,6 +76,8 @@ source visibility, the citizen report flow, offline visit sync, open-data downlo
 ingestion for every file type, AI features (with the model transport mocked), the stories lifecycle,
 image privacy (originals and unapproved photos never public, public copies without EXIF), search
 visibility and permission scoping, search answers matching the database totals, and `/api/health`.
+
+Money is shown in the configured currency (code, symbol, locale; e.g. NGN / ₦ / en-NG gives ₦56.7bn) on every page, export and answer. PDFs whose font lacks the symbol print the currency code instead.
 
 ## Deploy for a new state
 
@@ -126,8 +135,11 @@ The repo deploys as a Coolify **Docker Compose** resource: `web` (Next.js standa
    - `SETUP_TOKEN` – recommended; asked by the `/setup` wizard.
    - First admin (choose one): open `/setup` and use the wizard, **or** set `ADMIN_USERNAME`
      (+ optional `ADMIN_PASSWORD`) so the worker creates a super admin on the first start.
-   - Demo/training instance only: `SEED_DEMO=true` loads the fictional demo state once, on an empty
-     database (it never wipes an existing one). Logins go to `/data/local-admin.txt`.
+   - Seeded instance: `SEED_DEMO=true` plus `SEED_CONFIG=/app/config/<state>.json` loads that state's
+     full seed data once, on an empty database (it never wipes an existing one). Logins go to
+     `/data/local-admin.txt`. `ADMIN_USERNAME` is honoured in every case: after seeding (or on any later
+     start) the worker creates that super admin if it does not exist, with `ADMIN_PASSWORD` or a
+     generated password appended to `/data/local-admin.txt`. Existing accounts are never changed.
    - Optional: `S3_*` (otherwise photos and files live in the `media` volume), `SMTP_*`/`MAIL_FROM`,
      `REPLICATE_API_TOKEN` (AI drafting, captions, search answers and embeddings).
 5. **Deploy**. The first build takes a few minutes. When healthy:
@@ -137,6 +149,21 @@ The repo deploys as a Coolify **Docker Compose** resource: `web` (Next.js standa
    `cat /data/local-admin.txt`. Delete the file once you have stored the password safely.
 7. **Backups**: enable Coolify's scheduled backups for the `postgres` service, and back up the
    `media` volume (or use S3 storage).
+
+### Reseeding an existing Coolify deployment
+
+Seeding only runs on an empty database. To replace what is there with a state's seed data:
+
+1. Set `SEED_DEMO=true` and `SEED_CONFIG=/app/config/<state>.json` on the resource (and optionally
+   `ADMIN_USERNAME` / `ADMIN_PASSWORD`), then redeploy so the new code and config are in the image.
+2. Either open the **worker** terminal in Coolify and run
+   `node --import tsx src/seed/demo.ts /app/config/<state>.json` (wipes all data, keeps the schema), **or**
+   stop the stack, delete the `pgdata` volume and redeploy (the worker seeds the empty database).
+3. Read the logins with `cat /data/local-admin.txt` in the worker terminal.
+4. Set `SEED_DEMO=false` afterwards so a future empty database is not seeded by accident.
+
+Seed images ship in the repo (`config/<state>/images`, about 6 MB) and are copied into the `media` volume
+(or S3) during seeding; nothing needs to be uploaded by hand.
 
 Notes
 - The app trusts `X-Forwarded-Proto` / `X-Forwarded-For` from the proxy for secure cookies, rate limits
@@ -150,5 +177,5 @@ Notes
 
 `src/app/(app)` internal pages · `src/app/(public)` public site · `src/app/actions` server actions ·
 `src/lib` domain logic (drill, explore, rbac, lifecycle, ingest, ai, budget, projects) ·
-`src/worker` BullMQ jobs · `src/db` schema and migrations (`drizzle/`) · `src/seed` config and demo
+`src/worker` BullMQ jobs · `src/db` schema and migrations (`drizzle/`) · `src/seed` config and seed data
 seeding · `scripts/` no-state check, admin creation · `tests/`.

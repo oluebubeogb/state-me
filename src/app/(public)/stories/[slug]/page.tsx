@@ -46,8 +46,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <article>
       <header className="mx-auto max-w-[900px] px-5 pt-10 text-center md:pt-20">
         <div className="flex flex-wrap justify-center gap-2"><Link href={`/stories?kind=${st.kind}`} className="chip2 tone-amber no-underline"><BookOpen size={13} />{STORY_KINDS[st.kind as StoryKind]}</Link>{place && <span className="chip2 tone-slate"><MapPin size={13} />{place}</span>}</div>
-        <h1 className="display mt-5 text-[40px] md:text-[68px]">{st.title}</h1>
-        {st.dek && <p className="serif mx-auto mt-5 max-w-[680px] text-[19px] leading-relaxed ink2 md:text-[23px]">{st.dek}</p>}
+        <h1 className="display mt-5 text-[18px]">{st.title}</h1>
+        {st.dek && <p className="serif mx-auto mt-5 max-w-[680px] text-[17px] leading-relaxed ink2 md:text-[18px]">{st.dek}</p>}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13.5px] muted2">
           {st.byline && <span className="flex items-center gap-2"><span className="ic tone-brand h-8 w-8 rounded-full"><UserRound size={16} /></span>{st.byline}</span>}
           <span className="flex items-center gap-1.5"><Clock size={14} />{Math.max(1, Math.round(words / 220))} min read</span>
@@ -68,7 +68,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <RichBody text={st.body} publicOnly />
           {st.quotes.map((q, i) => (
             <figure key={i} className="my-10 overflow-hidden rounded-[24px] bg-white shadow-[var(--shadow)] md:-mx-10">
-              <blockquote className="p-6 md:p-8"><Quote size={30} className="text-[var(--accent)]" /><p className="serif mt-2 text-[24px] leading-[1.4] md:text-[28px]">{q.text}</p><footer className="mt-3 text-[14px] muted2">{q.by}{q.role ? `, ${q.role}` : ""}</footer></blockquote>
+              <blockquote className="p-6 md:p-8"><Quote size={30} className="text-[var(--accent)]" /><p className="serif mt-2 text-[18px] leading-[1.4]">{q.text}</p><footer className="mt-3 text-[14px] muted2">{q.by}{q.role ? `, ${q.role}` : ""}</footer></blockquote>
             </figure>
           ))}
           {before && after && <div className="my-10 overflow-hidden rounded-[24px] shadow-[var(--shadow)] md:-mx-10"><BeforeAfter before={before.url} after={after.url} beforeLabel="Before" afterLabel="After" ratio="16/10" /></div>}
@@ -78,7 +78,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {figures.length > 0 && (
             <div className="panel p-5">
               <div className="eyebrow mb-3">Key figures</div>
-              {figures.map(([I, t, tok, l]) => <div key={l} className="flex items-center gap-3 rounded-2xl p-2"><IconChip icon={I} tone={t} size={40} /><div><div className="serif text-[22px] font-semibold leading-none"><FigText text={tok} publicOnly /></div><div className="mt-1 text-[13px] muted2">{l}</div></div></div>)}
+              {figures.map(([I, t, tok, l]) => <div key={l} className="flex items-center gap-3 rounded-2xl p-2"><IconChip icon={I} tone={t} size={40} /><div><div className="serif text-[18px] font-semibold leading-none"><FigText text={tok} publicOnly /></div><div className="mt-1 text-[13px] muted2">{l}</div></div></div>)}
             </div>
           )}
           {(pubProjects.length + mdas.length + areas.length + inds.length) > 0 && (
@@ -104,7 +104,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
       {gallery.length > 0 && (
         <section className="pb-12">
-          <div className="mx-auto mb-5 flex max-w-[1180px] items-center gap-3 px-5 md:px-8"><IconChip icon={Camera} tone="sky" size={36} /><h2 className="serif text-[24px] font-semibold">Gallery</h2><span className="ml-auto text-[13px] muted2">Swipe</span></div>
+          <div className="mx-auto mb-5 flex max-w-[1180px] items-center gap-3 px-5 md:px-8"><IconChip icon={Camera} tone="sky" size={36} /><h2 className="serif text-[18px] font-semibold">Gallery</h2><span className="ml-auto text-[13px] muted2">Swipe</span></div>
           <div className="snap-all px-5 md:px-[max(2rem,calc((100vw-1180px)/2+2rem))]">{gallery.map((g) => <figure key={g.id} className="w-[80vw] sm:w-[420px]"><div className="aspect-[4/3] overflow-hidden rounded-[22px] bg-[var(--brand-mist)]"><img src={g.url} alt={g.caption} className="img-cover" loading="lazy" /></div>{g.caption && <figcaption className="mt-2 text-[13.5px] ink2">{g.caption}</figcaption>}</figure>)}</div>
         </section>
       )}

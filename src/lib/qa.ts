@@ -3,6 +3,7 @@
  * (the catalog below); the model may pick the query and phrase the answer from its rows, nothing else.
  * Every answer lists its query and the rows with drill-down links as sources.
  */
+import { inSentence } from "@/lib/text";
 import { db, schema } from "@/db";
 import { loadSettings } from "./settings";
 import { loadLookups } from "./lookups";
@@ -95,7 +96,7 @@ export async function ask(question: string, actor: Actor): Promise<QaAnswer> {
 
   const lvl = levelLabel(s.areaLevels, 0);
   let answer = rows.length
-    ? intent.endsWith("_by_area") ? `${rows[0].label} has the most (${rows[0].value}). ${rows.length} ${top.plural.toLowerCase()} appear in the result.` : `${rows[0].label}: ${rows[0].value}.${rows.length > 1 ? ` ${rows.length} rows in total.` : ""}`
+    ? intent.endsWith("_by_area") ? `${rows[0].label} has the most (${rows[0].value}). ${rows.length} ${inSentence(top.plural)} appear in the result.` : `${rows[0].label}: ${rows[0].value}.${rows.length > 1 ? ` ${rows.length} rows in total.` : ""}`
     : `No records match (${CATALOG[intent].label.toLowerCase()}).`;
   answer = answer.replace("top-level area", lvl);
   let phrasedBy: "rules" | "ai" = "rules";

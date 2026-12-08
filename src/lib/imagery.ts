@@ -3,7 +3,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { photoUrl } from "./media-access";
 
-export type HeroSlot = "home" | "open_data" | "stories";
+export type HeroSlot = "home" | "open_data" | "stories" | "about";
 export interface Imagery { heroes: Partial<Record<HeroSlot, { mediaId: string; caption?: string }>> }
 
 export async function getImagery(): Promise<Imagery> {

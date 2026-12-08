@@ -1,0 +1,1546 @@
+{
+ "images": "images",
+ "contractors": [
+  "Enyimba Engineering Co. Ltd",
+  "Ngwa Roads & Civil Works Ltd",
+  "Arochukwu Infrastructure Ltd",
+  "Umuahia Waterworks & Drilling Ltd",
+  "Ohafia Builders Nig. Ltd",
+  "Akwete Construction Ltd",
+  "Igbere Building Services Ltd",
+  "Isuochi Agro-Engineering Ltd",
+  "Amaogu Contractors Nig. Ltd",
+  "Owerrinta Civil Works Ltd"
+ ],
+ "budget": {
+  "2025": {
+   "total": 750282200000,
+   "capital": 611700000000,
+   "recurrent": 138582200000,
+   "mdas": {
+    "MBSE": {
+     "personnel": 9006000000,
+     "overhead": 5519000000,
+     "capital": 51500000000
+    },
+    "SUBEB": {
+     "personnel": 3238000000,
+     "overhead": 1984000000,
+     "capital": 38294000000
+    },
+    "MTE": {
+     "personnel": 7563000000,
+     "overhead": 4636000000,
+     "capital": 28466000000
+    },
+    "MOH": {
+     "personnel": 9118000000,
+     "overhead": 5588000000,
+     "capital": 58822000000
+    },
+    "PHCDA": {
+     "personnel": 2419000000,
+     "overhead": 1482000000,
+     "capital": 35114000000
+    },
+    "MWK": {
+     "personnel": 1186000000,
+     "overhead": 727000000,
+     "capital": 61861000000
+    },
+    "GADA": {
+     "personnel": 307000000,
+     "overhead": 188000000,
+     "capital": 16011000000
+    },
+    "RAMP": {
+     "personnel": 140000000,
+     "overhead": 85000000,
+     "capital": 11029000000
+    },
+    "MAG": {
+     "personnel": 2442000000,
+     "overhead": 1497000000,
+     "capital": 22321000000
+    },
+    "MPU": {
+     "personnel": 1768000000,
+     "overhead": 1083000000,
+     "capital": 25660000000
+    },
+    "MEN": {
+     "personnel": 907000000,
+     "overhead": 556000000,
+     "capital": 8291000000
+    },
+    "ASEPA": {
+     "personnel": 2047000000,
+     "overhead": 1254000000,
+     "capital": 4952000000
+    },
+    "MBP": {
+     "personnel": 2047000000,
+     "overhead": 1254000000,
+     "capital": 2701000000
+    },
+    "MOF": {
+     "personnel": 7163000000,
+     "overhead": 4391000000,
+     "capital": 4952000000
+    },
+    "MWA": {
+     "personnel": 1861000000,
+     "overhead": 1140000000,
+     "capital": 4502000000
+    },
+    "OTH": {
+     "personnel": 30792000000,
+     "overhead": 25194200000,
+     "capital": 237224000000
+    }
+   }
+  },
+  "2026": {
+   "total": 1016228072652,
+   "capital": 811813769862,
+   "recurrent": 204414302790,
+   "mdas": {
+    "MBSE": {
+     "personnel": 10963000000,
+     "overhead": 6719000000,
+     "capital": 70730000000
+    },
+    "SUBEB": {
+     "personnel": 4537000000,
+     "overhead": 2780000000,
+     "capital": 53657000000
+    },
+    "MTE": {
+     "personnel": 10018000000,
+     "overhead": 6140000000,
+     "capital": 37702000000
+    },
+    "MOH": {
+     "personnel": 12349000000,
+     "overhead": 7569000000,
+     "capital": 79672000000
+    },
+    "PHCDA": {
+     "personnel": 3276000000,
+     "overhead": 2008000000,
+     "capital": 47560000000
+    },
+    "MWK": {
+     "personnel": 2230000000,
+     "overhead": 1367000000,
+     "capital": 116318000000
+    },
+    "GADA": {
+     "personnel": 567000000,
+     "overhead": 348000000,
+     "capital": 29572000000
+    },
+    "RAMP": {
+     "personnel": 239000000,
+     "overhead": 147000000,
+     "capital": 18922000000
+    },
+    "MAG": {
+     "personnel": 3308000000,
+     "overhead": 2027000000,
+     "capital": 30233000000
+    },
+    "MPU": {
+     "personnel": 2520000000,
+     "overhead": 1545000000,
+     "capital": 36584000000
+    },
+    "MEN": {
+     "personnel": 1323000000,
+     "overhead": 811000000,
+     "capital": 12093000000
+    },
+    "ASEPA": {
+     "personnel": 2773000000,
+     "overhead": 1699000000,
+     "capital": 6707000000
+    },
+    "MBP": {
+     "personnel": 2772000000,
+     "overhead": 1699000000,
+     "capital": 3659000000
+    },
+    "MOF": {
+     "personnel": 8821000000,
+     "overhead": 5406000000,
+     "capital": 6098000000
+    },
+    "MWA": {
+     "personnel": 2520000000,
+     "overhead": 1545000000,
+     "capital": 6097000000
+    },
+    "OTH": {
+     "personnel": 51914000000,
+     "overhead": 42474302790,
+     "capital": 256209769862
+    }
+   }
+  }
+ },
+ "projects": [
+  {
+   "code": "PRJ-001",
+   "title": "Reconstruction of Port Harcourt Road, Aba (6.7 km)",
+   "mda": "MWK",
+   "area": "ABS-03",
+   "status": "completed",
+   "progress": 100,
+   "sum": 38400000000,
+   "images": "road-aba",
+   "startDaysAgo": 1150,
+   "durationDays": 760,
+   "description": "Full reconstruction of the 6.7 km Port Harcourt Road corridor in Aba with a rigid pavement, covered side drains, walkways and street lights. The road was commissioned in October 2025 in a joint ceremony with the Federal Government.",
+   "contractor": "Enyimba Engineering Co. Ltd"
+  },
+  {
+   "code": "PRJ-002",
+   "title": "Enyimba Junction – Ariaria Gate road, Aba",
+   "mda": "GADA",
+   "area": "ABS-01",
+   "status": "completed",
+   "progress": 100,
+   "sum": 4200000000,
+   "images": "road-aba",
+   "startDaysAgo": 840,
+   "durationDays": 400,
+   "description": "Rehabilitation of the road from Enyimba Junction to the Ariaria market gate, one of the busiest trading corridors in Aba, with new drains and kerbs. Commissioned in June 2025 as part of the Aba urban renewal roads."
+  },
+  {
+   "code": "PRJ-003",
+   "title": "Aba Ring Road, phase 1 (4.5 km)",
+   "mda": "MWK",
+   "area": "OSI-01",
+   "status": "ongoing",
+   "progress": 38,
+   "sum": 21600000000,
+   "images": "road-aba",
+   "startDaysAgo": 196,
+   "durationDays": 720,
+   "description": "First phase of the Aba Ring Road across Osisioma, Aba North and Aba South, flagged off in May 2026 to move heavy traffic away from the commercial centre."
+  },
+  {
+   "code": "PRJ-004",
+   "title": "Ohanze – Ntighauzo – Umuoha – Obete – Akirikaobu Road (12.6 km)",
+   "mda": "MWK",
+   "area": "OBN-02",
+   "status": "completed",
+   "progress": 100,
+   "sum": 14900000000,
+   "images": "road-rural",
+   "startDaysAgo": 480,
+   "durationDays": 440,
+   "description": "A 12.6 km, 7-metre asphalt road linking communities across Obi Ngwa and Ukwa East. Commissioned on 12 November 2026; solar street lights along the corridor are the remaining item.",
+   "contractor": "Ngwa Roads & Civil Works Ltd"
+  },
+  {
+   "code": "PRJ-005",
+   "title": "Bende – Idima Abam Road (7 km)",
+   "mda": "MWK",
+   "area": "BEN-01",
+   "status": "completed",
+   "progress": 100,
+   "sum": 8100000000,
+   "images": "road-rural",
+   "startDaysAgo": 520,
+   "durationDays": 470,
+   "description": "Construction of the 7 km Bende – Idima Abam Road. Works were reported complete in November 2026 and the road is awaiting formal commissioning."
+  },
+  {
+   "code": "PRJ-006",
+   "title": "Ozu Abam – Ndi Okereke – Arochukwu Road (30 km) and Omenuko Bridge",
+   "mda": "MWK",
+   "area": "ARO-01",
+   "status": "completed",
+   "progress": 100,
+   "sum": 41500000000,
+   "images": "bridge",
+   "startDaysAgo": 900,
+   "durationDays": 820,
+   "description": "Reconstruction of the long-abandoned 30 km road through Ozu Abam, Ndi Okereke, Okobo and Amuvi to Arochukwu, with the Omenuko Bridge. Commissioned in February 2026.",
+   "contractor": "Arochukwu Infrastructure Ltd"
+  },
+  {
+   "code": "PRJ-007",
+   "title": "Umuahia – Uzuakoli Road",
+   "mda": "MWK",
+   "area": "BEN-02",
+   "status": "ongoing",
+   "progress": 91,
+   "sum": 17300000000,
+   "images": "road-rural",
+   "startDaysAgo": 760,
+   "durationDays": 700,
+   "description": "Dualised and drained road between Umuahia and Uzuakoli. Asphalt is complete on most of the route; road furniture and the final section near Uzuakoli remain."
+  },
+  {
+   "code": "PRJ-008",
+   "title": "Owerrinta – Umuikaa Road",
+   "mda": "MWK",
+   "area": "INS-02",
+   "status": "ongoing",
+   "progress": 64,
+   "sum": 9800000000,
+   "images": "road-rural",
+   "startDaysAgo": 420,
+   "durationDays": 620,
+   "description": "Construction of the Owerrinta – Umuikaa Road in Isiala Ngwa South, one of the landmark roads in the 2025 budget."
+  },
+  {
+   "code": "PRJ-009",
+   "title": "Okpuala Ngwa – Nsulu rural access road",
+   "mda": "RAMP",
+   "area": "INN-01",
+   "status": "ongoing",
+   "progress": 47,
+   "sum": 3600000000,
+   "images": "road-rural",
+   "startDaysAgo": 300,
+   "durationDays": 540,
+   "description": "Rural access road under the Rural Access and Agricultural Marketing Project, linking farming communities to Okpuala Ngwa."
+  },
+  {
+   "code": "PRJ-010",
+   "title": "Farm access road and river crossing, Ihechiowa",
+   "mda": "RAMP",
+   "area": "ARO-02",
+   "status": "ongoing",
+   "progress": 22,
+   "sum": 2900000000,
+   "images": "bridge",
+   "startDaysAgo": 410,
+   "durationDays": 480,
+   "description": "Farm access road with a reinforced-concrete crossing over a seasonal river. Progress slowed in the rains; the contractor has been asked for a revised work plan.",
+   "stalled": true
+  },
+  {
+   "code": "PRJ-011",
+   "title": "Concrete slabs over 120 open manholes and drains, Aba and Umuahia",
+   "mda": "MWK",
+   "area": "ABN-02",
+   "status": "completed",
+   "progress": 100,
+   "sum": 1900000000,
+   "images": "drain",
+   "startDaysAgo": 260,
+   "durationDays": 210,
+   "description": "Direct-labour project to cover 120 open manholes and drainage channels with reinforced-concrete slabs in Aba and Umuahia. Reported complete in November 2026."
+  },
+  {
+   "code": "PRJ-012",
+   "title": "Storm drainage channel, Asa Triangle, Aba",
+   "mda": "GADA",
+   "area": "ABS-04",
+   "status": "ongoing",
+   "progress": 72,
+   "sum": 2700000000,
+   "images": "drain",
+   "startDaysAgo": 330,
+   "durationDays": 420,
+   "description": "Reinforced-concrete storm drain to stop flooding around Asa Triangle during heavy rain."
+  },
+  {
+   "code": "PRJ-013",
+   "title": "Erosion control works, Ezi-Alayi",
+   "mda": "MEN",
+   "area": "BEN-04",
+   "status": "completed",
+   "progress": 100,
+   "sum": 2400000000,
+   "images": "erosion",
+   "startDaysAgo": 410,
+   "durationDays": 360,
+   "description": "Direct-labour erosion control at Ezi-Alayi in Bende LGA: stepped concrete channel, gabions and replanted banks. Reported complete in November 2026."
+  },
+  {
+   "code": "PRJ-014",
+   "title": "Gully erosion control, Isuochi",
+   "mda": "MEN",
+   "area": "UMU-01",
+   "status": "ongoing",
+   "progress": 41,
+   "sum": 3100000000,
+   "images": "erosion",
+   "startDaysAgo": 280,
+   "durationDays": 540,
+   "description": "Control works on an active gully threatening homes and the access road in Isuochi."
+  },
+  {
+   "code": "PRJ-015",
+   "title": "Gully erosion control and drainage, Uturu",
+   "mda": "MEN",
+   "area": "ISU-03",
+   "status": "planned",
+   "progress": 0,
+   "sum": 2200000000,
+   "images": null,
+   "startDaysAgo": -30,
+   "durationDays": 480,
+   "description": "Design completed; procurement under way for erosion control and drainage works in Uturu."
+  },
+  {
+   "code": "PRJ-016",
+   "title": "Umuahia Regional Water Scheme: revamp and pipeline reticulation",
+   "mda": "MPU",
+   "area": "UMN-01",
+   "status": "ongoing",
+   "progress": 58,
+   "sum": 4000000000,
+   "images": "pipeline",
+   "startDaysAgo": 600,
+   "durationDays": 760,
+   "description": "Revamp of the Umuahia Regional Water Scheme and reticulation of distribution pipelines to homes and communities, provided for with ₦4 billion in the 2025 budget.",
+   "contractor": "Umuahia Waterworks & Drilling Ltd"
+  },
+  {
+   "code": "PRJ-017",
+   "title": "Solar-powered borehole, Oloko",
+   "mda": "MPU",
+   "area": "IKW-01",
+   "status": "completed",
+   "progress": 100,
+   "sum": 48500000,
+   "images": "water",
+   "startDaysAgo": 330,
+   "durationDays": 150,
+   "description": "Solar-powered borehole with two 5,000-litre tanks and a four-tap wash point serving Oloko and nearby villages.",
+   "contractor": "Umuahia Waterworks & Drilling Ltd"
+  },
+  {
+   "code": "PRJ-018",
+   "title": "Solar-powered borehole, Ariam",
+   "mda": "MPU",
+   "area": "IKW-02",
+   "status": "ongoing",
+   "progress": 70,
+   "sum": 46200000,
+   "images": "water",
+   "startDaysAgo": 150,
+   "durationDays": 160,
+   "description": "Solar-powered borehole and storage for Ariam community."
+  },
+  {
+   "code": "PRJ-019",
+   "title": "Solar-powered borehole and wash point, Akwete",
+   "mda": "MPU",
+   "area": "UKE-01",
+   "status": "ongoing",
+   "progress": 30,
+   "sum": 52800000,
+   "images": "water",
+   "startDaysAgo": 240,
+   "durationDays": 180,
+   "description": "Borehole, storage and public wash point near the Akwete market.",
+   "stalled": true
+  },
+  {
+   "code": "PRJ-020",
+   "title": "Remodelling of Primary Health Centre, Ebem Ohafia",
+   "mda": "PHCDA",
+   "area": "OHA-01",
+   "status": "completed",
+   "progress": 100,
+   "sum": 96000000,
+   "images": "phc",
+   "startDaysAgo": 690,
+   "durationDays": 150,
+   "description": "One of the primary health centres remodelled and retrofitted under the statewide programme to renovate 200 PHCs across the 184 wards: new roof, solar power, water supply and a delivery room."
+  },
+  {
+   "code": "PRJ-021",
+   "title": "Remodelling of Primary Health Centre, Arochukwu",
+   "mda": "PHCDA",
+   "area": "ARO-01",
+   "status": "completed",
+   "progress": 100,
+   "sum": 92400000,
+   "images": "phc",
+   "startDaysAgo": 680,
+   "durationDays": 160,
+   "description": "Remodelling and retrofitting of the Arochukwu primary health centre under the 200-PHC programme."
+  },
+  {
+   "code": "PRJ-022",
+   "title": "Remodelling of Primary Health Centre, Uzuakoli",
+   "mda": "PHCDA",
+   "area": "BEN-02",
+   "status": "completed",
+   "progress": 100,
+   "sum": 89700000,
+   "images": "phc",
+   "startDaysAgo": 670,
+   "durationDays": 150,
+   "description": "Remodelling of the Uzuakoli primary health centre with solar power and a borehole."
+  },
+  {
+   "code": "PRJ-023",
+   "title": "Remodelling of Primary Health Centre, Ubakala",
+   "mda": "PHCDA",
+   "area": "UMS-02",
+   "status": "ongoing",
+   "progress": 88,
+   "sum": 94100000,
+   "images": "phc",
+   "startDaysAgo": 260,
+   "durationDays": 200,
+   "description": "Remodelling of the Ubakala primary health centre; finishing works and equipment delivery remain."
+  },
+  {
+   "code": "PRJ-024",
+   "title": "Remodelling of Primary Health Centre, Azumini",
+   "mda": "PHCDA",
+   "area": "UKE-02",
+   "status": "ongoing",
+   "progress": 61,
+   "sum": 91300000,
+   "images": "phc",
+   "startDaysAgo": 230,
+   "durationDays": 210,
+   "description": "Remodelling of the Azumini primary health centre, including a staff room for night duty."
+  },
+  {
+   "code": "PRJ-025",
+   "title": "Maternity wing and solar power, Primary Health Centre, Isuochi",
+   "mda": "MOH",
+   "area": "UMU-01",
+   "status": "ongoing",
+   "progress": 54,
+   "sum": 142000000,
+   "images": "phc",
+   "startDaysAgo": 300,
+   "durationDays": 330,
+   "description": "New maternity wing, solar power and water supply at the Isuochi health centre."
+  },
+  {
+   "code": "PRJ-026",
+   "title": "Renovation of Community Primary School, Item",
+   "mda": "SUBEB",
+   "area": "BEN-03",
+   "status": "completed",
+   "progress": 100,
+   "sum": 118000000,
+   "images": "school",
+   "startDaysAgo": 400,
+   "durationDays": 220,
+   "description": "Re-roofing, plastering, new windows, desks and toilets for a six-classroom block."
+  },
+  {
+   "code": "PRJ-027",
+   "title": "Renovation of Central School, Ovim",
+   "mda": "SUBEB",
+   "area": "ISU-02",
+   "status": "ongoing",
+   "progress": 76,
+   "sum": 105500000,
+   "images": "school",
+   "startDaysAgo": 230,
+   "durationDays": 240,
+   "description": "Renovation of the classroom block, new roof and furniture."
+  },
+  {
+   "code": "PRJ-028",
+   "title": "Construction of 6-classroom block, Community Primary School, Obehie",
+   "mda": "SUBEB",
+   "area": "UKW-02",
+   "status": "ongoing",
+   "progress": 43,
+   "sum": 164000000,
+   "images": "school",
+   "startDaysAgo": 210,
+   "durationDays": 330,
+   "description": "New six-classroom block with an office and toilets to reduce overcrowding."
+  },
+  {
+   "code": "PRJ-029",
+   "title": "Renovation of Community Primary School, Mgboko",
+   "mda": "SUBEB",
+   "area": "OBN-01",
+   "status": "suspended",
+   "progress": 18,
+   "sum": 96400000,
+   "images": "school",
+   "startDaysAgo": 520,
+   "durationDays": 240,
+   "description": "Renovation suspended after the contractor left the site; the board has issued a notice to resume or face termination."
+  },
+  {
+   "code": "PRJ-030",
+   "title": "ICT laboratory and solar power, model secondary school, Umuahia",
+   "mda": "MBSE",
+   "area": "UMN-02",
+   "status": "completed",
+   "progress": 100,
+   "sum": 231000000,
+   "images": "ict",
+   "startDaysAgo": 300,
+   "durationDays": 200,
+   "description": "Forty-seat computer laboratory with solar power and internet for a public secondary school.",
+   "visits": 1
+  },
+  {
+   "code": "PRJ-031",
+   "title": "Agro-industrial processing hub, Bende",
+   "mda": "MAG",
+   "area": "BEN-01",
+   "status": "ongoing",
+   "progress": 46,
+   "sum": 6500000000,
+   "images": "agro",
+   "startDaysAgo": 380,
+   "durationDays": 720,
+   "description": "Processing hub for cassava and other crops in Bende, part of the agro-industrial processing zones planned for Bende, Ukwa and Umu Nneochi."
+  },
+  {
+   "code": "PRJ-032",
+   "title": "Cassava processing centre, Lomara",
+   "mda": "MAG",
+   "area": "UMU-02",
+   "status": "planned",
+   "progress": 0,
+   "sum": 1200000000,
+   "images": null,
+   "startDaysAgo": -20,
+   "durationDays": 400,
+   "description": "Planned cassava processing centre for farmers in Umu Nneochi.",
+   "lifecycle": "draft"
+  },
+  {
+   "code": "PRJ-033",
+   "title": "Neighbourhood market stalls and walkways, Osusu, Aba",
+   "mda": "GADA",
+   "area": "ABN-03",
+   "status": "ongoing",
+   "progress": 82,
+   "sum": 1450000000,
+   "images": "market",
+   "startDaysAgo": 330,
+   "durationDays": 420,
+   "description": "Replacement of makeshift sheds with lock-up stalls, a covered walkway and drainage."
+  },
+  {
+   "code": "PRJ-034",
+   "title": "Women's skills acquisition centre, Abiriba",
+   "mda": "MWA",
+   "area": "OHA-02",
+   "status": "planned",
+   "progress": 0,
+   "sum": 310000000,
+   "images": null,
+   "startDaysAgo": -10,
+   "durationDays": 360,
+   "description": "Skills centre for tailoring, catering and ICT training for women and young people."
+  },
+  {
+   "code": "PRJ-035",
+   "title": "Digitisation of budget and records registry, Umuahia",
+   "mda": "MBP",
+   "area": "UMN-01",
+   "status": "planned",
+   "progress": 0,
+   "sum": 420000000,
+   "images": null,
+   "startDaysAgo": -40,
+   "durationDays": 300,
+   "description": "Digitisation of budget records and the registry to speed up reporting.",
+   "lifecycle": "in_review"
+  }
+ ],
+ "imageSets": {
+  "road-aba": {
+   "before": "road-aba-before",
+   "during": "road-aba-during",
+   "after": "road-aba-after",
+   "caption": [
+    "Before the works: the road broken and flooded",
+    "Works in progress: base course and side drains",
+    "Rebuilt and drained, in use"
+   ]
+  },
+  "road-rural": {
+   "before": "road-rural-before",
+   "during": "road-rural-during",
+   "after": "road-rural-after",
+   "caption": [
+    "Before the works: an eroded laterite road",
+    "Works in progress: base course and drains",
+    "Completed asphalt road with drains"
+   ]
+  },
+  "school": {
+   "before": "school-before",
+   "during": "school-during",
+   "after": "school-after",
+   "caption": [
+    "Before renovation: the old classroom block",
+    "Renovation under way: new roof and plaster",
+    "The renovated classroom block"
+   ]
+  },
+  "phc": {
+   "before": "phc-before",
+   "during": "phc-during",
+   "after": "phc-after",
+   "caption": [
+    "Before remodelling: the old health centre",
+    "Remodelling under way",
+    "The remodelled health centre"
+   ]
+  },
+  "water": {
+   "before": "water-before",
+   "during": "water-during",
+   "after": "water-after",
+   "caption": [
+    "Before: the broken hand pump",
+    "Drilling the borehole",
+    "Families collecting water at the new borehole"
+   ]
+  },
+  "erosion": {
+   "before": "erosion-before",
+   "during": "erosion-during",
+   "after": "erosion-after",
+   "caption": [
+    "Before: the active gully",
+    "Works in progress: gabions and channel",
+    "Completed channel and replanted banks"
+   ]
+  },
+  "drain": {
+   "before": "drain-before",
+   "during": null,
+   "after": "drain-after",
+   "caption": [
+    "Before: the choked drain after rain",
+    "Before: the choked drain after rain",
+    "The new covered drain"
+   ]
+  },
+  "market": {
+   "before": "market-before",
+   "during": null,
+   "after": "market-after",
+   "caption": [
+    "Before: makeshift sheds",
+    "Works in progress",
+    "New lock-up stalls and walkway"
+   ]
+  },
+  "agro": {
+   "before": null,
+   "during": "agro-during",
+   "after": "agro-after",
+   "caption": [
+    "Site works: slab and steel frame",
+    "Steel frame going up",
+    "Processing shed in use"
+   ]
+  },
+  "bridge": {
+   "before": "bridge-before",
+   "during": null,
+   "after": "bridge-after",
+   "caption": [
+    "Before: the collapsed crossing",
+    "Works in progress",
+    "The new bridge in use"
+   ]
+  },
+  "pipeline": {
+   "before": null,
+   "during": "pipeline-during",
+   "after": "pipeline-after",
+   "caption": [
+    "Pipeline trench works",
+    "Laying distribution pipes",
+    "Treatment and storage tanks"
+   ]
+  },
+  "ict": {
+   "before": null,
+   "during": null,
+   "after": "ict-lab",
+   "caption": [
+    "Building works at the school",
+    "Building works at the school",
+    "Students in the new computer laboratory"
+   ]
+  }
+ },
+ "stories": [
+  {
+   "project": "PRJ-004",
+   "kind": "before_after",
+   "featured": true,
+   "hero": "road-rural-after",
+   "gallery": [
+    [
+     "trader",
+     "A trader at her stall near the Obete junction"
+    ],
+    [
+     "field-officer",
+     "A monitoring officer recording a site visit"
+    ]
+   ],
+   "byline": "M&E field team",
+   "title": "The road to Obete market",
+   "dek": "For years the laterite road through Ohanze and Obete washed out every rainy season. The new 12.6 km road was commissioned in November.",
+   "quotes": [
+    {
+     "text": "When it rained, the buses stopped at Ohanze. Now they come to the junction and I sell before noon.",
+     "by": "Chioma N.",
+     "role": "trader, Obete"
+    }
+   ],
+   "body": "For most of the last decade, the road from Ohanze through Ntighauzo, Umuoha and Obete to Akirikaobu was a strip of red laterite that turned to mud every rainy season. Traders headed for the markets in Obete and Akwete walked or paid motorcycle riders double fare.\n\nMonitoring officers visited the site through construction and verified the works at {progress} complete. The contractor was paid {paid} of a {contract} contract, so payment followed the work rather than running ahead of it.\n\nThe 7-metre asphalt road has lined side drains along its length, which is what keeps it from washing out again. The road was commissioned on 12 November 2026.\n\n> Solar street lights along the corridor are the one item still outstanding. Officers will return to confirm they are installed.\n\nResidents can report problems on the road, from blocked drains to unauthorised speed bumps, through the citizen reporting line."
+  },
+  {
+   "project": "PRJ-017",
+   "kind": "impact",
+   "hero": "borehole-girl",
+   "gallery": [
+    [
+     "water-after",
+     "The solar borehole and wash point in Oloko"
+    ]
+   ],
+   "byline": "M&E field team",
+   "title": "Water at the doorstep in Oloko",
+   "dek": "A solar-powered borehole replaced a long walk to a stream that shrinks in the dry season.",
+   "quotes": [
+    {
+     "text": "My daughters fetch water before school now, not instead of school.",
+     "by": "Ifeoma U.",
+     "role": "resident, Oloko"
+    }
+   ],
+   "body": "Before the borehole, families in {place} relied on a hand pump that had been broken for years and on a stream that shrinks for months in the dry season.\n\nThe new solar-powered borehole, with two storage tanks and a four-tap wash point, was verified on a monitoring visit at {progress} complete. It runs without diesel, so there is no fuel bill for the community to raise.\n\nResidents have already used the reporting line once, to flag a leaking tap, and the repair was tracked publicly until it was closed.\n\n> Water points only matter if they keep working. Officers check the pump and tanks again at the next quarterly visit."
+  },
+  {
+   "project": "PRJ-020",
+   "kind": "voice",
+   "hero": "nurse-night",
+   "gallery": [
+    [
+     "mother-clinic",
+     "A mother and her baby at the remodelled health centre"
+    ]
+   ],
+   "byline": "M&E field team",
+   "title": "A clinic that stays open after dark",
+   "dek": "“Now I can bring my baby at night and there is light and a nurse.”",
+   "quotes": [
+    {
+     "text": "Now I can bring my baby at night and there is light and a nurse.",
+     "by": "Adaeze K.",
+     "role": "mother of two, Ebem Ohafia"
+    }
+   ],
+   "body": "The primary health centre in {place} is one of the facilities remodelled under the statewide programme to renovate 200 primary health centres across the 184 wards.\n\nThe centre now has solar power, running water and a delivery room, and it keeps a nurse on duty at night. The works were verified at {progress} complete, and {paid} has been paid to the contractor.\n\nThe monitoring team's next visits focus on what happens after the builders leave: staffing at night, drug supply and whether the solar system is maintained."
+  },
+  {
+   "project": "PRJ-026",
+   "kind": "field_visit",
+   "hero": "pupils-classroom",
+   "gallery": [
+    [
+     "field-officer",
+     "A monitoring officer recording the visit"
+    ]
+   ],
+   "byline": "Field monitoring officer",
+   "title": "Off the floor and into desks",
+   "dek": "A monitoring officer returns to a primary school in Item that she first photographed with a leaking roof.",
+   "body": "On the first visit, the classrooms at the community primary school in {place} had a roof that leaked whenever it rained and not enough desks for half the pupils.\n\nThis term the pupils are back in a renovated block with a new roof, plastered walls, louvre windows and new desks. The officer verified {progress} of the works and logged a short snag list for the contractor: two doors and a cracked step.\n\nThe school is one of several renovated by the Universal Basic Education Board this year; the others are listed on the projects map with their photos and progress."
+  },
+  {
+   "project": "PRJ-002",
+   "kind": "impact",
+   "hero": "trader",
+   "gallery": [
+    [
+     "road-aba-after",
+     "The rebuilt road from Enyimba Junction to the Ariaria gate"
+    ]
+   ],
+   "byline": "M&E field team",
+   "title": "Ariaria's gate road, a year on",
+   "dek": "Traders at one of West Africa's busiest markets say the rebuilt road changed more than the commute.",
+   "quotes": [
+    {
+     "text": "Customers from Port Harcourt come straight to the gate again. Before, they would turn back at the water.",
+     "by": "Ngozi E.",
+     "role": "fabric trader, Ariaria"
+    }
+   ],
+   "body": "The road from Enyimba Junction to the Ariaria market gate carries traders, buyers and goods for one of the largest markets in West Africa. For years, a single heavy rain could cut it off.\n\nThe rebuilt road, with new drains and kerbs, was verified at {progress} complete and commissioned in June 2025. Monitoring visits since then have checked that the drains stay clear, which is where most of the remaining complaints come from.\n\nCitizen reports about refuse in the drains are passed to the environmental protection agency and tracked until they are closed."
+  }
+ ],
+ "news": [
+  {
+   "title": "Abia ranked third in the 2026 subnational transport performance index",
+   "daysAgo": 2,
+   "featured": true,
+   "cover": "road-aba-after",
+   "body": "Abia State was ranked third nationally and first in the South-East in the 2026 Nigeria Subnational Transportation Performance Index released by the Chartered Institute of Transportation Administration of Nigeria on 3 December. According to a State Government statement, more than 414 road projects covering 864.12 km have been completed across the 17 LGAs in three years, with another 82 roads covering 212 km under construction.",
+   "source": "https://www.vanguardngr.com/2026/12/abia-ranks-third-in-nigerias-transport-index-first-in-south-east/"
+  },
+  {
+   "title": "Solar power for the emergency centre at General Hospital, Aba",
+   "daysAgo": 14,
+   "cover": "nurse-night",
+   "mda": "MOH",
+   "body": "A solar hybrid power system has been commissioned at the Accident and Emergency Centre of the General Hospital, Aba. The installation, donated by a commercial bank, comprises a 59.15 kWp solar array, 105 kWh of battery storage and a 40 kW hybrid inverter, to keep emergency equipment, oxygen delivery and refrigeration running through power cuts.",
+   "source": "https://mediatoday.ng/otti-commissions-solar-power-facility-at-aba-general-hospital/"
+  },
+  {
+   "title": "Ohanze – Obete – Akirikaobu Road commissioned",
+   "daysAgo": 26,
+   "featured": true,
+   "cover": "road-rural-after",
+   "mda": "MWK",
+   "body": "The 12.6 km Ohanze – Ntighauzo – Umuoha – Obete – Akirikaobu Road and the Nkpokpu Opere – Obete – Isiala Road were commissioned on 12 November 2026. The roads run through Obi Ngwa into Ukwa East. The Ministry of Works was directed to install solar-powered street lights along the corridor; the M&E office will verify the installation on its next visit.",
+   "source": "https://www.alexotti.com/gov-otti-commissions-2-roads-in-obingwa-directs-immediate-installation-of-street-lights/"
+  },
+  {
+   "title": "Executive Council update: 59 direct-labour projects, erosion site at Ezi-Alayi completed",
+   "daysAgo": 28,
+   "mda": "MWK",
+   "cover": "erosion-after",
+   "body": "Briefing after the State Executive Council meeting, the Commissioner for Information said 59 direct-labour projects were in progress across the State. Two had been completed: erosion control at Ezi-Alayi in Bende LGA, and reinforced-concrete slabs over 120 open manholes and drainage channels in Aba and Umuahia. Eleven new roads were added to the Ministry of Works maintenance programme and 23 road projects were under contract. Residents were asked to get Ministry of Works approval before building speed bumps on public roads.",
+   "source": "https://bcaonlinereports.com/abia-strengthens-road-infrastructure-completes-two-projects-adds-11-new-roads-to-maintenance-programme/"
+  },
+  {
+   "title": "Thirteen roads commissioned and Aba Ring Road phase 1 flagged off",
+   "daysAgo": 196,
+   "mda": "MWK",
+   "cover": "road-aba-during",
+   "body": "Thirteen rehabilitated roads across Osisioma, Aba North and Aba South were commissioned on 26 May 2026, and construction of the 4.5 km first phase of the Aba Ring Road was flagged off. The ring road is meant to ease congestion in Aba and divert heavy traffic away from the commercial centre.",
+   "source": "https://www.alexotti.com/gov-otti-commissions-13-completed-road-projects-flags-off-construction-of-aba-ring-road/"
+  },
+  {
+   "title": "30 km Arochukwu road and Omenuko Bridge open to traffic",
+   "daysAgo": 300,
+   "mda": "MWK",
+   "cover": "bridge-after",
+   "body": "The reconstructed 30 km Ozu Abam – Ndi Okereke – Okobo – Amuvi – Arochukwu Road, with the Omenuko Bridge, was commissioned in February 2026. Before the road was rebuilt, travellers from parts of the State reached Arochukwu through a neighbouring state.",
+   "source": "https://abiastate.gov.ng/gov-otti-alongside-retired-lt-gen-ihejirika-commission-omenuko-bridge-30-km-arochukwu-road-in-abia-state/"
+  },
+  {
+   "title": "2026 budget of ₦1.016 trillion signed into law",
+   "daysAgo": 344,
+   "mda": "MBP",
+   "body": "Governor Alex Otti signed the 2026 Appropriation Bill into law on 29 December 2025. The ₦1,016,228,072,651.99 budget, the State's first above one trillion naira, commits about 80% (₦811.8 billion) to capital projects and ₦204.4 billion to recurrent spending. The budget figures on this portal follow these totals.",
+   "source": "https://abiastate.gov.ng/gov-otti-signs-2026-appropriation-bill-into-law/"
+  },
+  {
+   "title": "Quarterly M&E report for Q3 2026 published",
+   "daysAgo": 20,
+   "office": true,
+   "cover": "me-team",
+   "body": "The M&E office has published its quarterly report for July to September 2026, covering budget releases, verified project progress and citizen feedback in all 17 LGAs. The report and earlier editions are on the M&E reports page."
+  }
+ ],
+ "reports": [
+  {
+   "periodType": "annual",
+   "year": 2024,
+   "quarter": null,
+   "month": null,
+   "publishedAt": "2025-04-15",
+   "title": "Annual M&E report 2024",
+   "summary": "The 2024 annual report reviews delivery against the ₦523 billion 2024 budget: road reconstruction in Aba and Umuahia, the start of primary health centre remodelling, school renovations and water supply, with findings from site visits in all 17 LGAs.",
+   "highlights": [
+    {
+     "value": "17 of 17",
+     "label": "LGAs visited by monitoring teams"
+    },
+    {
+     "value": "1,240",
+     "label": "site visits logged and verified"
+    },
+    {
+     "value": "31%",
+     "label": "of capital projects behind schedule at year end",
+     "note": "mostly rural roads in the rains"
+    }
+   ],
+   "body": "## Scope\n\nThis report covers projects and programmes in the 2024 budget year. Figures on spending come from the Ministry of Finance and the Ministry of Budget and Economic Planning; progress figures come from verified site visits.\n\n## What went well\n\n- Urban road reconstruction in Aba moved from mobilisation to visible progress on the main corridors.\n- Water supply works restarted on the Umuahia Regional Water Scheme.\n- School renovations by the Universal Basic Education Board were delivered close to schedule.\n\n## Where delivery lagged\n\n- Rural roads lost working days in the rainy season; several contractors fell behind their work plans.\n- Equipment for renovated facilities arrived later than the civil works.\n\n## Recommendations\n\n- Package equipment with civil works in the same contract.\n- Tie each payment certificate to a verified site visit.\n- Publish facility-level progress every quarter.",
+   "cover": "me-team"
+  },
+  {
+   "periodType": "annual",
+   "year": 2023,
+   "quarter": null,
+   "month": null,
+   "publishedAt": "2024-05-20",
+   "title": "Annual M&E report 2023",
+   "summary": "The 2023 report sets the baseline for monitoring: an inventory of ongoing and abandoned projects inherited mid-year, their condition on site, and the monitoring routines introduced from the second half of 2023.",
+   "highlights": [
+    {
+     "value": "2nd half",
+     "label": "of 2023 covered in detail",
+     "note": "from the change of administration"
+    },
+    {
+     "value": "Baseline",
+     "label": "inventory of ongoing and abandoned projects"
+    },
+    {
+     "value": "Quarterly",
+     "label": "site-visit cycle introduced"
+    }
+   ],
+   "body": "## Scope\n\nThe report covers the second half of 2023 and establishes a baseline for later reports.\n\n## Findings\n\n- Many road projects were found stalled or abandoned, with payments ahead of work done on some contracts.\n- Primary health centres in several wards needed full remodelling rather than repairs.\n- Records of contracts and payments were spread across ministries and hard to reconcile.\n\n## Actions\n\n- A single register of projects, contracts and payments was started.\n- Every project now has a geotagged site visit before a payment certificate is processed.",
+   "cover": "town-hall"
+  },
+  {
+   "periodType": "quarterly",
+   "year": 2026,
+   "quarter": 3,
+   "month": null,
+   "publishedAt": "2026-11-18",
+   "title": "Quarterly M&E report, Q3 2026",
+   "summary": "July to September 2026: roads in Obi Ngwa, Bende and Aba neared completion, erosion control at Ezi-Alayi finished, and remodelled health centres in Ubakala and Azumini moved into finishing works.",
+   "highlights": [
+    {
+     "value": "23",
+     "label": "road projects under contract",
+     "note": "Ministry of Works, Executive Council briefing, Nov 2026"
+    },
+    {
+     "value": "2",
+     "label": "erosion and drainage direct-labour projects completed"
+    },
+    {
+     "value": "9",
+     "label": "citizen reports resolved this quarter"
+    }
+   ],
+   "body": "## Highlights\n\n- The Ohanze – Obete – Akirikaobu Road and the Bende – Idima Abam Road reached completion on site.\n- Erosion control at Ezi-Alayi and the manhole and drain covers in Aba and Umuahia were completed by direct labour.\n- The Aba Ring Road (phase 1) progressed on earthworks and drains.\n- Eleven roads were added to the Ministry of Works maintenance programme.\n\n## Concerns\n\n- The Mgboko primary school renovation remains suspended; the contractor has been served notice.\n- The Akwete borehole has stalled at 30%.\n\n## Next quarter\n\nOfficers will verify solar street lights on the Obete corridor, equipment at the remodelled health centres, and the Isuochi erosion site before the rains end.",
+   "cover": "road-rural-after"
+  },
+  {
+   "periodType": "quarterly",
+   "year": 2026,
+   "quarter": 2,
+   "month": null,
+   "publishedAt": "2026-08-14",
+   "title": "Quarterly M&E report, Q2 2026",
+   "summary": "April to June 2026: thirteen roads in Osisioma and Aba were commissioned, the Aba Ring Road was flagged off, and water reticulation in Umuahia continued.",
+   "highlights": [
+    {
+     "value": "13",
+     "label": "roads commissioned in Osisioma and Aba"
+    },
+    {
+     "value": "4.5 km",
+     "label": "Aba Ring Road phase 1 flagged off"
+    },
+    {
+     "value": "58%",
+     "label": "Umuahia water scheme progress at quarter end"
+    }
+   ],
+   "body": "## Highlights\n\n- Thirteen rehabilitated roads in Osisioma, Aba North and Aba South were commissioned in May.\n- The first phase of the Aba Ring Road was flagged off.\n- Pipeline reticulation for the Umuahia Regional Water Scheme continued in the northern districts.\n\n## Concerns\n\n- Heavy rain slowed rural road works in Isiala Ngwa and Arochukwu.\n- Two health centres were waiting for equipment after civil works were complete.",
+   "cover": "road-aba-during"
+  },
+  {
+   "periodType": "quarterly",
+   "year": 2026,
+   "quarter": 1,
+   "month": null,
+   "publishedAt": "2026-05-12",
+   "title": "Quarterly M&E report, Q1 2026",
+   "summary": "January to March 2026: the 30 km Arochukwu road and Omenuko Bridge were commissioned, and the 2026 budget's capital releases began.",
+   "highlights": [
+    {
+     "value": "30 km",
+     "label": "Ozu Abam – Arochukwu road commissioned"
+    },
+    {
+     "value": "₦1.016tn",
+     "label": "2026 budget signed",
+     "note": "80% capital"
+    },
+    {
+     "value": "3",
+     "label": "health centres handed over in Ohafia, Arochukwu and Uzuakoli"
+    }
+   ],
+   "body": "## Highlights\n\n- The Ozu Abam – Ndi Okereke – Okobo – Amuvi – Arochukwu Road and the Omenuko Bridge were opened to traffic.\n- Remodelled primary health centres in Ebem Ohafia, Arochukwu and Uzuakoli were verified complete.\n\n## Budget\n\nThe 2026 budget of ₦1,016,228,072,651.99 was signed on 29 December 2025. First-quarter releases went mainly to ongoing road and health projects.",
+   "cover": "bridge-after"
+  },
+  {
+   "periodType": "quarterly",
+   "year": 2025,
+   "quarter": 4,
+   "month": null,
+   "publishedAt": "2026-02-16",
+   "title": "Quarterly M&E report, Q4 2025",
+   "summary": "October to December 2025: the Port Harcourt Road in Aba was commissioned, and the year closed with most health centre remodelling complete.",
+   "highlights": [
+    {
+     "value": "6.7 km",
+     "label": "Port Harcourt Road, Aba, commissioned"
+    },
+    {
+     "value": "88%",
+     "label": "of verified visits rated fair or good"
+    },
+    {
+     "value": "2025",
+     "label": "budget year closed: ₦750.3bn appropriation"
+    }
+   ],
+   "body": "## Highlights\n\n- The reconstructed Port Harcourt Road in Aba was commissioned in October 2025.\n- Most remodelled health centres were handed over before the end of the year.\n\n## Concerns\n\n- Payment certificates on two rural roads ran ahead of verified progress and were held until the next site visit.",
+   "cover": "road-aba-after"
+  },
+  {
+   "periodType": "monthly",
+   "year": 2026,
+   "quarter": null,
+   "month": 11,
+   "publishedAt": "2026-12-05",
+   "title": "Monthly M&E update, November 2026: Obete road commissioned; street lights outstanding",
+   "summary": "The Ohanze – Obete – Akirikaobu Road was commissioned on 12 November. Officers logged the solar street lights as the remaining item, and visited eight health and school sites.",
+   "highlights": [],
+   "body": "The Ohanze – Obete – Akirikaobu Road was commissioned on 12 November. Officers logged the solar street lights as the remaining item, and visited eight health and school sites.\n\n## Site visits\n\nMonitoring officers recorded geotagged visits across the LGAs this month. Each visit's photos and progress figures are on the project pages once verified.\n\n## Citizen feedback\n\nNew citizen reports were triaged within five working days and passed to the responsible MDAs. Progress on each report can be followed with its tracking code."
+  },
+  {
+   "periodType": "monthly",
+   "year": 2026,
+   "quarter": null,
+   "month": 10,
+   "publishedAt": "2026-11-06",
+   "title": "Monthly M&E update, October 2026: Rains ease; road works pick up",
+   "summary": "Better weather allowed contractors to return to full crews on the Aba Ring Road and the Owerrinta – Umuikaa Road. Two direct-labour projects were reported complete.",
+   "highlights": [],
+   "body": "Better weather allowed contractors to return to full crews on the Aba Ring Road and the Owerrinta – Umuikaa Road. Two direct-labour projects were reported complete.\n\n## Site visits\n\nMonitoring officers recorded geotagged visits across the LGAs this month. Each visit's photos and progress figures are on the project pages once verified.\n\n## Citizen feedback\n\nNew citizen reports were triaged within five working days and passed to the responsible MDAs. Progress on each report can be followed with its tracking code."
+  },
+  {
+   "periodType": "monthly",
+   "year": 2026,
+   "quarter": null,
+   "month": 9,
+   "publishedAt": "2026-10-07",
+   "title": "Monthly M&E update, September 2026: Health centre finishing works",
+   "summary": "Ubakala and Azumini health centres moved into finishing works; equipment delivery was confirmed for Ubakala.",
+   "highlights": [],
+   "body": "Ubakala and Azumini health centres moved into finishing works; equipment delivery was confirmed for Ubakala.\n\n## Site visits\n\nMonitoring officers recorded geotagged visits across the LGAs this month. Each visit's photos and progress figures are on the project pages once verified.\n\n## Citizen feedback\n\nNew citizen reports were triaged within five working days and passed to the responsible MDAs. Progress on each report can be followed with its tracking code."
+  },
+  {
+   "periodType": "monthly",
+   "year": 2026,
+   "quarter": null,
+   "month": 8,
+   "publishedAt": "2026-09-04",
+   "title": "Monthly M&E update, August 2026: Water reticulation in Umuahia",
+   "summary": "Pipe laying continued in the northern districts of Umuahia. Two citizen reports about low pressure were passed to the Ministry of Power and Public Utilities.",
+   "highlights": [],
+   "body": "Pipe laying continued in the northern districts of Umuahia. Two citizen reports about low pressure were passed to the Ministry of Power and Public Utilities.\n\n## Site visits\n\nMonitoring officers recorded geotagged visits across the LGAs this month. Each visit's photos and progress figures are on the project pages once verified.\n\n## Citizen feedback\n\nNew citizen reports were triaged within five working days and passed to the responsible MDAs. Progress on each report can be followed with its tracking code."
+  },
+  {
+   "periodType": "monthly",
+   "year": 2026,
+   "quarter": null,
+   "month": 7,
+   "publishedAt": "2026-08-06",
+   "title": "Monthly M&E update, July 2026: Peak rains: site safety and drains",
+   "summary": "Officers focused on drains and erosion-prone sites. The Isuochi gully was inspected twice; works continue on the upper channel.",
+   "highlights": [],
+   "body": "Officers focused on drains and erosion-prone sites. The Isuochi gully was inspected twice; works continue on the upper channel.\n\n## Site visits\n\nMonitoring officers recorded geotagged visits across the LGAs this month. Each visit's photos and progress figures are on the project pages once verified.\n\n## Citizen feedback\n\nNew citizen reports were triaged within five working days and passed to the responsible MDAs. Progress on each report can be followed with its tracking code."
+  },
+  {
+   "periodType": "monthly",
+   "year": 2026,
+   "quarter": null,
+   "month": 6,
+   "publishedAt": "2026-07-07",
+   "title": "Monthly M&E update, June 2026: School renovations before the new term",
+   "summary": "Renovations at Item were verified complete and Ovim reached three-quarters. The Mgboko renovation was flagged as stalled.",
+   "highlights": [],
+   "body": "Renovations at Item were verified complete and Ovim reached three-quarters. The Mgboko renovation was flagged as stalled.\n\n## Site visits\n\nMonitoring officers recorded geotagged visits across the LGAs this month. Each visit's photos and progress figures are on the project pages once verified.\n\n## Citizen feedback\n\nNew citizen reports were triaged within five working days and passed to the responsible MDAs. Progress on each report can be followed with its tracking code."
+  }
+ ],
+ "office": {
+  "enabled": true,
+  "name": "Office of the Special Adviser to the Governor on Monitoring and Evaluation",
+  "headName": "Mazi Ugochukwu Okoroafor",
+  "headTitle": "Special Adviser to the Governor on Monitoring and Evaluation",
+  "headPhoto": "people/sa-me-okoroafor.jpg",
+  "headPhotoAsIs": true,
+  "reportsTo": "Reports to the Governor of Abia State",
+  "mandate": "The Office monitors the delivery of State Government projects and programmes across the 17 local government areas, verifies progress on site, and reports its findings to the Governor.\n\nApproved monitoring reports, project progress and citizen feedback are published on this portal so that residents can follow how public funds are used in their communities.",
+  "about": "Mazi Ugochukwu Okoroafor was appointed Special Adviser to the Governor on Monitoring and Evaluation in July 2023. He previously served as Director of Corporate Communications at the Central Bank of Nigeria.",
+  "functions": [
+   "Verify project progress through geotagged site visits before payments are processed",
+   "Track the results framework and MDA performance scorecards",
+   "Publish annual, quarterly and monthly M&E reports",
+   "Receive and follow up citizen reports with the responsible MDAs"
+  ],
+  "email": "",
+  "phone": "",
+  "address": "Umuahia, Abia State"
+ },
+ "leaders": [
+  {
+   "name": "Dr. Alex C. Otti, OFR",
+   "title": "Governor of Abia State",
+   "grouping": "executive"
+  },
+  {
+   "name": "Engr. Ikechukwu Emetu",
+   "title": "Deputy Governor",
+   "grouping": "executive"
+  },
+  {
+   "name": "Mazi Ugochukwu Okoroafor",
+   "title": "Special Adviser to the Governor on Monitoring and Evaluation",
+   "grouping": "office",
+   "photo": "people/sa-me-okoroafor.jpg",
+   "photoAsIs": true,
+   "bio": "Appointed in July 2023; former Director of Corporate Communications, Central Bank of Nigeria."
+  },
+  {
+   "name": "Engr. Don Otumchere Oti",
+   "title": "Commissioner for Works",
+   "grouping": "cabinet"
+  },
+  {
+   "name": "Prof. Enoch Ogbonnaya Uche",
+   "title": "Commissioner for Health",
+   "grouping": "cabinet"
+  },
+  {
+   "name": "Engr. Ikechukwu Monday",
+   "title": "Commissioner for Power and Public Utilities",
+   "grouping": "cabinet"
+  },
+  {
+   "name": "Mr. Kingsley Anosike",
+   "title": "Commissioner for Budget and Planning",
+   "grouping": "cabinet"
+  },
+  {
+   "name": "Prince Okey Kanu",
+   "title": "Commissioner for Information",
+   "grouping": "cabinet"
+  }
+ ],
+ "citizenReports": [
+  {
+   "title": "Street lights not yet on the Obete road",
+   "description": "The new road from Ohanze to Obete is very good but there are no lights at night yet. Motorcycles cannot see the edge of the drain after dark.",
+   "project": "PRJ-004",
+   "category": "Roads and transport",
+   "status": "assigned"
+  },
+  {
+   "title": "Speed bumps built on new road",
+   "description": "People have started building their own speed bumps on the new road near the school junction. They are breaking the asphalt.",
+   "project": "PRJ-004",
+   "category": "Roads and transport",
+   "status": "in_progress"
+  },
+  {
+   "title": "Low water pressure on our street",
+   "description": "Since the new pipes were connected, water comes only in the early morning and the pressure is very low on our street in Umuahia.",
+   "project": "PRJ-016",
+   "category": "Water supply",
+   "status": "assigned"
+  },
+  {
+   "title": "Tap broken at the borehole",
+   "description": "One of the four taps at the new borehole is leaking and wasting water. Please send someone to fix it.",
+   "project": "PRJ-017",
+   "category": "Water supply",
+   "status": "resolved"
+  },
+  {
+   "title": "Gully getting closer to houses",
+   "description": "The erosion gully near the road in Isuochi moved closer to three houses after the last heavy rain. The contractor is working on the other side.",
+   "project": "PRJ-014",
+   "category": "Erosion / flooding",
+   "status": "triaged",
+   "urgency": "high"
+  },
+  {
+   "title": "Contractor left the school site",
+   "description": "Work on the school in Mgboko stopped months ago. Materials are lying in the yard and the children are still in the old block.",
+   "project": "PRJ-029",
+   "category": "Abandoned project",
+   "status": "assigned"
+  },
+  {
+   "title": "Clinic not open at night yet",
+   "description": "The renovated health centre in Azumini closes in the evening. Pregnant women still go to Aba at night.",
+   "project": "PRJ-024",
+   "category": "Health service",
+   "status": "new"
+  },
+  {
+   "title": "Refuse blocking the new drain",
+   "description": "Traders are dumping refuse into the new drain at Asa Triangle. When it rains the street floods again.",
+   "project": "PRJ-012",
+   "category": "Environment / sanitation",
+   "status": "in_progress"
+  },
+  {
+   "title": "Pọmpụ mmiri anaghị arụ ọrụ",
+   "description": "Pọmpụ mmiri e wuru n'obodo anyị akwụsịla ịrụ ọrụ kemgbe izu abụọ. Ndị inyom na-aga ebe dị anya ịchọ mmiri ọzọ. Biko nyere anyị aka.",
+   "language": "ig",
+   "project": "PRJ-019",
+   "category": "Water supply",
+   "status": "new"
+  },
+  {
+   "title": "Thank you for the Arochukwu road",
+   "description": "We used to travel through another state to reach Arochukwu. Now the road and the bridge are open and it takes less than half the time. Thank you.",
+   "project": "PRJ-006",
+   "category": "Other",
+   "status": "closed"
+  },
+  {
+   "title": "Cracks on the new classroom floor",
+   "description": "There are cracks on the veranda floor of the renovated classroom block. Please check before it gets worse.",
+   "project": "PRJ-026",
+   "category": "Poor quality work",
+   "status": "triaged"
+  },
+  {
+   "title": "Market stalls allocation",
+   "description": "Who do we see about the allocation of the new stalls in Osisioma? Many of the old traders have not been told anything.",
+   "project": "PRJ-033",
+   "category": "Other",
+   "status": "assigned"
+  },
+  {
+   "title": "Drain covers missing on Ngwa Road",
+   "description": "Two of the concrete covers near the junction on Ngwa Road are missing again. It is dangerous for children.",
+   "area": "ABS-03",
+   "category": "Roads and transport",
+   "status": "new",
+   "urgency": "high"
+  },
+  {
+   "title": "Flooding at Ogbor Hill",
+   "description": "Every heavy rain the road at Ogbor Hill floods up to the knee. The drain is too small.",
+   "area": "ABN-01",
+   "category": "Erosion / flooding",
+   "status": "triaged"
+  }
+ ],
+ "indicators": {
+  "INF": [
+   {
+    "name": "Roads completed since mid-2023 (cumulative)",
+    "unit": "km",
+    "dir": "increase",
+    "base": 0,
+    "t25": 600,
+    "t26": 900,
+    "a25": 610,
+    "a26": 864,
+    "source": "State Government statement, December 2026 (864.12 km)"
+   }
+  ],
+  "HLT": [
+   {
+    "name": "Births attended by skilled health personnel",
+    "unit": "%",
+    "dir": "increase",
+    "base": 62,
+    "t25": 68,
+    "t26": 74,
+    "a25": 67,
+    "a26": 71
+   },
+   {
+    "name": "Remodelled primary health centres open 24 hours",
+    "unit": "%",
+    "dir": "increase",
+    "base": 20,
+    "t25": 60,
+    "t26": 85,
+    "a25": 58,
+    "a26": null
+   }
+  ],
+  "EDU": [
+   {
+    "name": "Primary schools with adequate classrooms",
+    "unit": "%",
+    "dir": "increase",
+    "base": 54,
+    "t25": 60,
+    "t26": 68,
+    "a25": 59,
+    "a26": 64,
+    "dis": []
+   },
+   {
+    "name": "Pupil-to-classroom ratio (public primary)",
+    "unit": "pupils",
+    "dir": "decrease",
+    "base": 58,
+    "t25": 52,
+    "t26": 46,
+    "a25": 53,
+    "a26": 49
+   }
+  ],
+  "AGR": [
+   {
+    "name": "Farmers reached with improved inputs",
+    "unit": "farmers",
+    "dir": "increase",
+    "base": 18000,
+    "t25": 26000,
+    "t26": 35000,
+    "a25": 24800,
+    "a26": 29100,
+    "dis": [
+     "sex"
+    ]
+   }
+  ],
+  "WAS": [
+   {
+    "name": "Households with access to safe water",
+    "unit": "%",
+    "dir": "increase",
+    "base": 61,
+    "t25": 65,
+    "t26": 70,
+    "a25": 64,
+    "a26": 67
+   }
+  ],
+  "ENV": [
+   {
+    "name": "Erosion sites under control",
+    "unit": "sites",
+    "dir": "increase",
+    "base": 9,
+    "t25": 14,
+    "t26": 20,
+    "a25": 13,
+    "a26": 16
+   }
+  ],
+  "GOV": [
+   {
+    "name": "MDAs publishing quarterly budget reports",
+    "unit": "MDAs",
+    "dir": "increase",
+    "base": 4,
+    "t25": 10,
+    "t26": 16,
+    "a25": 9,
+    "a26": 13
+   },
+   {
+    "name": "Average days to process contractor payments",
+    "unit": "days",
+    "dir": "decrease",
+    "base": 70,
+    "t25": 55,
+    "t26": 40,
+    "a25": 52,
+    "a26": 44
+   }
+  ],
+  "SOC": [
+   {
+    "name": "Women and youth completing skills training",
+    "unit": "people",
+    "dir": "increase",
+    "base": 900,
+    "t25": 1800,
+    "t26": 2600,
+    "a25": 1650,
+    "a26": 1320,
+    "dis": [
+     "sex"
+    ]
+   }
+  ]
+ },
+ "heroes": {
+  "home": {
+   "image": "hero",
+   "caption": "Morning traffic on a rebuilt road in Aba"
+  },
+  "about": {
+   "image": "me-team",
+   "caption": "Monitoring and evaluation staff reviewing site reports"
+  },
+  "stories": {
+   "image": "town-hall",
+   "caption": "A community meeting on a local project"
+  }
+ },
+ "pages": [
+  {
+   "slug": "about-portal",
+   "title": "About this portal",
+   "body": "This portal is run by the Office of the Special Adviser to the Governor on Monitoring and Evaluation. It publishes approved budget, project and results data for Abia State, and lets residents report on projects and services in their communities."
+  }
+ ],
+ "mdaProfiles": [
+  {
+   "mda": "MWK",
+   "body": "The Ministry of Works plans, builds and maintains State roads, bridges and drainage, through contracts and direct labour."
+  },
+  {
+   "mda": "PHCDA",
+   "body": "The Primary Health Care Development Agency runs and upgrades primary health centres across the State's wards."
+  },
+  {
+   "mda": "SUBEB",
+   "body": "The Universal Basic Education Board builds, renovates and equips public primary and junior secondary schools."
+  },
+  {
+   "mda": "MPU",
+   "body": "The Ministry of Power and Public Utilities is responsible for public water supply and power projects."
+  }
+ ],
+ "evaluations": [
+  {
+   "title": "Process evaluation: remodelling of primary health centres",
+   "kind": "process",
+   "stage": "completed",
+   "mda": "PHCDA",
+   "findings": "Remodelled facilities recorded more antenatal visits, but equipment delivery lagged civil works in about half of the sites visited, and some facilities lacked reliable night staffing."
+  },
+  {
+   "title": "Impact evaluation: rural access roads (RAAMP)",
+   "kind": "impact",
+   "stage": "tor",
+   "mda": "RAMP"
+  },
+  {
+   "title": "Mid-term review of the 2026 capital programme",
+   "kind": "mid-term",
+   "stage": "fieldwork",
+   "mda": null
+  }
+ ],
+ "users": {
+  "field": "Field Monitoring Officer",
+  "lga": "LGA M&E Officer"
+ },
+ "dashboardNote": "Budget figures follow the 2026 Appropriation Law of ₦1.016 trillion signed by the Otti administration in December 2025, with about 80% set aside for capital projects."
+}
