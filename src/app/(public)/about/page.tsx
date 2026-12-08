@@ -22,14 +22,14 @@ export default async function Page() {
     <>
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">{hero ? <img src={hero.url} alt={hero.caption} className="img-cover" /> : <div className="h-full w-full bg-[linear-gradient(135deg,var(--brand-dark),var(--brand))]" />}<div className="shade absolute inset-0" /></div>
-        <div className="mx-auto flex min-h-[340px] max-w-[1240px] flex-col justify-end px-5 pb-9 pt-28 md:min-h-[400px] md:px-8">
+        <div className="page-container mx-auto flex min-h-[340px] max-w-[1240px] flex-col justify-end pb-9 pt-28 md:min-h-[400px]">
           <div className="eyebrow text-white/75">{s.profile.officialName || s.profile.name}</div>
           <h1 className="mt-2 max-w-[720px] text-[18px] font-semibold leading-snug text-white">{name}</h1>
           {office.enabled && office.reportsTo && <p className="mt-2 max-w-[640px] text-[15px] text-white/85">{office.reportsTo}</p>}
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1240px] px-5 py-10 md:px-8 md:py-14">
+      <div className="page-container mx-auto max-w-[1240px] py-10 md:py-14">
         <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
           {office.enabled && office.headName && (
             <div className="panel p-5 md:p-7">

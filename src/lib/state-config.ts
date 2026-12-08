@@ -53,7 +53,7 @@ export async function applyProfile(cfg: StateConfig, opts: ApplyOptions = {}) {
   const p = cfg.profile;
   let logoKey = "";
   if (opts.logo) {
-    const ext = opts.logo.contentType.includes("svg") ? "svg" : opts.logo.contentType.includes("png") ? "png" : "jpg";
+    const ext = opts.logo.contentType.includes("svg") ? "svg" : opts.logo.contentType.includes("png") ? "png" : opts.logo.contentType.includes("webp") ? "webp" : "jpg";
     logoKey = `brand/logo-${Date.now()}.${ext}`;
     await putObject(logoKey, opts.logo.body, opts.logo.contentType);
   }

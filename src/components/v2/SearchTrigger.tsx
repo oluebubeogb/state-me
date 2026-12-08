@@ -8,7 +8,10 @@ import SearchPalette, { type SearchData } from "./SearchPalette";
  * Prominent search bar (desktop) / icon (mobile) that opens the command palette; Cmd/Ctrl-K anywhere.
  * Live results come from /api/search (role- and visibility-aware). `data` pre-fills results (previews, tests).
  */
-export default function SearchTrigger({ variant = "bar", defaultOpen = false, data, scope: mode = "public", initialQuery = "" }: { variant?: "bar" | "hero"; defaultOpen?: boolean; data?: SearchData; scope?: "public" | "internal"; initialQuery?: string }) {
+export default function SearchTrigger({ variant = "bar", defaultOpen = false, data, scope: mode = "public", initialQuery = "", compactUntil }: { variant?: "bar" | "hero"; defaultOpen?: boolean; data?: SearchData; scope?: "public" | "internal"; initialQuery?: string; compactUntil?: "2xl" }) {
+  // compactUntil="2xl": the long search bar only shows from 1536px; below that it is a round search icon.
+  const barVis = compactUntil === "2xl" ? "2xl:flex" : "md:flex";
+  const iconVis = compactUntil === "2xl" ? "2xl:hidden" : "md:hidden";
   const [open, setOpen] = useState(defaultOpen);
   const [q, setQ] = useState(data?.query ?? initialQuery);
   const [type, setType] = useState("all");
@@ -42,10 +45,10 @@ export default function SearchTrigger({ variant = "bar", defaultOpen = false, da
         </button>
       ) : (
         <>
-          <button onClick={() => setOpen(true)} className="hidden h-11 w-[340px] max-w-full items-center gap-2.5 rounded-full bg-[#f1f0ec] px-4 text-left text-[14px] text-[var(--ink-3)] hover:bg-[#ebe9e3] md:flex">
+          <button onClick={() => setOpen(true)} className={"hidden h-11 w-[340px] max-w-full items-center gap-2.5 rounded-full bg-[#f1f0ec] px-4 text-left text-[14px] text-[var(--ink-3)] hover:bg-[#ebe9e3] " + barVis}>
             <Search size={17} /><span className="flex-1 truncate">Search or ask a question</span><span className="kbd">⌘ K</span>
           </button>
-          <button onClick={() => setOpen(true)} className="ic tone-slate h-11 w-11 md:hidden" aria-label="Search"><Search size={19} /></button>
+          <button onClick={() => setOpen(true)} className={"ic tone-slate h-11 w-11 " + iconVis} aria-label="Search"><Search size={19} /></button>
         </>
       )}
       {open && mounted && createPortal(<div onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a")) setOpen(false); }}><SearchPalette data={q.trim().length >= 2 ? res : undefined} query={q} onQuery={setQ} loading={loading} scope={type} onScope={setType} mode={mode} onClose={() => setOpen(false)} /></div>, document.body)}

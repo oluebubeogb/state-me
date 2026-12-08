@@ -116,3 +116,9 @@ body {
 /* Grid and flex children may shrink below their content width on phones; wide tables scroll inside their card. */
 .grid > *, .card { min-width: 0; }
 .card { overflow-x: auto; }
+
+/* One page container for public and staff pages: centred (max-width set per page, usually 1240px) with gutters
+   of 16px on phones, 24px on tablets and 32px on desktop. Horizontal padding lives here only. */
+.page-container { margin-inline: auto; width: 100%; padding-inline: 1rem; }
+@media (min-width: 640px) { .page-container { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .page-container { padding-inline: 2rem; } }

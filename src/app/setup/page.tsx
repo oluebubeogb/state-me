@@ -30,10 +30,10 @@ export default async function Setup({ searchParams }: { searchParams: Promise<{ 
   );
   return (
     <div className="min-h-screen bg-brand-mist">
-      <div className="mx-auto max-w-4xl px-4 py-8">
+      <div className="page-container mx-auto max-w-4xl py-8">
         <div className="mb-6 flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo" alt="" className="h-12 w-12" />
+          <img src="/brand/logo" alt="" className="h-16 w-auto max-w-[96px] object-contain" />
           <div><h1>Set up the M&amp;E platform</h1><p className="text-sm muted">Everything about the state is entered here (or loaded from a config file) and stored in the database. Nothing is built into the code.</p></div>
         </div>
         <ol className="mb-6 flex flex-wrap gap-2 text-sm">

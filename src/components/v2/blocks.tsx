@@ -78,7 +78,7 @@ export function StoryRow({ stories, publicOnly, title = "Stories from the field"
   return (
     <section>
       <SectionHead icon={BookOpen} tone="amber" eyebrow={eyebrow} title={title} action={allHref && <Link href={allHref} className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:flex">All stories<ArrowRight size={16} /></Link>} />
-      <div className={`snap -mx-5 px-5 md:mx-0 md:grid md:gap-6 md:overflow-visible md:px-0 ${stories.length >= 3 ? "md:grid-cols-[1.4fr_1fr_1fr]" : "md:grid-cols-2"}`}>
+      <div className={`snap md:mx-0 md:grid md:gap-6 md:overflow-visible md:px-0 ${stories.length >= 3 ? "md:grid-cols-[1.4fr_1fr_1fr]" : "md:grid-cols-2"}`}>
         {stories.slice(0, 3).map((st, i) => <div key={st.id} className="w-[82vw] sm:w-[360px] md:w-auto"><StoryCard st={{ ...st, lifecycle: publicOnly ? undefined : st.lifecycle }} big={i === 0 && stories.length >= 3} href={href(st)} /></div>)}
       </div>
     </section>
@@ -94,14 +94,14 @@ export function ProjectImagery({ photos, tz, timeline, publicNote = true }: { ph
       {timeline.before && timeline.after && (
         <>
           <SectionHead icon={Camera} tone="sky" eyebrow="Before and after" title="Drag to see the change" />
-          <div className="-mx-5 overflow-hidden md:mx-0 md:rounded-[24px] md:shadow-[var(--shadow)]"><BeforeAfter before={timeline.before.url} after={timeline.after.url} beforeLabel={`Before · ${fmtDate(timeline.before.takenAt, tz)}`} afterLabel={`Now · ${fmtDate(timeline.after.takenAt, tz)}`} ratio="16/9" start={50} /></div>
+          <div className="overflow-hidden md:rounded-[24px] md:shadow-[var(--shadow)]"><BeforeAfter before={timeline.before.url} after={timeline.after.url} beforeLabel={`Before · ${fmtDate(timeline.before.takenAt, tz)}`} afterLabel={`Now · ${fmtDate(timeline.after.takenAt, tz)}`} ratio="16/9" start={50} /></div>
           {publicNote && <p className="mt-3 flex items-center gap-1.5 text-[13px] muted2"><ShieldCheck size={14} className="text-[var(--brand)]" />Photos come from verified site visits. Location data is removed from public copies.</p>}
         </>
       )}
       {steps.length > 1 && (
         <>
           <div className="mt-12 flex items-center gap-3"><IconChip icon={CalendarDays} size={34} /><h3 className="serif text-[18px] font-semibold">Photo timeline</h3></div>
-          <div className={`snap -mx-5 mt-5 px-5 md:mx-0 md:grid md:gap-6 md:px-0 ${steps.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+          <div className={`snap mt-5 md:mx-0 md:grid md:gap-6 md:px-0 ${steps.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
             {(steps.length > 3 ? [steps[0], steps[steps.length - 2], steps[steps.length - 1]] : steps).map((t, i, a) => (
               <figure key={t.id} className="w-[78vw] sm:w-[340px] md:w-auto">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-[var(--brand-mist)]"><img src={t.thumb} alt={t.caption} className="img-cover" loading="lazy" /><span className={`chip2 tone-${i === 0 ? "red" : i === a.length - 1 && timeline.after ? "green" : "amber"} absolute left-3 top-3`}>{i + 1} · {i === 0 ? "Before" : i === a.length - 1 && timeline.after ? "Now" : "During"}</span></div>
@@ -121,7 +121,7 @@ export function Gallery({ photos, className = "", title = "All photos" }: { phot
   return (
     <div className={className}>
       <div className="mb-4 flex items-center gap-3"><IconChip icon={Camera} tone="sky" size={34} /><h3 className="serif text-[18px] font-semibold">{title}</h3><span className="ml-auto text-[13px] muted2">{photos.length} photos</span></div>
-      <div className="snap-all -mx-5 px-5 md:mx-0 md:px-0">
+      <div className="snap-all md:mx-0 md:px-0">
         {photos.map((p) => <a key={p.id} href={p.url} target="_blank" rel="noreferrer" className="block w-[70vw] sm:w-[300px]"><div className="aspect-[4/3] overflow-hidden rounded-[18px] bg-[var(--brand-mist)]"><img src={p.thumb} alt={p.caption} className="img-cover" loading="lazy" /></div>{p.caption && <div className="mt-2 line-clamp-2 text-[13px] ink2">{p.caption}</div>}</a>)}
       </div>
     </div>
@@ -133,7 +133,7 @@ export function Hero({ img, alt = "", children, tall = false }: { img: string | 
   return (
     <section className="relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10">{img ? <><img src={img} alt={alt} className="img-cover" /><div className="shade absolute inset-0" /></> : <div className="h-full w-full bg-[linear-gradient(135deg,var(--brand-dark),var(--brand))]" />}</div>
-      <div className={`mx-auto flex ${tall ? "min-h-[460px] md:min-h-[560px]" : "min-h-[340px] md:min-h-[420px]"} max-w-[1240px] flex-col justify-end px-5 pb-8 pt-24 md:px-8 md:pb-12`}>{children}</div>
+      <div className={`mx-auto flex ${tall ? "min-h-[460px] md:min-h-[560px]" : "min-h-[340px] md:min-h-[420px]"} page-container max-w-[1240px] flex-col justify-end pb-8 pt-24 md:pb-12`}>{children}</div>
     </section>
   );
 }

@@ -36,18 +36,18 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
       </div>
 
       <div className="mt-8 space-y-3">
-        <div className="snap -mx-4 px-4 md:mx-0 md:flex-wrap md:px-0" style={{ gap: 8 }} role="tablist" aria-label="Report type">
+        <div className="snap md:mx-0 md:flex-wrap md:px-0" style={{ gap: 8 }} role="tablist" aria-label="Report type">
           <Link href={href({ ...f, type: "" })} className={chip(!f.type)} role="tab" aria-selected={!f.type}>All<span className="opacity-60">{count("")}</span></Link>
           {PERIOD_TYPES.map((t) => { const I = PERIOD_ICON[t].icon; return <Link key={t} href={href({ ...f, type: t, quarter: t === "annual" ? null : f.quarter, month: t === "monthly" ? f.month : null })} className={chip(f.type === t)} role="tab" aria-selected={f.type === t}><I size={15} />{PERIOD_LABEL[t]}<span className="opacity-60">{count(t)}</span></Link>; })}
         </div>
         {years.length > 0 && (
-          <div className="snap -mx-4 px-4 md:mx-0 md:flex-wrap md:px-0" style={{ gap: 6 }} aria-label="Year">
+          <div className="snap md:mx-0 md:flex-wrap md:px-0" style={{ gap: 6 }} aria-label="Year">
             <Link href={href({ ...f, year: null })} className={`chip2 min-h-[34px] px-3 no-underline ${!f.year ? "tone-brand" : "bg-white outline outline-1 outline-[var(--line)]"}`}>Any year</Link>
             {years.map((y) => <Link key={y} href={href({ ...f, year: y })} className={`chip2 min-h-[34px] px-3 no-underline ${f.year === y ? "tone-brand" : "bg-white outline outline-1 outline-[var(--line)]"}`}>{y}</Link>)}
           </div>
         )}
         {f.type !== "annual" && (
-          <div className="snap -mx-4 px-4 md:mx-0 md:flex-wrap md:px-0" style={{ gap: 6 }} aria-label="Quarter">
+          <div className="snap md:mx-0 md:flex-wrap md:px-0" style={{ gap: 6 }} aria-label="Quarter">
             {[1, 2, 3, 4].map((q) => <Link key={q} href={href({ ...f, quarter: f.quarter === q ? null : q, month: null })} className={`chip2 min-h-[34px] px-3 no-underline ${f.quarter === q ? "tone-accent" : "bg-white outline outline-1 outline-[var(--line)]"}`}>Q{q}</Link>)}
             {(f.type === "monthly" || f.quarter) && MONTHS.map((m, i) => ({ m, i: i + 1 })).filter((x) => !f.quarter || filterByPeriod([{ periodType: "monthly" as const, year: 2000, month: x.i }], { quarter: f.quarter }, fsm).length).map(({ m, i }) => <Link key={m} href={href({ ...f, type: "monthly", month: f.month === i ? null : i })} className={`chip2 min-h-[34px] px-3 no-underline ${f.month === i ? "tone-sky" : "bg-white outline outline-1 outline-[var(--line)]"}`}>{m.slice(0, 3)}</Link>)}
           </div>

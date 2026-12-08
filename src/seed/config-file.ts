@@ -10,7 +10,7 @@ export async function readConfigFile(file = process.env.STATE_CONFIG || "config/
   if (cfg.profile.logo) {
     const lp = path.resolve(path.dirname(abs), cfg.profile.logo);
     const ext = path.extname(lp).toLowerCase();
-    try { logo = { body: await readFile(lp), contentType: ext === ".svg" ? "image/svg+xml" : ext === ".png" ? "image/png" : "image/jpeg" }; } catch { logo = null; }
+    try { logo = { body: await readFile(lp), contentType: ext === ".svg" ? "image/svg+xml" : ext === ".png" ? "image/png" : ext === ".webp" ? "image/webp" : "image/jpeg" }; } catch { logo = null; }
   }
   return { cfg, logo, dir: path.dirname(abs) };
 }

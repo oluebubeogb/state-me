@@ -25,7 +25,7 @@ export function LeadershipStrip({ leaders, title = "Leadership", eyebrow = "Who 
         <div><div className="eyebrow">{eyebrow}</div><div className="serif text-[18px] font-semibold">{title}</div></div>
         <Link href={href} className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] no-underline md:flex">About the office<ArrowRight size={16} /></Link>
       </div>
-      <div className="snap -mx-5 px-5 md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0">
+      <div className="snap md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0">
         {leaders.map((l) => (
           <div key={l.id} className="panel flex w-[72vw] flex-none items-center gap-4 p-4 sm:w-[300px] md:w-auto">
             <Avatar name={l.name} photo={l.photo} size={60} />

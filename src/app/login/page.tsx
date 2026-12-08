@@ -11,7 +11,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
       <div className="card w-full max-w-sm p-6">
         <div className="mb-4 flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo" alt="" className="h-12 w-12 object-contain" />
+          <img src="/brand/logo" alt="" className="h-16 w-auto max-w-[96px] object-contain" />
           <div><div className="font-bold">{appName(s.profile)}</div><div className="text-xs muted">{s.profile.officialName}</div></div>
         </div>
         <LoginForm next={next ?? ""} />

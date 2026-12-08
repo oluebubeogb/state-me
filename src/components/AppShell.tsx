@@ -68,7 +68,7 @@ export default async function AppShell({ children }: { children: React.ReactNode
       <aside className="hidden bg-white shadow-[1px_0_0_var(--line)] lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[256px] lg:shrink-0 lg:flex-col lg:overflow-y-auto">
         <Link href="/dashboard" className="flex items-center gap-3 px-5 pb-6 pt-6 no-underline">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo" alt="" className="h-10 w-10 rounded-full object-contain" />
+          <img src="/brand/logo" alt="" className="h-11 w-auto max-w-[60px] shrink-0 object-contain" />
           <span className="min-w-0 leading-tight"><span className="serif block truncate text-[16px] font-semibold text-[var(--ink)]">{appName(s.profile)}</span><span className="block truncate text-[11.5px] muted2">{s.profile.meUnitName}</span></span>
         </Link>
         <div className="flex-1 px-3 pb-6">{navList}</div>
@@ -76,9 +76,9 @@ export default async function AppShell({ children }: { children: React.ReactNode
       </aside>
       <div className="min-w-0 flex-1">
         <header className="glass sticky top-0 z-30 shadow-[0_1px_0_var(--line)]">
-          <div className="flex h-16 items-center gap-3 px-4 md:px-8">
+          <div className="page-container flex h-16 items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/logo" alt="" className="h-8 w-8 rounded-full lg:hidden" />
+            <img src="/brand/logo" alt="" className="h-9 w-auto max-w-[52px] shrink-0 object-contain lg:hidden" />
             <span className="serif truncate text-[16px] font-semibold lg:hidden">{s.profile.shortName || s.profile.name}</span>
             <div className="ml-auto flex items-center gap-2 lg:ml-0 lg:flex-1"><SearchTrigger variant="bar" scope="internal" /></div>
             {v ? <span className="hidden text-[13px] muted2 xl:inline">{v.user.displayName} · {roleLabel(v.user.role, s.areaLevels[0]?.label)}</span> : <Link href="/login" className="btn-soft btn-sm">Sign in</Link>}
@@ -88,7 +88,7 @@ export default async function AppShell({ children }: { children: React.ReactNode
             </details>
           </div>
         </header>
-        <main className="mx-auto max-w-[1280px] px-4 pb-28 pt-6 md:px-8 md:pt-8 lg:pb-12">{children}</main>
+        <main className="page-container mx-auto max-w-[1280px] pb-28 pt-6 md:pt-8 lg:pb-12">{children}</main>
       </div>
       <nav className="tabbar fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 px-1 pt-1.5 lg:hidden" aria-label="Main">
         {TABS.map((t) => { const on = active(t.href); const I = t.icon; return (

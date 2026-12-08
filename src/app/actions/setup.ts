@@ -40,7 +40,7 @@ export async function setupLoadConfig(fd: FormData) {
     const p = path.resolve(/*turbopackIgnore: true*/ process.env.STATE_CONFIG || "config/state.example.json");
     json = JSON.parse(await readFile(p, "utf8"));
     const lp = (json as { profile?: { logo?: string } }).profile?.logo;
-    if (lp) { try { const b = await readFile(path.resolve(/*turbopackIgnore: true*/ path.dirname(p), lp)); logo = { body: b, contentType: lp.endsWith(".svg") ? "image/svg+xml" : lp.endsWith(".png") ? "image/png" : "image/jpeg" }; } catch { /* no logo */ } }
+    if (lp) { try { const b = await readFile(path.resolve(/*turbopackIgnore: true*/ path.dirname(p), lp)); logo = { body: b, contentType: lp.endsWith(".svg") ? "image/svg+xml" : lp.endsWith(".png") ? "image/png" : lp.endsWith(".webp") ? "image/webp" : "image/jpeg" }; } catch { /* no logo */ } }
   }
   const cfg = parseStateConfig(json);
   const r = await applyStateConfig(cfg, { logo });

@@ -49,7 +49,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       {/* Hero */}
       <section className="relative isolate">
         <div className="absolute inset-0 -z-10">{cover ? <img src={cover} alt="" className="img-cover" /> : <div className="h-full w-full bg-[linear-gradient(135deg,var(--brand-dark),var(--brand))]" />}<div className="shade absolute inset-0" /></div>
-        <div className="mx-auto flex min-h-[420px] max-w-[1240px] flex-col justify-end px-5 pb-8 pt-28 md:min-h-[540px] md:px-8 md:pb-12">
+        <div className="page-container mx-auto flex min-h-[420px] max-w-[1240px] flex-col justify-end pb-8 pt-28 md:min-h-[540px] md:pb-12">
           <div className="flex flex-wrap gap-2 text-[13px]">
             {chain.length > 0 && <Link href={`/open-data/places/${chain[0].id}`} className="chip2 glass text-[var(--ink)] no-underline"><MapPin size={13} />{chain.map((c) => c.name).join(" · ")}</Link>}
             {mda && <Link href={`/open-data/mdas/${mda.id}`} className="chip2 glass text-[var(--ink)] no-underline"><Building2 size={13} />{mda.shortName || mda.name}</Link>}
@@ -61,7 +61,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       </section>
 
       {/* Summary + key figures */}
-      <section className="mx-auto max-w-[1240px] px-5 py-10 md:px-8 md:py-16">
+      <section className="page-container mx-auto max-w-[1240px] py-10 md:py-16">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-14">
           <div>
             <PageSummary page="project" id={id} publicOnly variant="plain" />
@@ -82,13 +82,13 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       {/* Imagery */}
       {photos.length > 0 && (
         <section className="bg-white py-12 md:py-20">
-          <div className="mx-auto max-w-[1240px] px-5 md:px-8"><ProjectImagery photos={photos} tz={tz} timeline={stageTimeline(photos)} /></div>
+          <div className="page-container mx-auto max-w-[1240px]"><ProjectImagery photos={photos} tz={tz} timeline={stageTimeline(photos)} /></div>
         </section>
       )}
 
       {/* Story */}
       {lead && (
-        <section className="mx-auto max-w-[1240px] px-5 py-12 md:px-8 md:py-20">
+        <section className="page-container mx-auto max-w-[1240px] py-12 md:py-20">
           <Link href={`/stories/${lead.st.slug}`} className="panel panel-lift group grid overflow-hidden md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
             <div className="relative min-h-[300px] bg-[var(--brand-mist)] md:min-h-[440px]">{(lead.hero?.url ?? stories[0].img) && <img src={lead.hero?.url ?? stories[0].img!} alt="" className="img-cover absolute inset-0" />}</div>
             <div className="flex flex-col justify-center p-7 md:p-12">
@@ -103,7 +103,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       )}
 
       {/* Milestones, payments, residents */}
-      <section className="mx-auto grid max-w-[1240px] gap-5 px-5 pb-10 md:px-8 lg:grid-cols-2">
+      <section className="page-container mx-auto grid max-w-[1240px] gap-5 pb-10 lg:grid-cols-2">
         <div className="panel p-5 md:p-7" id="milestones">
           <div className="mb-4 flex items-center gap-3"><IconChip icon={HardHat} size={34} /><h3 className="text-[16px] font-semibold">Milestones</h3></div>
           {!ms.length ? <p className="text-[14px] muted2">No milestones published.</p> : <ul className="space-y-4">{ms.map((m) => { const done = m.progress >= 100; return (
@@ -117,7 +117,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1240px] gap-5 px-5 pb-16 md:px-8 lg:grid-cols-2">
+      <section className="page-container mx-auto grid max-w-[1240px] gap-5 pb-16 lg:grid-cols-2">
         <div className="panel p-5 md:p-7" id="payments">
           <div className="mb-4 flex items-center gap-3"><IconChip icon={Coins} tone="accent" size={34} /><h3 className="text-[16px] font-semibold">Payments to the contractor</h3></div>
           {!pays.length ? <p className="text-[14px] muted2">No payments published.</p> : <table className="tbl"><thead><tr><th>Certificate</th><th>Date</th><th className="r">Amount</th></tr></thead><tbody>{pays.map((x) => <tr key={x.id}><td>{x.certificateNo}</td><td>{fmtDate(x.date, tz)}</td><td className="r">{money(x.amount)}</td></tr>)}<tr className="font-semibold"><td colSpan={2}>Total paid</td><td className="r">{money(paid)}</td></tr></tbody></table>}
