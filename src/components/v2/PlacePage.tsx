@@ -34,16 +34,16 @@ export default async function PlacePage({ kind, id, title, eyebrow, sub, about }
       <div className="page-container mx-auto max-w-[1240px] space-y-10 py-10 md:space-y-14 md:py-14">
         <PageSummary page={kind} id={id} publicOnly variant="split" />
         {about}
-        {stories.length > 0 && <StoryRow stories={stories} publicOnly title={kind === "mda" ? "Stories about this MDA's work" : `Stories from ${title}`} allHref="/stories" />}
+        {stories.length > 0 && <StoryRow stories={stories} publicOnly title="Local stories" allHref="/stories" />}
         {top.length > 0 && (
           <section>
-            <SectionHead icon={HardHat} tone="green" eyebrow="Projects" title={`${rows.length} projects being tracked`} action={<Link href={`/open-data/explore/projects.count${toQuery({ [kind === "mda" ? "mda" : "area"]: id })}`} className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:flex">See all<ArrowRight size={16} /></Link>} />
+            <SectionHead icon={HardHat} tone="green" title="Projects" action={<Link href={`/open-data/explore/projects.count${toQuery({ [kind === "mda" ? "mda" : "area"]: id })}`} className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:flex">See all<ArrowRight size={16} /></Link>} />
             <div className="snap md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
               {top.map((p) => <ProjectCard key={p.id} href={`/open-data/projects/${p.id}`} title={p.title} img={covers.get(p.id) ?? null} rag={ragKey(projectRag(p, s.rules), p.status)} place={p.areaId ? lk.areaById.get(p.areaId)?.name ?? "" : ""} progress={p.physicalProgress} className="w-[78vw] sm:w-[340px] md:w-auto" />)}
             </div>
           </section>
         )}
-        <section><SectionHead eyebrow="The figures" title="Money and results" /><Dashboard f={f} base="/open-data/explore" publicMode /></section>
+        <section><SectionHead title="Money and results" /><Dashboard f={f} base="/open-data/explore" publicMode /></section>
       </div>
     </>
   );

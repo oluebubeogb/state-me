@@ -14,7 +14,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const fy = lk.fys.find((y) => y.isCurrent)?.id;
   return (
     <div>
-      <PageHeader eyebrow="MDA dashboard" icon={Building2} tone="sky" title={m.name} subtitle={m.sectorId ? lk.byId.get(m.sectorId)?.name : undefined} actions={<Link href={`/open-data/mdas/${id}`} className="btn-soft btn-sm">Public page</Link>} />
+      <PageHeader icon={Building2} tone="sky" title={m.name} subtitle={m.sectorId ? lk.byId.get(m.sectorId)?.name : undefined} actions={<Link href={`/open-data/mdas/${id}`} className="btn-soft btn-sm">Public page</Link>} />
       {sp.err && <div className="mb-3"><Notice tone="error">{one(sp.err)}</Notice></div>}
       {sp.msg && <div className="mb-3"><Notice tone="ok">{one(sp.msg)}</Notice></div>}
       <Dashboard f={{ mda: id, ...(fy ? { fy } : {}) }} summary={{ page: "mda", id }} back={`/dashboard/mda/${id}`} />

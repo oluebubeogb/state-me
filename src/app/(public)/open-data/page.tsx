@@ -25,7 +25,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   ]);
   return (
     <div>
-      <PageHeader eyebrow="Open data" icon={Database} title="Every figure, down to the record" subtitle={<>Published figures for {s.profile.officialName || s.profile.name}. Click any number, bar or slice to see the records behind it; every breakdown adds up to its total.</>} actions={<Link href="/open-data/downloads" className="btn-soft btn-sm">Download datasets</Link>} />
+      <PageHeader icon={Database} title="Open data" actions={<Link href="/open-data/downloads" className="btn-soft btn-sm">Download datasets</Link>} />
       <div className="mb-6"><PageSummary page="open_data" publicOnly /></div>
       <FilterBar f={f} action="/open-data" />
       <Dashboard f={f} base="/open-data/explore" publicMode />

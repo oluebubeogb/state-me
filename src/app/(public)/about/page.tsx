@@ -52,14 +52,14 @@ export default async function Page() {
 
         {latest.length > 0 && (
           <section className="mt-12">
-            <div className="mb-4 flex items-end justify-between gap-3"><div><div className="eyebrow">Publications</div><h2 className="text-[17px] font-semibold">Latest M&amp;E reports</h2></div><Link href="/me-reports" className="inline-flex items-center gap-1 text-[14px] font-medium text-[var(--brand)]">All reports<ArrowRight size={15} /></Link></div>
+            <div className="mb-4 flex items-end justify-between gap-3"><h2 className="text-[17px] font-semibold">Latest M&amp;E reports</h2><Link href="/me-reports" className="inline-flex items-center gap-1 text-[14px] font-medium text-[var(--brand)]">All reports<ArrowRight size={15} /></Link></div>
             <div className="grid gap-4 md:grid-cols-3">{latest.map((r) => <ReportCard key={r.id} r={r} meta={r.publishedAt ? `Published ${fmtDate(r.publishedAt, s.profile.timezone)}` : null} />)}</div>
           </section>
         )}
 
         {leaders.length > 0 && (
           <section id="leadership" className="mt-12">
-            <div className="eyebrow">Leadership</div><h2 className="text-[17px] font-semibold">Who is accountable</h2>
+            <h2 className="text-[17px] font-semibold">Leadership</h2>
             {LEADER_GROUPS.map((g) => { const ls = leaders.filter((l) => l.grouping === g.key); return ls.length ? (
               <div key={g.key} className="mt-5"><div className="mb-3 text-[13px] font-medium muted2">{g.label}</div>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{ls.map((l) => <div key={l.id} className="panel flex items-start gap-4 p-4"><Avatar name={l.name} photo={l.photo} size={56} /><div className="min-w-0"><div className="text-[15px] font-semibold leading-snug">{l.name}</div><div className="text-[13px] leading-snug muted2">{l.title}</div>{l.bio && <p className="mt-2 text-[13.5px] leading-[1.45] ink2">{l.bio}</p>}</div></div>)}</div>

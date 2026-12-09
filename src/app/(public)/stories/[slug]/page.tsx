@@ -44,12 +44,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const howWeKnow = st.sources.map((x) => ({ icon: x.type === "site_visit" ? ClipboardCheck : x.type === "citizen_report" ? MessageSquareText : FileText, label: x.type === "source_file" && /internal/i.test(x.label) ? "Source: internal document" : x.label }));
   return (
     <article>
-      <header className="page-container mx-auto max-w-[900px] pt-10 text-center md:pt-20">
+      <header className="page-container mx-auto max-w-[900px] pt-4 text-center md:pt-6">
         <div className="flex flex-wrap justify-center gap-2"><Link href={`/stories?kind=${st.kind}`} className="chip2 tone-amber no-underline"><BookOpen size={13} />{STORY_KINDS[st.kind as StoryKind]}</Link>{place && <span className="chip2 tone-slate"><MapPin size={13} />{place}</span>}</div>
-        <h1 className="display mt-5 text-[18px]">{st.title}</h1>
-        {st.dek && <p className="serif mx-auto mt-5 max-w-[680px] text-[17px] leading-relaxed ink2 md:text-[18px]">{st.dek}</p>}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13.5px] muted2">
-          {st.byline && <span className="flex items-center gap-2"><span className="ic tone-brand h-8 w-8 rounded-full"><UserRound size={16} /></span>{st.byline}</span>}
+        <h1 className="display mt-2.5 text-[18px]">{st.title}</h1>
+        {st.dek && <p className="serif mx-auto mt-2 max-w-[680px] text-[16px] leading-snug ink2 md:text-[17px]">{st.dek}</p>}
+        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[13px] muted2">
+          {st.byline && <span className="flex items-center gap-2"><span className="ic tone-brand h-6 w-6 rounded-full"><UserRound size={13} /></span>{st.byline}</span>}
           <span className="flex items-center gap-1.5"><Clock size={14} />{Math.max(1, Math.round(words / 220))} min read</span>
           {st.publishedAt && <span>{fmtDate(st.publishedAt, tz)}</span>}
           <span className="chip2 tone-green"><ShieldCheck size={13} />Reviewed by the {s.profile.meUnitName}</span>
@@ -57,7 +57,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </header>
 
       {hero && (
-        <figure className="page-container mx-auto mt-10 max-w-[1320px] md:mt-14">
+        <figure className="page-container mx-auto mt-4 max-w-[1320px] md:mt-5">
           <div className="aspect-[4/3] overflow-hidden bg-[var(--brand-mist)] md:aspect-[21/9] md:rounded-[28px]"><img src={hero.url} alt={hero.caption} className="img-cover" /></div>
           {hero.caption && <figcaption className="mt-3 px-5 text-[13px] muted2 md:px-0"><Camera size={13} className="mr-1 inline" />{hero.caption}</figcaption>}
         </figure>
@@ -111,7 +111,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
       {more.length > 0 && (
         <section className="page-container mx-auto max-w-[1180px] pb-20">
-          <SectionHead icon={BookOpen} tone="amber" eyebrow="Keep reading" title="More stories from the field" action={<Link href="/stories" className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:flex">All stories<ArrowRight size={16} /></Link>} />
+          <SectionHead icon={BookOpen} tone="amber" title="More stories" action={<Link href="/stories" className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:flex">All stories<ArrowRight size={16} /></Link>} />
           <div className="snap md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:px-0">{more.map((x) => <div key={x.id} className="w-[80vw] sm:w-[340px] md:w-auto"><StoryCard st={x} href={`/stories/${x.slug}`} /></div>)}</div>
         </section>
       )}

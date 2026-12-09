@@ -26,13 +26,13 @@ export function StatCard({ icon, tone = "brand", label, value, caption, href, me
   );
 }
 
-export function SectionHead({ icon, tone = "brand", eyebrow, title, action }: { icon?: LucideIcon; tone?: Tone; eyebrow?: string; title: string; action?: React.ReactNode }) {
+/** Icon + one short heading (no eyebrow). */
+export function SectionHead({ icon, tone = "brand", title, action }: { icon?: LucideIcon; tone?: Tone; eyebrow?: string; title: string; action?: React.ReactNode }) {
   return (
     <div className="mb-5 flex items-end justify-between gap-4 md:mb-7">
       <div className="flex items-center gap-3">
         {icon && <IconChip icon={icon} tone={tone} size={36} />}
         <div>
-          {eyebrow && <div className="eyebrow">{eyebrow}</div>}
           <h2 className="serif text-[18px] font-semibold leading-tight">{title}</h2>
         </div>
       </div>

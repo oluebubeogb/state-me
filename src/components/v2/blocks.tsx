@@ -72,12 +72,12 @@ export async function PageSummary({ page, id = "", publicOnly, actor, back, vari
   );
 }
 
-export function StoryRow({ stories, publicOnly, title = "Stories from the field", eyebrow = "Stories", allHref, empty }: { stories: StoryCardData[]; publicOnly: boolean; title?: string; eyebrow?: string; allHref?: string; empty?: React.ReactNode }) {
+export function StoryRow({ stories, publicOnly, title = "Field stories", allHref, empty }: { stories: StoryCardData[]; publicOnly: boolean; title?: string; allHref?: string; empty?: React.ReactNode }) {
   if (!stories.length) return empty ? <>{empty}</> : null;
   const href = (s: StoryCardData) => (publicOnly ? `/stories/${s.slug}` : `/newsroom/${s.id}`);
   return (
     <section>
-      <SectionHead icon={BookOpen} tone="amber" eyebrow={eyebrow} title={title} action={allHref && <Link href={allHref} className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:flex">All stories<ArrowRight size={16} /></Link>} />
+      <SectionHead icon={BookOpen} tone="amber" title={title} action={allHref && <Link href={allHref} className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:flex">All stories<ArrowRight size={16} /></Link>} />
       <div className={`snap md:mx-0 md:grid md:gap-6 md:overflow-visible md:px-0 ${stories.length >= 3 ? "md:grid-cols-[1.4fr_1fr_1fr]" : "md:grid-cols-2"}`}>
         {stories.slice(0, 3).map((st, i) => <div key={st.id} className="w-[82vw] sm:w-[360px] md:w-auto"><StoryCard st={{ ...st, lifecycle: publicOnly ? undefined : st.lifecycle }} big={i === 0 && stories.length >= 3} href={href(st)} /></div>)}
       </div>
@@ -93,7 +93,7 @@ export function ProjectImagery({ photos, tz, timeline, publicNote = true }: { ph
     <div id="photos">
       {timeline.before && timeline.after && (
         <>
-          <SectionHead icon={Camera} tone="sky" eyebrow="Before and after" title="Drag to see the change" />
+          <SectionHead icon={Camera} tone="sky" title="Before & after" />
           <div className="overflow-hidden md:rounded-[24px] md:shadow-[var(--shadow)]"><BeforeAfter before={timeline.before.url} after={timeline.after.url} beforeLabel={`Before · ${fmtDate(timeline.before.takenAt, tz)}`} afterLabel={`Now · ${fmtDate(timeline.after.takenAt, tz)}`} ratio="16/9" start={50} /></div>
           {publicNote && <p className="mt-3 flex items-center gap-1.5 text-[13px] muted2"><ShieldCheck size={14} className="text-[var(--brand)]" />Photos come from verified site visits. Location data is removed from public copies.</p>}
         </>

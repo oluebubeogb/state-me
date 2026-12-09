@@ -103,7 +103,7 @@ export default async function Dashboard({ f, base = "/explore", publicMode = fal
         </div>
       </section>
 
-      {stories.length > 0 && <StoryRow stories={stories} publicOnly={publicMode} eyebrow="Stories from the field" title="What the numbers look like on site" allHref={publicMode ? "/stories" : "/newsroom"} />}
+      {stories.length > 0 && <StoryRow stories={stories} publicOnly={publicMode} title="Field stories" allHref={publicMode ? "/stories" : "/newsroom"} />}
 
       <section className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         {perfList.length > 0 ? (

@@ -10,7 +10,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const sp = await searchParams;
   return (
     <div className="mx-auto max-w-[1040px]">
-      <PageHeader eyebrow="Search" icon={Search} title="Search everything you can see" subtitle="Drafts and internal records in your scope, plus everything published. Private documents only for roles that handle uploads." />
+      <PageHeader icon={Search} title="Search" subtitle="Drafts and internal records in your scope, plus everything published. Private documents only for roles that handle uploads." />
       <SearchResults q={one(sp.q)} type={one(sp.type) || "all"} mode="internal" actor={v.actor} action="/find" />
     </div>
   );

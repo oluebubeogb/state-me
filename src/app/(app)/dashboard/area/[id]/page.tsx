@@ -15,7 +15,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const fy = lk.fys.find((y) => y.isCurrent)?.id;
   return (
     <div>
-      <PageHeader eyebrow={`${levelLabel(s.areaLevels, a.level)} view`} icon={MapPin} tone="green" title={a.name} actions={<Link href={`/open-data/places/${id}`} className="btn-soft btn-sm">Public page</Link>} />
+      <PageHeader icon={MapPin} tone="green" title={a.name} actions={<Link href={`/open-data/places/${id}`} className="btn-soft btn-sm">Public page</Link>} />
       {sp.err && <div className="mb-3"><Notice tone="error">{one(sp.err)}</Notice></div>}
       {sp.msg && <div className="mb-3"><Notice tone="ok">{one(sp.msg)}</Notice></div>}
       <Dashboard f={{ area: id, ...(fy ? { fy } : {}) }} summary={{ page: "area", id }} back={`/dashboard/area/${id}`} />

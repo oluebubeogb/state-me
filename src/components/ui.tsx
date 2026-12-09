@@ -6,15 +6,14 @@ export { IconChip, type Tone };
 import type { Rag } from "@/lib/budget-math";
 import { LIFECYCLE_LABEL, type Lifecycle } from "@/lib/lifecycle";
 
-export function PageHeader({ title, subtitle, actions, crumbs, eyebrow, icon, tone = "brand" }: { title: string; subtitle?: React.ReactNode; actions?: React.ReactNode; crumbs?: React.ReactNode; eyebrow?: React.ReactNode; icon?: LucideIcon; tone?: Tone }) {
+export function PageHeader({ title, subtitle, actions, crumbs, icon, tone = "brand" }: { title: string; subtitle?: React.ReactNode; actions?: React.ReactNode; crumbs?: React.ReactNode; eyebrow?: React.ReactNode; icon?: LucideIcon; tone?: Tone }) {
   return (
     <div className="mb-6 md:mb-8">
       {crumbs}
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="flex min-w-0 items-start gap-3">
-          {icon && <span className="mt-1 hidden sm:block"><IconChip icon={icon} tone={tone} size={44} /></span>}
+        <div className="flex min-w-0 items-center gap-3">
+          {icon && <span className="shrink-0"><IconChip icon={icon} tone={tone} size={44} /></span>}
           <div className="min-w-0">
-            {eyebrow && <div className="eyebrow mb-1">{eyebrow}</div>}
             <h1 className="text-[var(--ink)]">{title}</h1>
             {subtitle && <div className="mt-1.5 text-[14.5px] muted2">{subtitle}</div>}
           </div>

@@ -31,7 +31,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <div>
       <PageHeader crumbs={<nav className="mb-2 text-sm"><Link href="/results">Results framework</Link> › {node ? `${node.code} ${node.title}` : ""}</nav>} title={`${ind.code} · ${ind.name}`}
-        subtitle={<>{ind.mdaId ? lk.byId.get(ind.mdaId)?.name : "No MDA"} · unit: {ind.unit} · {ind.direction === "decrease" ? "lower is better" : "higher is better"} · {ind.frequency} · baseline {num(ind.baselineValue, 1)} ({ind.baselinePeriod}) · source: {ind.dataSource ?? "–"}</>} eyebrow="Result indicator" icon={Target} tone="violet" />
+        subtitle={<>{ind.mdaId ? lk.byId.get(ind.mdaId)?.name : "No MDA"} · unit: {ind.unit} · {ind.direction === "decrease" ? "lower is better" : "higher is better"} · {ind.frequency} · baseline {num(ind.baselineValue, 1)} ({ind.baselinePeriod}) · source: {ind.dataSource ?? "–"}</>} icon={Target} tone="violet" />
       {sp.err && <div className="mb-3"><Notice tone="error">{one(sp.err)}</Notice></div>}
       {sp.msg && <div className="mb-3"><Notice tone="ok">{one(sp.msg)}</Notice></div>}
       {ind.published && <div className="mb-5"><PageSummary page="indicator" id={ind.id} publicOnly={false} actor={v?.actor} back={`/results/indicators/${ind.id}`} /></div>}

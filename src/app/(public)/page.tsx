@@ -76,7 +76,7 @@ export default async function Home({ searchParams }: { searchParams: Sp }) {
       {sel && (
         <section className="bg-white py-14 md:py-20">
           <div className="page-container mx-auto max-w-[1240px]">
-            <SectionHead icon={MapPin} tone="green" eyebrow="Projects near you" title={`What is being built in your ${top ? inSentence(top.label) : "area"}`} action={<Link href="/open-data/map" className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:flex">Open the map<ArrowRight size={16} /></Link>} />
+            <SectionHead icon={MapPin} tone="green" title="Nearby projects" action={<Link href="/open-data/map" className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:flex">Open the map<ArrowRight size={16} /></Link>} />
             <div className="snap pb-2 md:mx-0 md:flex-wrap md:px-0" style={{ gap: 8 }}>
               {areas.map(({ a, n }) => <Link key={a.id} href={`/?area=${a.id}#near`} scroll={false} className={`chip2 min-h-[42px] px-4 text-[14px] no-underline ${a.id === sel.id ? "bg-[var(--ink)] text-white" : "tone-slate"}`}><MapPin size={14} />{a.name}<span className="opacity-60">{n}</span></Link>)}
             </div>
@@ -89,12 +89,12 @@ export default async function Home({ searchParams }: { searchParams: Sp }) {
       )}
 
       {/* Stories */}
-      {stories.length > 0 && <div className="page-container mx-auto max-w-[1240px] py-14 md:py-20"><StoryRow stories={stories} publicOnly eyebrow="Stories from the field" title="The people behind the numbers" allHref="/stories" /></div>}
+      {stories.length > 0 && <div className="page-container mx-auto max-w-[1240px] py-14 md:py-20"><StoryRow stories={stories} publicOnly title="Field stories" allHref="/stories" /></div>}
 
       {/* Photo strip */}
       {photos.length > 0 && (
         <section className="pb-14 md:pb-20">
-          <div className="page-container mx-auto mb-5 flex max-w-[1240px] items-center gap-3"><IconChip icon={Camera} tone="sky" size={36} /><div><div className="eyebrow">Seen on site</div><div className="serif text-[18px] font-semibold">Verified photos from monitoring visits</div></div></div>
+          <div className="page-container mx-auto mb-5 flex max-w-[1240px] items-center gap-3"><IconChip icon={Camera} tone="sky" size={36} /><div className="serif text-[18px] font-semibold">Site photos</div></div>
           <div className="snap-all px-4 sm:px-6 lg:px-[max(2rem,calc((100vw-1240px)/2+2rem))]">
             {photos.map((p) => <Link key={p.id} href={p.href} className="relative block h-[260px] w-[72vw] overflow-hidden rounded-[22px] sm:w-[300px] md:h-[300px] md:w-[380px]"><img src={p.thumb} alt={p.caption} className="img-cover" loading="lazy" /><div className="shade absolute inset-0" /><div className="absolute inset-x-4 bottom-3 text-white"><div className="line-clamp-2 text-[14px] font-medium">{p.caption}</div>{p.place && <div className="text-[12px] text-white/75">{p.place}</div>}</div></Link>)}
           </div>
@@ -103,7 +103,7 @@ export default async function Home({ searchParams }: { searchParams: Sp }) {
 
       {/* Headline figures */}
       <section className="page-container mx-auto max-w-[1240px] pb-14 md:pb-20">
-        <SectionHead icon={Coins} eyebrow="Headline figures" title="The money, simply put" />
+        <SectionHead icon={Coins} title="Budget figures" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-6">
           <StatCard icon={PiggyBank} label={`Budget ${fy?.label ?? ""}`} value={money(budget)} caption="What the government plans to spend on services and projects this year." href={q("budget.revised", f)} />
           <StatCard icon={Coins} tone="accent" label="Released so far" value={money(released)} caption={`${perHundred(released, budget, sym)} budgeted has been released to ministries.`} href={q("budget.released", f)} meter={{ pct: budget ? (released / budget) * 100 : 0, color: "var(--accent)" }} />
@@ -116,7 +116,7 @@ export default async function Home({ searchParams }: { searchParams: Sp }) {
       {latestReports.length > 0 && (
         <section className="bg-white py-12 md:py-16">
           <div className="page-container mx-auto max-w-[1240px]">
-            <SectionHead icon={FileStack} tone="brand" eyebrow="M&E reports" title="Annual, quarterly and monthly reports" action={<Link href="/me-reports" className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:flex">All reports<ArrowRight size={16} /></Link>} />
+            <SectionHead icon={FileStack} tone="brand" title="M&E reports" action={<Link href="/me-reports" className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] md:flex">All reports<ArrowRight size={16} /></Link>} />
             <div className="grid gap-4 md:grid-cols-3 md:gap-6">{latestReports.map((r) => <ReportCard key={r.id} r={r} meta={r.publishedAt ? `Published ${fmtDate(r.publishedAt, s.profile.timezone)}` : null} />)}</div>
             {office.enabled && office.headName && (
               <Link href="/about" className="panel panel-lift mt-6 flex items-center gap-4 p-4 no-underline md:p-5">
@@ -131,8 +131,8 @@ export default async function Home({ searchParams }: { searchParams: Sp }) {
       )}
 
       {news.length > 0 && (
-        <section className="page-container mx-auto max-w-[1240px] pb-14 md:pb-20">
-          <SectionHead icon={Newspaper} tone="slate" eyebrow="Latest" title="News and headlines" />
+        <section className="page-container mx-auto max-w-[1240px] pt-10 pb-14 md:pt-14 md:pb-20">
+          <SectionHead icon={Newspaper} tone="slate" title="News" />
           <div className="grid gap-4 md:grid-cols-3">{news.map((n) => <Link key={n.id} href={`/open-data/news/${n.id}`} className="panel panel-lift block overflow-hidden no-underline">{n.coverMediaId && newsCover.get(n.coverMediaId) && <img src={newsCover.get(n.coverMediaId)!} alt="" className="aspect-[16/9] w-full object-cover" loading="lazy" />}<div className="p-5"><div className="text-[12.5px] muted2">{n.featured && <span className="chip2 tone-accent mr-2 min-h-0 px-2 py-0.5 text-[11px]">Featured</span>}{fmtDate(n.publishedAt, s.profile.timezone)}</div><div className="serif mt-1 text-[18px] font-semibold leading-snug">{n.title}</div><p className="mt-2 line-clamp-3 text-[14px] ink2">{n.body}</p></div></Link>)}</div>
         </section>
       )}

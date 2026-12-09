@@ -28,7 +28,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const q = (st: string) => `/newsroom?state=${st}`;
   return (
     <div>
-      <PageHeader eyebrow="Content" icon={BookOpen} tone="amber" title="Stories" subtitle="Impact stories, residents' voices and before-and-after features for the public site. Drafts are private until the M&E directorate publishes them."
+      <PageHeader icon={BookOpen} tone="amber" title="Stories" subtitle="Impact stories, residents' voices and before-and-after features for the public site. Drafts are private until the M&E directorate publishes them."
         actions={canEdit && <Link href="/newsroom/new" className="btn-primary btn-sm"><Plus size={15} />New story</Link>} />
       {sp.err && <div className="mb-3"><Notice tone="error">{one(sp.err)}</Notice></div>}
       <div className="snap mb-5 pb-1 md:flex-wrap" style={{ gap: 8 }}>

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { FileStack } from "lucide-react";
 import { pageCtx, type Sp } from "@/lib/page";
 import { fmtDate } from "@/lib/format";
-import { getOffice } from "@/lib/office";
 import { filterByPeriod, parsePeriodFilter, publishedReports, PERIOD_LABEL, PERIOD_TYPES, MONTHS, type PeriodFilter, type PeriodType } from "@/lib/me-reports";
 import { IconChip } from "@/components/v2/ui";
 import { PERIOD_ICON, ReportCard } from "@/components/v2/office";
@@ -16,7 +15,7 @@ const href = (f: PeriodFilter) => { const p = new URLSearchParams(); if (f.type)
 export default async function Page({ searchParams }: { searchParams: Sp }) {
   const sp = await searchParams;
   const { s, lk } = await pageCtx();
-  const [all, office] = await Promise.all([publishedReports(), getOffice()]);
+  const all = await publishedReports();
   const f = parsePeriodFilter(sp);
   const fsm = s.profile.fiscalYearStartMonth;
   const list = filterByPeriod(all, f, fsm);
@@ -29,13 +28,11 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
       <div className="flex items-start gap-4">
         <IconChip icon={FileStack} tone="brand" size={52} />
         <div>
-          <div className="eyebrow">{office.enabled && office.name ? office.name : s.profile.meUnitName}</div>
-          <h1 className="serif mt-1 text-[18px] font-semibold leading-tight">M&amp;E reports</h1>
-          <p className="mt-2 max-w-[640px] text-[16px] leading-relaxed ink2">Annual, quarterly and monthly monitoring and evaluation reports: what was planned, what was spent, what was built and what changed. Every report can be read online or downloaded as a PDF.</p>
+          <h1 className="serif text-[18px] font-semibold leading-tight">M&amp;E reports</h1>
         </div>
       </div>
 
-      <div className="mt-8 space-y-3">
+      <div className="mt-6 space-y-3">
         <div className="snap md:mx-0 md:flex-wrap md:px-0" style={{ gap: 8 }} role="tablist" aria-label="Report type">
           <Link href={href({ ...f, type: "" })} className={chip(!f.type)} role="tab" aria-selected={!f.type}>All<span className="opacity-60">{count("")}</span></Link>
           {PERIOD_TYPES.map((t) => { const I = PERIOD_ICON[t].icon; return <Link key={t} href={href({ ...f, type: t, quarter: t === "annual" ? null : f.quarter, month: t === "monthly" ? f.month : null })} className={chip(f.type === t)} role="tab" aria-selected={f.type === t}><I size={15} />{PERIOD_LABEL[t]}<span className="opacity-60">{count(t)}</span></Link>; })}

@@ -22,7 +22,7 @@ export function LeadershipStrip({ leaders, title = "Leadership", eyebrow = "Who 
   return (
     <div>
       <div className="mb-5 flex items-end justify-between gap-3">
-        <div><div className="eyebrow">{eyebrow}</div><div className="serif text-[18px] font-semibold">{title}</div></div>
+        <div className="serif text-[18px] font-semibold">{title}</div>
         <Link href={href} className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] no-underline md:flex">About the office<ArrowRight size={16} /></Link>
       </div>
       <div className="snap md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0">

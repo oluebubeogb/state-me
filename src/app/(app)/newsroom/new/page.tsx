@@ -10,7 +10,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const sp = await searchParams;
   return (
     <div>
-      <PageHeader eyebrow="Stories" icon={BookOpen} tone="amber" title="New story" subtitle="Stories start as drafts. Submit for review when ready; the M&E directorate publishes." />
+      <PageHeader icon={BookOpen} tone="amber" title="New story" subtitle="Stories start as drafts. Submit for review when ready; the M&E directorate publishes." />
       {sp.err && <div className="mb-3"><Notice tone="error">{one(sp.err)}</Notice></div>}
       <StoryEditor />
     </div>

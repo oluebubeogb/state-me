@@ -16,7 +16,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const scoped = v && !isStatewide(v.actor);
   return (
     <div>
-      <PageHeader eyebrow={`Executive overview · ${lk.fys.find((y) => y.id === f.fy)?.label ?? "all years"}`} icon={LayoutDashboard} title="The state of delivery" subtitle={<>{s.profile.executiveTitle}&apos;s dashboard for {s.profile.officialName}. Every number opens its breakdown.</>}
+      <PageHeader icon={LayoutDashboard} title="Executive overview" subtitle={<>{s.profile.executiveTitle}&apos;s dashboard for {s.profile.officialName}. Every number opens its breakdown.</>}
         actions={<><Link href="/reports" className="btn-soft btn-sm">Reports &amp; exports</Link><Link href="/ask" className="btn-primary btn-sm">Ask the data</Link></>} />
       {sp.err && <div className="mb-3"><Notice tone="error">{String(sp.err)}</Notice></div>}
       {sp.msg && <div className="mb-3"><Notice tone="ok">{String(sp.msg)}</Notice></div>}

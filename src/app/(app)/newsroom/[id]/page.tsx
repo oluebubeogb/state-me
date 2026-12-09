@@ -27,7 +27,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const history = await db.select({ a: schema.auditLog, who: schema.users.displayName }).from(schema.auditLog).leftJoin(schema.users, eq(schema.users.id, schema.auditLog.actorId)).where(and(eq(schema.auditLog.entityType, "story"), eq(schema.auditLog.entityId, id))).orderBy(desc(schema.auditLog.at)).limit(10);
   return (
     <div>
-      <PageHeader eyebrow={`Story · ${st.source === "ai" ? "drafted with AI" : st.source === "rules" ? "drafted from records" : "written by staff"}`} icon={BookOpen} tone="amber" title={st.title}
+      <PageHeader icon={BookOpen} tone="amber" title={st.title}
         actions={st.lifecycle === "published" ? <Link href={`/stories/${st.slug}`} className="btn-soft btn-sm"><ExternalLink size={14} />Public page</Link> : undefined} />
       {sp.err && <div className="mb-3"><Notice tone="error">{one(sp.err)}</Notice></div>}
       {sp.msg && <div className="mb-3"><Notice tone="ok">{one(sp.msg)}</Notice></div>}

@@ -24,7 +24,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   return (
     <div>
       <PageHeader crumbs={<nav className="mb-2 text-sm"><Link href="/open-data">Open data</Link> › <Link href={`/open-data/explore/indicators.count${toQuery(ind.mdaId ? { mda: ind.mdaId } : {})}`}>Indicators</Link></nav>} title={`${ind.code} · ${ind.name}`}
-        subtitle={<>{ind.mdaId ? lk.byId.get(ind.mdaId)?.name : ""} · unit: {ind.unit} · baseline {num(ind.baselineValue, 1)} ({ind.baselinePeriod}) · {ind.direction === "decrease" ? "lower is better" : "higher is better"}</>} eyebrow="Result indicator" icon={Target} tone="violet" />
+        subtitle={<>{ind.mdaId ? lk.byId.get(ind.mdaId)?.name : ""} · unit: {ind.unit} · baseline {num(ind.baselineValue, 1)} ({ind.baselinePeriod}) · {ind.direction === "decrease" ? "lower is better" : "higher is better"}</>} icon={Target} tone="violet" />
       <div className="mb-5"><PageSummary page="indicator" id={ind.id} publicOnly /></div>
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2" title="Target and approved values">

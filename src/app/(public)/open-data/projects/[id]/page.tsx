@@ -98,7 +98,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               <div className="mt-7 inline-flex items-center gap-2 font-semibold text-[var(--brand)]">Read “{lead.st.title}”<ArrowRight size={17} className="transition group-hover:translate-x-1" /></div>
             </div>
           </Link>
-          {stories.length > 1 && <div className="mt-10"><StoryRow stories={stories.slice(1)} publicOnly title="More about this project" /></div>}
+          {stories.length > 1 && <div className="mt-10"><StoryRow stories={stories.slice(1)} publicOnly title="Project stories" /></div>}
         </section>
       )}
 
