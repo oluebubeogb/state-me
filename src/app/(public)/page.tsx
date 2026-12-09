@@ -95,9 +95,9 @@ export default async function Home({ searchParams }: { searchParams: Sp }) {
       {photos.length > 0 && (
         <section className="pb-14 md:pb-20">
           <div className="page-container mx-auto mb-5 flex max-w-[1240px] items-center gap-3"><IconChip icon={Camera} tone="sky" size={36} /><div className="serif text-[18px] font-semibold">Site photos</div></div>
-          <div className="snap-all px-4 sm:px-6 lg:px-[max(2rem,calc((100vw-1240px)/2+2rem))]">
+          <div className="page-container mx-auto max-w-[1240px]"><div className="snap-all">
             {photos.map((p) => <Link key={p.id} href={p.href} className="relative block h-[260px] w-[72vw] overflow-hidden rounded-[22px] sm:w-[300px] md:h-[300px] md:w-[380px]"><img src={p.thumb} alt={p.caption} className="img-cover" loading="lazy" /><div className="shade absolute inset-0" /><div className="absolute inset-x-4 bottom-3 text-white"><div className="line-clamp-2 text-[14px] font-medium">{p.caption}</div>{p.place && <div className="text-[12px] text-white/75">{p.place}</div>}</div></Link>)}
-          </div>
+          </div></div>
         </section>
       )}
 

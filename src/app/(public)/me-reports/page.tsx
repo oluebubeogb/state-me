@@ -25,7 +25,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const meta = (r: (typeof all)[number]) => [r.publishedAt ? `Published ${fmtDate(r.publishedAt, s.profile.timezone)}` : null, r.mdaId ? lk.byId.get(r.mdaId)?.name : null, r.sectorId ? lk.sectors.find((x) => x.id === r.sectorId)?.name : null].filter(Boolean).join(" · ");
   return (
     <div>
-      <div className="flex items-start gap-4">
+      <div className="flex items-center gap-4">
         <IconChip icon={FileStack} tone="brand" size={52} />
         <div>
           <h1 className="serif text-[18px] font-semibold leading-tight">M&amp;E reports</h1>

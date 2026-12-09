@@ -44,16 +44,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const howWeKnow = st.sources.map((x) => ({ icon: x.type === "site_visit" ? ClipboardCheck : x.type === "citizen_report" ? MessageSquareText : FileText, label: x.type === "source_file" && /internal/i.test(x.label) ? "Source: internal document" : x.label }));
   return (
     <article>
-      <header className="page-container mx-auto max-w-[900px] pt-4 text-center md:pt-6">
-        <div className="flex flex-wrap justify-center gap-2"><Link href={`/stories?kind=${st.kind}`} className="chip2 tone-amber no-underline"><BookOpen size={13} />{STORY_KINDS[st.kind as StoryKind]}</Link>{place && <span className="chip2 tone-slate"><MapPin size={13} />{place}</span>}</div>
-        <h1 className="display mt-2.5 text-[18px]">{st.title}</h1>
-        {st.dek && <p className="serif mx-auto mt-2 max-w-[680px] text-[16px] leading-snug ink2 md:text-[17px]">{st.dek}</p>}
-        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[13px] muted2">
-          {st.byline && <span className="flex items-center gap-2"><span className="ic tone-brand h-6 w-6 rounded-full"><UserRound size={13} /></span>{st.byline}</span>}
+      <header className="page-container mx-auto max-w-[900px] pt-4 text-center md:pt-6 lg:max-w-[1040px]">
+        <h1 className="display text-[18px] lg:text-[27px]">{st.title}</h1>
+        {st.dek && <p className="serif mx-auto mt-2 max-w-[680px] text-[16px] leading-snug ink2 md:text-[17px] lg:mt-3 lg:max-w-[860px] lg:text-[25px]">{st.dek}</p>}
+        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[13px] muted2 lg:mt-3.5 lg:gap-x-4 lg:text-[15px]">
+          <Link href={`/stories?kind=${st.kind}`} className="chip2 tone-amber no-underline lg:text-[14px]"><BookOpen size={13} />{STORY_KINDS[st.kind as StoryKind]}</Link>
+          {place && <span className="chip2 tone-slate lg:text-[14px]"><MapPin size={13} />{place}</span>}
+          {st.byline && <span className="flex items-center gap-2"><span className="ic tone-brand h-6 w-6 rounded-full lg:h-7 lg:w-7"><UserRound size={13} /></span>{st.byline}</span>}
           <span className="flex items-center gap-1.5"><Clock size={14} />{Math.max(1, Math.round(words / 220))} min read</span>
           {st.publishedAt && <span>{fmtDate(st.publishedAt, tz)}</span>}
-          <span className="chip2 tone-green"><ShieldCheck size={13} />Reviewed by the {s.profile.meUnitName}</span>
         </div>
+        <div className="mt-2 flex justify-center lg:mt-2.5"><span className="chip2 tone-green lg:text-[14px]"><ShieldCheck size={13} />Reviewed by the {s.profile.meUnitName}</span></div>
       </header>
 
       {hero && (
@@ -105,7 +106,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {gallery.length > 0 && (
         <section className="pb-12">
           <div className="page-container mx-auto mb-5 flex max-w-[1180px] items-center gap-3"><IconChip icon={Camera} tone="sky" size={36} /><h2 className="serif text-[18px] font-semibold">Gallery</h2><span className="ml-auto text-[13px] muted2">Swipe</span></div>
-          <div className="snap-all px-4 sm:px-6 lg:px-[max(2rem,calc((100vw-1180px)/2+2rem))]">{gallery.map((g) => <figure key={g.id} className="w-[80vw] sm:w-[420px]"><div className="aspect-[4/3] overflow-hidden rounded-[22px] bg-[var(--brand-mist)]"><img src={g.url} alt={g.caption} className="img-cover" loading="lazy" /></div>{g.caption && <figcaption className="mt-2 text-[13.5px] ink2">{g.caption}</figcaption>}</figure>)}</div>
+          <div className="page-container mx-auto max-w-[1180px]"><div className="snap-all">{gallery.map((g) => <figure key={g.id} className="w-[80vw] sm:w-[420px]"><div className="aspect-[4/3] overflow-hidden rounded-[22px] bg-[var(--brand-mist)]"><img src={g.url} alt={g.caption} className="img-cover" loading="lazy" /></div>{g.caption && <figcaption className="mt-2 text-[13.5px] ink2">{g.caption}</figcaption>}</figure>)}</div></div>
         </section>
       )}
 
