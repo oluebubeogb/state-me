@@ -77,3 +77,23 @@ describe("health endpoint", () => {
     expect(await res.json()).toEqual({ ok: true, db: "ok", redis: "not_configured" });
   });
 });
+
+describe("search degrades gracefully", () => {
+  it("returns keyword results with no AI key", async () => {
+    delete process.env.REPLICATE_API_TOKEN;
+    await reindexAll();
+    const r = await runSearch({ q: "road", mode: "public", actor: null, answer: true });
+    expect(r.groups.length).toBeGreaterThan(0);
+  });
+
+  it("an empty index returns an empty, well-formed result instead of throwing", async () => {
+    await db.execute(sql`delete from search_docs`);
+    const r = await runSearch({ q: "road", mode: "public", actor: null, answer: true });
+    expect(r.groups).toEqual([]);
+    expect(r.photos).toEqual([]);
+    await reindexAll();
+    const again = await runSearch({ q: "road", mode: "public", actor: null });
+    expect(again.groups.length).toBeGreaterThan(0);
+  });
+
+});

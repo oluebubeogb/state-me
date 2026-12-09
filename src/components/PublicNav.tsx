@@ -34,9 +34,9 @@ export function isFullBleed(path: string) {
 export function PublicTopNav() {
   const path = usePathname() ?? "/";
   return (
-    <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
+    <nav className="hidden items-center gap-1 xl:flex 2xl:gap-2" aria-label="Main">
       {TOP.map((t) => { const I = t.icon; const a = publicNavActive(path, t.href); return (
-        <Link key={t.href} href={t.href} aria-current={a ? "page" : undefined} className={"inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 text-[14.5px] font-medium no-underline " + (a ? "tone-brand" : "text-[var(--ink-2)] hover:bg-black/[.04]")}><I size={16} strokeWidth={a ? 2.2 : 1.9} aria-hidden className="shrink-0" />{t.label}</Link>
+        <Link key={t.href} href={t.href} aria-current={a ? "page" : undefined} className={"inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-medium no-underline " + (a ? "tone-brand" : "text-[var(--ink-2)] hover:bg-black/[.04]")}><I size={16} strokeWidth={a ? 2.2 : 1.9} aria-hidden className="shrink-0" />{t.label}</Link>
       ); })}
     </nav>
   );

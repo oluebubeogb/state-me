@@ -16,14 +16,14 @@ function queue(): Queue | null {
 }
 
 /** Enqueue for the worker; when Redis is unavailable (or INLINE_JOBS=1) run in-process so nothing is lost. */
-export async function enqueue(name: JobName, data: Record<string, unknown>, opts: { delay?: number; jobId?: string } = {}) {
+export async function enqueue(name: JobName, data: Record<string, unknown>, opts: { delay?: number; jobId?: string; inline?: "await" } = {}) {
   const q = process.env.INLINE_JOBS === "1" ? null : queue();
   const conn = getRedis();
   if (q && conn && conn.status === "ready") {
     try { await q.add(name, data, opts); return "queued" as const; } catch { /* fall back */ }
   }
   const { runJob } = await import("@/worker/jobs");
-  if (process.env.INLINE_JOBS === "1") { await runJob(name, data); return "inline" as const; }
+  if (process.env.INLINE_JOBS === "1" || opts.inline === "await") { await runJob(name, data); return "inline" as const; }
   void runJob(name, data).catch((e) => console.error(`[inline job ${name}]`, e));
   return "inline" as const;
 }

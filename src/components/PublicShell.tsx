@@ -16,12 +16,14 @@ export default async function PublicShell({ children }: { children: React.ReactN
           <Link href="/" className="flex shrink-0 items-center gap-2.5 no-underline md:gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo" alt={`${s.profile.name} logo`} className="h-10 w-auto max-w-[64px] object-contain md:h-12" />
-            <span className="min-w-0 leading-tight"><span className="serif block truncate text-[17px] font-semibold text-[var(--ink)]">{s.profile.name}</span><span className="block max-w-[260px] truncate text-[12px] muted2"><span className="sm:hidden xl:inline 2xl:hidden">{brandUnitLabels(s.profile).compact}</span><span className="hidden sm:inline xl:hidden 2xl:inline">{brandUnitLabels(s.profile).short}</span></span></span>
+            <span className="min-w-0 leading-tight"><span className="serif block truncate text-[17px] font-semibold text-[var(--ink)]">{s.profile.name}</span><span className="block max-w-[260px] truncate text-[12px] muted2"><span className="sm:hidden">{brandUnitLabels(s.profile).compact}</span><span className="hidden sm:inline">{brandUnitLabels(s.profile).short}</span></span></span>
           </Link>
+          <div className="ml-auto flex min-w-0 items-center gap-3">
           <PublicTopNav />
-          <div className="ml-auto flex min-w-0 items-center gap-2">
-            <SearchTrigger variant="bar" scope="public" barClass="w-[300px] xl:w-[240px]" kbdClass="hidden" />
-            <Link href="/report" aria-label="Report an issue" title="Report an issue" className="btn2 btn2-primary hidden shrink-0 whitespace-nowrap no-underline md:inline-flex md:h-11 md:w-11 md:px-0 lg:w-auto lg:px-5 xl:h-11 xl:w-11 xl:px-0"><Megaphone size={17} /><span className="hidden lg:inline xl:hidden">Report an issue</span></Link>
+          <div className="flex shrink-0 items-center gap-2">
+            <SearchTrigger variant="icon" scope="public" />
+            <Link href="/report" aria-label="Report an issue" title="Report an issue" className="btn2 btn2-primary hidden shrink-0 whitespace-nowrap no-underline md:inline-flex md:h-11 md:w-11 md:px-0 lg:w-auto lg:px-5"><Megaphone size={17} /><span className="hidden lg:inline">Report an issue</span></Link>
+          </div>
           </div>
         </div>
       </header>

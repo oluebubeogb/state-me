@@ -38,7 +38,8 @@ if (process.env.ADMIN_USERNAME) {
 if (n > 0 && yes(process.env.SEED_DEMO)) console.log("[bootstrap] SEED_DEMO is set but the database already has data; not seeding (see README: reseeding)");
 if (process.env.REDIS_URL) {
   const { enqueue } = await import("@/lib/queue");
-  await enqueue("search.reindex", {}, { jobId: `reindex-boot-${Date.now()}` }).catch(() => {});
+  // inline: "await" so a fallback in-process reindex finishes before this script closes the DB connection.
+  await enqueue("search.reindex", {}, { jobId: `reindex-boot-${Date.now()}`, inline: "await" }).catch((e) => console.error("[bootstrap] search reindex failed", e));
 }
 await pg.end();
 process.exit(0);

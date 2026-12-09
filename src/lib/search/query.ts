@@ -63,6 +63,7 @@ export async function searchDocs(o: { q: string; mode: SearchMode; actor: Actor 
       and (${tsq ? sql`tsv @@ to_tsquery('simple', unaccent(${tsq})) or` : sql``} similarity(title, ${raw}) > 0.25 or word_similarity(${raw}, title) > 0.55 or lower(title) like ${"%" + raw.toLowerCase() + "%"})
     order by score desc limit ${limit}`)) as unknown as Row[];
   let rows = kw;
+  try {
   if (await embedAvailable()) {
     const v = await embedText(raw, { entityType: "search" });
     if (v) {
@@ -71,6 +72,11 @@ export async function searchDocs(o: { q: string; mode: SearchMode; actor: Actor 
         from search_docs where embedding is not null and ${vis} ${typeW} order by embedding <=> ${`[${v.join(",")}]`}::vector limit 40`)) as unknown as Row[];
       rows = rrf(kw, vec.filter((r) => Number(r.score) > 0.3));
     }
+  }
+  } catch (e) {
+    // Semantic search is optional: no AI key, no embeddings or no pgvector -> keyword results only.
+    console.warn("[search] semantic search skipped:", (e as Error).message);
+    rows = kw;
   }
   // One hit per entity (best chunk).
   const seen = new Set<string>(), out: Hit[] = [];
