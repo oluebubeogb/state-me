@@ -9,6 +9,7 @@ import type { Extracted } from "@/lib/ingest/extract";
 import { CONTENT_KINDS } from "@/lib/ingest/pipeline";
 import { approveItemAction, mappingAction, rejectItemAction, reprocessAction, retargetAction, visibilityAction } from "@/app/actions/ingest";
 import { Card, Notice, PageHeader, StatusChip } from "@/components/ui";
+import { Columns3, Eye, FileStack, ListChecks } from "lucide-react";
 
 export default async function Page({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Sp }) {
   const { id } = await params;
@@ -27,7 +28,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const label = (k: string) => k.replace(/_/g, " ");
   return (
     <div>
-      <PageHeader title={f.filename} subtitle={<span className="inline-flex flex-wrap gap-2"><StatusChip tone="blue">{f.fileType.toUpperCase()}</StatusChip><StatusChip tone={f.visibility === "public" ? "green" : "slate"}>{f.visibility} source</StatusChip><StatusChip tone={f.status === "failed" ? "red" : "amber"}>{f.status}</StatusChip>{f.mdaId && <span>{lk.byId.get(f.mdaId)?.name}</span>}</span>}
+      <PageHeader icon={FileStack} title={f.filename} subtitle={<span className="inline-flex flex-wrap gap-2"><StatusChip tone="blue">{f.fileType.toUpperCase()}</StatusChip><StatusChip tone={f.visibility === "public" ? "green" : "slate"}>{f.visibility} source</StatusChip><StatusChip tone={f.status === "failed" ? "red" : "amber"}>{f.status}</StatusChip>{f.mdaId && <span>{lk.byId.get(f.mdaId)?.name}</span>}</span>}
         actions={<><a className="btn-soft btn-sm" href={`/sources/${f.id}`}>Download original</a>
           <form action={visibilityAction}><input type="hidden" name="id" value={f.id} /><input type="hidden" name="back" value={back} /><input type="hidden" name="visibility" value={f.visibility === "public" ? "private" : "public"} /><button className="btn-soft btn-sm">Make {f.visibility === "public" ? "private" : "public"}</button></form>
           <form action={reprocessAction}><input type="hidden" name="id" value={f.id} /><button className="btn-soft btn-sm">Re-extract</button></form></>} />
@@ -35,7 +36,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       {f.error && <div className="mb-3"><Notice tone="error">Extraction failed: {f.error}</Notice></div>}
       {f.status === "queued" || f.status === "processing" ? <Notice>The worker is extracting this file. Refresh in a moment.</Notice> : null}
       <div className="grid gap-4 xl:grid-cols-2">
-        <Card title="Source preview" className="max-h-[80vh] overflow-auto">
+        <Card icon={Eye} tone="sky" title="Source preview" className="max-h-[80vh] overflow-auto">
           {ex?.kind === "table" && sheet ? (
             <>
               <p className="mb-2 text-xs muted">Sheet “{sheet.name}”, {sheet.rows.length} rows. Row numbers match the original file.</p>
@@ -46,7 +47,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         </Card>
         <div className="space-y-4">
           {ex?.kind === "table" && sheet && (
-            <Card title="Column mapping">
+            <Card icon={Columns3} tone="violet" title="Column mapping">
               <form action={retargetAction} className="mb-3 flex items-end gap-2"><input type="hidden" name="id" value={f.id} /><div className="flex-1"><label className="label">These rows are</label><select name="target" defaultValue={target} className="input">{TABLE_TARGETS.map((t) => <option key={t} value={t}>{TARGET_LABEL[t]}</option>)}</select></div><button className="btn-soft">Change</button></form>
               <form action={mappingAction} className="space-y-2">
                 <input type="hidden" name="id" value={f.id} /><input type="hidden" name="target" value={target} /><input type="hidden" name="sheet" value={sheet.name} />
@@ -59,7 +60,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               </form>
             </Card>
           )}
-          <Card title={`Review queue (${pending.length} pending)`} id="review">
+          <Card icon={ListChecks} tone="amber" title={`Review queue (${pending.length} pending)`} id="review">
             {!items.length && <p className="text-sm muted">No proposed records yet.</p>}
             <div className="space-y-3">
               {items.map((it) => {

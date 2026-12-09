@@ -6,6 +6,7 @@ import { levelLabel } from "@/lib/profile";
 import { BarList } from "./charts";
 import Breadcrumbs from "./Breadcrumbs";
 import { Card, PageHeader } from "./ui";
+import { ChartColumn, Table } from "lucide-react";
 
 const DIM_LABEL: Partial<Record<By, string>> = { fy: "Fiscal year", sector: "Sector", mda: "MDA", programme: "Programme", econ: "Economic class", quarter: "Quarter", status: "Status", rag: "RAG", category: "Category", goal: "Plan goal", record: "Records" };
 
@@ -29,7 +30,7 @@ export default async function ExploreView({ b, base, isPublic }: { b: Breakdown;
   const dataHref = `/api/explore/${b.measure.key}${toQuery(f, { by: b.by, format: "csv", public: isPublic ? "1" : undefined })}`;
   return (
     <div>
-      <PageHeader
+      <PageHeader icon={ChartColumn}
         crumbs={<Breadcrumbs crumbs={crumbs} base={mPath} />}
         title={`${b.measure.label}: ${fmt(b.total)}`}
         subtitle={<>{b.count} {b.measure.family === "budget" ? (b.count === 1 ? "entry" : "entries") : (b.count === 1 ? "record" : "records")}{isPublic ? " · published data only" : ""} · broken down by <b>{dimLabel(b.by)}</b></>}
@@ -45,11 +46,11 @@ export default async function ExploreView({ b, base, isPublic }: { b: Breakdown;
         {Object.keys(f).length > 0 && <Link href={mPath} className="rounded-md px-2.5 py-1 text-red-700 no-underline hover:bg-red-50">Clear filters</Link>}
       </div>
       <div className="grid gap-4 lg:grid-cols-5">
-        <Card className="lg:col-span-2" title={`By ${dimLabel(b.by).toLowerCase()}`}>
+        <Card icon={ChartColumn} className="lg:col-span-2" title={`By ${dimLabel(b.by).toLowerCase()}`}>
           {b.groups.length ? <BarList data={b.groups.slice(0, 25).map((g) => ({ label: g.label, value: Math.max(0, g.value), display: fmt(g.value), href: hrefFor(g.key, g.href) }))} format={fmt} /> : <p className="muted text-sm">No records match these filters.</p>}
           {b.groups.length > 25 && <p className="mt-2 text-xs muted">Showing the top 25 of {b.groups.length}; the table lists all.</p>}
         </Card>
-        <Card className="lg:col-span-3 overflow-x-auto" title="Breakdown table">
+        <Card icon={Table} tone="slate" className="lg:col-span-3 overflow-x-auto" title="Breakdown table">
           <table className="tbl">
             <thead><tr><th>{dimLabel(b.by)}</th><th className="r">{b.measure.label}</th><th className="r">Share</th><th className="r">{b.measure.family === "budget" ? "Entries" : "Count"}</th></tr></thead>
             <tbody>

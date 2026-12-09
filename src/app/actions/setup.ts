@@ -63,7 +63,7 @@ export async function setupProfile(fd: FormData) {
   const profile = {
     ...BLANK_PROFILE, ...s.profile,
     name: g("name"), shortName: g("shortName") || g("name"), officialName: g("officialName") || g("name"), country: g("country"), tagline: g("tagline"),
-    executiveTitle: g("executiveTitle") || BLANK_PROFILE.executiveTitle, meUnitName: g("meUnitName") || BLANK_PROFILE.meUnitName,
+    executiveTitle: g("executiveTitle") || BLANK_PROFILE.executiveTitle, meUnitName: g("meUnitName") || BLANK_PROFILE.meUnitName, meUnitShort: fd.has("meUnitShort") ? g("meUnitShort") : (s.profile.meUnitShort ?? ""), meUnitCompact: fd.has("meUnitCompact") ? g("meUnitCompact") : (s.profile.meUnitCompact ?? ""),
     contactEmail: g("contactEmail"), contactPhone: g("contactPhone"),
     primaryColor: hex(g("primaryColor"), s.profile.primaryColor), accentColor: hex(g("accentColor"), s.profile.accentColor), logoKey,
     currency: { code: g("currencyCode").toUpperCase(), symbol: g("currencySymbol"), locale: g("currencyLocale") || "en", name: g("currencyName") },

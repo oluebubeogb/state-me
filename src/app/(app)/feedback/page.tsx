@@ -8,6 +8,7 @@ import { fmtDate } from "@/lib/format";
 import { Card, PageHeader, StatusChip } from "@/components/ui";
 import { toQuery } from "@/lib/drill";
 import { requireViewer } from "@/lib/auth";
+import { MessageSquareText } from "lucide-react";
 
 export const metadata = { title: "Citizen feedback" };
 const tone = (s: string) => (s === "resolved" || s === "closed" ? "green" : s === "rejected" ? "slate" : s === "new" ? "red" : s === "assigned" || s === "in_progress" ? "blue" : "amber") as "green";
@@ -23,7 +24,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const counts = REPORT_STATUSES.map((st) => [st, list.filter((x) => x.r.status === st).length] as const);
   return (
     <div>
-      <PageHeader title="Citizen feedback" subtitle="Triage, assign, respond and moderate. AI suggestions are only applied when a person accepts them." actions={<Link href={`/explore/reports.count${toQuery({})}`} className="btn-soft btn-sm">Analyse</Link>} />
+      <PageHeader icon={MessageSquareText} tone="violet" title="Citizen feedback" subtitle="Triage, assign, respond and moderate. AI suggestions are only applied when a person accepts them." actions={<Link href={`/explore/reports.count${toQuery({})}`} className="btn-soft btn-sm">Analyse</Link>} />
       <div className="mb-3 flex flex-wrap gap-2">{counts.map(([st, n]) => <Link key={st} href={`/feedback?status=${st}`} className="no-underline"><StatusChip tone={tone(st)}>{st.replace("_", " ")}: {n}</StatusChip></Link>)}<Link href="/feedback?moderation=spam" className="no-underline"><StatusChip>spam</StatusChip></Link><Link href="/feedback" className="text-sm">clear</Link></div>
       <form className="mb-3 flex flex-wrap gap-2 text-sm">
         <select name="category" defaultValue={f.category} className="input w-auto py-1"><option value="">All categories</option>{s.citizenCategories.map((c) => <option key={c}>{c}</option>)}</select>

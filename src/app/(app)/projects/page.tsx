@@ -9,6 +9,7 @@ import { applyFilters, breadcrumbs, parseFilters, toQuery, type Fact } from "@/l
 import { projectRows } from "@/lib/explore";
 import { financialProgress, projectRag } from "@/lib/budget-math";
 import { can, scopeOf } from "@/lib/rbac";
+import { Route } from "lucide-react";
 
 export const metadata = { title: "Project register" };
 export default async function Page({ searchParams }: { searchParams: Sp }) {
@@ -23,7 +24,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const totalSum = rows.reduce((a, r) => a + r.p.contractSum, 0), totalPaid = rows.reduce((a, r) => a + (pm.get(r.p.id) ?? 0), 0);
   return (
     <div>
-      <PageHeader title="Project register" crumbs={<Breadcrumbs crumbs={breadcrumbs(f, ctx, "All projects")} base="/projects" />} subtitle={`${rows.length} projects`}
+      <PageHeader icon={Route} title="Project register" crumbs={<Breadcrumbs crumbs={breadcrumbs(f, ctx, "All projects")} base="/projects" />} subtitle={`${rows.length} projects`}
         actions={<><Link href={`/projects/map${toQuery(f)}`} className="btn-soft btn-sm">Map</Link>{can(v?.actor, "project.edit") && <Link href="/projects/new" className="btn-primary btn-sm">New project</Link>}</>} />
       <FilterBar f={f} action="/projects" show={["mda", "sector", "area", "status"]} />
       <Card className="overflow-x-auto">

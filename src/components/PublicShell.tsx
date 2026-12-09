@@ -3,7 +3,7 @@ import { Megaphone } from "lucide-react";
 import { PublicTopNav, PublicTabBar, PublicMain } from "./PublicNav";
 import { getSettings } from "@/lib/settings";
 import { getViewer } from "@/lib/auth";
-import { appName } from "@/lib/profile";
+import { appName, brandUnitLabels } from "@/lib/profile";
 import SearchTrigger from "./v2/SearchTrigger";
 
 export default async function PublicShell({ children }: { children: React.ReactNode }) {
@@ -12,16 +12,16 @@ export default async function PublicShell({ children }: { children: React.ReactN
   return (
     <div className="flex min-h-screen flex-col">
       <header className="glass sticky top-0 z-30 shadow-[0_1px_0_var(--line)]">
-        <div className="page-container mx-auto flex h-16 max-w-[1240px] items-center gap-6 md:h-[72px]">
+        <div className="page-container mx-auto flex h-16 max-w-[1240px] items-center gap-4 md:h-[72px]">
           <Link href="/" className="flex shrink-0 items-center gap-2.5 no-underline md:gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo" alt={`${s.profile.name} logo`} className="h-10 w-auto max-w-[64px] object-contain md:h-12" />
-            <span className="min-w-0 leading-tight"><span className="serif block truncate text-[17px] font-semibold text-[var(--ink)]">{s.profile.name}</span><span className="hidden max-w-[260px] truncate text-[12px] muted2 2xl:block">{s.profile.meUnitName}</span></span>
+            <span className="min-w-0 leading-tight"><span className="serif block truncate text-[17px] font-semibold text-[var(--ink)]">{s.profile.name}</span><span className="block max-w-[260px] truncate text-[12px] muted2"><span className="sm:hidden xl:inline 2xl:hidden">{brandUnitLabels(s.profile).compact}</span><span className="hidden sm:inline xl:hidden 2xl:inline">{brandUnitLabels(s.profile).short}</span></span></span>
           </Link>
           <PublicTopNav />
           <div className="ml-auto flex min-w-0 items-center gap-2">
-            <SearchTrigger variant="bar" scope="public" compactUntil="2xl" />
-            <Link href="/report" className="btn2 btn2-primary hidden whitespace-nowrap no-underline md:inline-flex"><Megaphone size={17} />Report an issue</Link>
+            <SearchTrigger variant="bar" scope="public" barClass="w-[300px] xl:w-[240px]" kbdClass="hidden" />
+            <Link href="/report" aria-label="Report an issue" title="Report an issue" className="btn2 btn2-primary hidden shrink-0 whitespace-nowrap no-underline md:inline-flex md:h-11 md:w-11 md:px-0 lg:w-auto lg:px-5 xl:h-11 xl:w-11 xl:px-0"><Megaphone size={17} /><span className="hidden lg:inline xl:hidden">Report an issue</span></Link>
           </div>
         </div>
       </header>

@@ -6,6 +6,7 @@ import { aiStatus } from "@/lib/ai/replicate";
 import { fmtDateTime, daysAgo } from "@/lib/format";
 import { Card, PageHeader, Notice, Kpi } from "@/components/ui";
 import { saveAi, reindexSearch } from "@/app/actions/admin";
+import { ChartColumn, Cpu, History, Sparkles } from "lucide-react";
 
 export const metadata = { title: "AI settings" };
 export default async function Page({ searchParams }: { searchParams: Sp }) {
@@ -20,7 +21,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const a = s.ai;
   return (
     <div>
-      <PageHeader title="AI assistance" subtitle="Optional. Without an API key every feature falls back to rules and manual work. AI output is always a suggestion that a person accepts or rejects." />
+      <PageHeader icon={Sparkles} title="AI assistance" subtitle="Optional. Without an API key every feature falls back to rules and manual work. AI output is always a suggestion that a person accepts or rejects." />
       {sp.msg && <div className="mb-3"><Notice tone="ok">{one(sp.msg)}</Notice></div>}
       <div className="mb-4 grid gap-3 sm:grid-cols-4">
         <Kpi label="API key" value={st.configured ? "Configured" : "Not set"} sub="REPLICATE_API_TOKEN environment variable" href="/admin/ai" tone={st.configured ? "good" : "warn"} />
@@ -29,7 +30,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
         <Kpi label="Suggestions decided" value={`${sugg.filter((x) => x.status !== "pending").reduce((t, x) => t + x.n, 0)} / ${sugg.reduce((t, x) => t + x.n, 0)}`} sub="accepted or rejected by a person" href="/feedback" />
       </div>
       <div className="grid gap-4 xl:grid-cols-2">
-        <Card title="Models and budget">
+        <Card icon={Cpu} tone="violet" title="Models and budget">
           <form action={saveAi} className="space-y-2 text-sm">
             <label className="flex items-center gap-2"><input type="checkbox" name="enabled" defaultChecked={a.enabled} /> AI features enabled</label>
             <div><label className="label">Text model (narratives, triage, Q&amp;A wording, document mapping)</label><input name="text" defaultValue={a.models.text} placeholder="owner/model or owner/model:version" className="input py-1 font-mono" /></div>
@@ -42,12 +43,12 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
           </form>
           <form action={reindexSearch} className="mt-3 flex items-center gap-2 text-sm"><button className="btn-soft btn-sm">Rebuild search index</button><span className="text-xs muted">Run after changing the embedding model.</span></form>
         </Card>
-        <Card title="Last 30 days">
+        <Card icon={ChartColumn} tone="sky" title="Last 30 days">
           <table className="tbl"><thead><tr><th>Feature</th><th className="r">Calls</th><th className="r">Failed</th><th className="r">Cost (USD)</th></tr></thead><tbody>{byKind.map((k) => <tr key={k.kind}><td>{k.kind}</td><td className="r">{k.n}</td><td className="r">{k.failed}</td><td className="r">{Number(k.cost).toFixed(4)}</td></tr>)}</tbody></table>
           {!byKind.length && <p className="text-sm muted">No AI calls yet.</p>}
         </Card>
       </div>
-      <Card className="mt-4" title="Recent calls">
+      <Card icon={History} tone="slate" className="mt-4" title="Recent calls">
         <table className="tbl"><thead><tr><th>When</th><th>Feature</th><th>Model</th><th>Status</th><th className="r">Cost</th><th>Record</th></tr></thead>
           <tbody>{recent.map((j) => <tr key={j.id}><td className="text-xs">{fmtDateTime(j.createdAt, s.profile.timezone)}</td><td>{j.kind}</td><td className="font-mono text-xs">{j.model}</td><td>{j.status}{j.error ? <span className="text-xs text-red-700"> {j.error.slice(0, 80)}</span> : null}</td><td className="r">{j.costUsd.toFixed(4)}</td><td className="text-xs">{j.entityType}</td></tr>)}</tbody></table>
       </Card>

@@ -40,7 +40,7 @@ export async function PageSummary({ page, id = "", publicOnly, actor, back, vari
   if (variant === "split" && n) return (
     <div className="grid gap-8 md:grid-cols-[1fr_1.35fr] md:gap-16">
       <div>
-        <div className="eyebrow">In plain words</div>
+        <div className="flex items-center gap-3"><IconChip icon={Sparkles} tone="violet" size={36} /><span className="text-[13px] font-semibold">In plain words</span></div>
         {headline && <h2 className="serif mt-3 text-[18px] font-semibold leading-tight">{headline}</h2>}
         {n.lifecycle === "published" ? <div className="mt-5 flex items-center gap-2 text-[13px] muted2"><ShieldCheck size={15} className="text-[var(--brand)]" />Reviewed and approved before publication</div> : <Link href={`/reports/${n.id}`} className="chip2 tone-amber mt-4">{n.lifecycle.replace("_", " ")} · not public yet</Link>}
       </div>

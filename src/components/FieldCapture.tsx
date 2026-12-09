@@ -1,5 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Camera, Smartphone } from "lucide-react";
+import { IconChip } from "@/components/v2/ui";
 
 interface Proj { id: string; code: string; title: string; lat: number | null; lng: number | null; area: string | null; progress: number }
 interface Photo { name: string; type: string; blob: Blob; lat: number | null; lng: number | null; takenAt: string }
@@ -82,7 +84,7 @@ export default function FieldCapture({ initialProject }: { initialProject?: stri
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <form onSubmit={save} className="card space-y-3 p-4">
-        <div className="flex items-center justify-between"><h2>New site visit</h2><span className={`chip ${online ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}`}>{online ? "Online" : "Offline: saving on device"}</span></div>
+        <div className="flex items-center justify-between"><div className="flex items-center gap-3"><IconChip icon={Camera} tone="brand" size={34} /><h2>New site visit</h2></div><span className={`chip ${online ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}`}>{online ? "Online" : "Offline: saving on device"}</span></div>
         <div><label className="label">Project</label><select value={projectId} onChange={(e) => setProjectId(e.target.value)} className="input" required><option value="">Choose…</option>{projects.map((p) => <option key={p.id} value={p.id}>{p.code} · {p.title}</option>)}</select>{sel && <p className="mt-1 text-xs muted">{sel.area} · last verified progress {Math.round(sel.progress)}%</p>}</div>
         <div><label className="label">GPS location</label><div className="flex items-center gap-2"><button type="button" onClick={locate} className="btn-soft">Capture GPS</button><span className="text-sm">{gps ? `${gps.lat.toFixed(5)}, ${gps.lng.toFixed(5)} (±${Math.round(gps.acc)} m)` : gpsMsg || "Not captured"}</span></div></div>
         <div><label className="label">Physical progress observed (%)</label><input name="progress" type="number" min={0} max={100} className="input" /></div>
@@ -94,7 +96,7 @@ export default function FieldCapture({ initialProject }: { initialProject?: stri
         {msg && <p className="text-sm text-emerald-700">{msg}</p>}
       </form>
       <div className="card p-4">
-        <div className="mb-2 flex items-center justify-between"><h2>On this device ({queue.length})</h2><div className="flex gap-2"><button onClick={syncAll} className="btn-primary btn-sm" disabled={!online}>Sync now</button><button onClick={clearSynced} className="btn-soft btn-sm">Clear synced</button></div></div>
+        <div className="mb-2 flex items-center justify-between"><div className="flex items-center gap-3"><IconChip icon={Smartphone} tone="slate" size={34} /><h2>On this device ({queue.length})</h2></div><div className="flex gap-2"><button onClick={syncAll} className="btn-primary btn-sm" disabled={!online}>Sync now</button><button onClick={clearSynced} className="btn-soft btn-sm">Clear synced</button></div></div>
         {!queue.length && <p className="text-sm muted">No visits saved yet. Visits saved offline sync automatically when you are back online.</p>}
         <ul className="space-y-2">{queue.map((d) => <li key={d.clientId} className="rounded-lg border border-slate-200 p-2 text-sm"><div className="flex justify-between gap-2"><b className="truncate">{d.projectLabel}</b><span className={`chip ${d.status === "synced" ? "bg-emerald-100 text-emerald-800" : d.status === "error" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"}`}>{d.status}</span></div><div className="text-xs muted">{new Date(d.visitedAt).toLocaleString()} · {d.physicalProgress ?? "–"}% · {d.photos.length} photo(s) · {d.lat ? "GPS ✓" : "no GPS"}</div>{d.error && <div className="text-xs text-red-700">{d.error}</div>}</li>)}</ul>
       </div>

@@ -11,6 +11,7 @@ import SourceNote from "@/components/SourceNote";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { breadcrumbs } from "@/lib/drill";
 import { inScope } from "@/lib/rbac";
+import { Banknote, HardHat, ListChecks, Receipt, Wallet } from "lucide-react";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -26,16 +27,16 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const f = { fy: l.fiscalYearId, ...(l.sectorId ? { sector: l.sectorId } : {}), mda: l.mdaId, ...(l.programmeId ? { programme: l.programmeId } : {}) };
   return (
     <div>
-      <PageHeader crumbs={<Breadcrumbs crumbs={[...breadcrumbs(f, ctx, `${s.profile.name} budget`), { label: l.code, filters: f }]} base="/explore/budget.revised" />}
+      <PageHeader icon={Wallet} crumbs={<Breadcrumbs crumbs={[...breadcrumbs(f, ctx, `${s.profile.name} budget`), { label: l.code, filters: f }]} base="/explore/budget.revised" />}
         title={`${l.code} · ${l.description}`} subtitle={<span className="inline-flex flex-wrap items-center gap-2"><LifecycleBadge l={l.lifecycle} /> {lk.byId.get(l.mdaId)?.name} · {l.econClassId ? lk.byId.get(l.econClassId)?.name : ""} · {l.areaId ? lk.byId.get(l.areaId)?.name : "Statewide"}</span>} />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-5">
         {[["Appropriation", money(p.appropriation)], ["Working budget", money(p.budget)], ["Released", `${money(p.released)} (${pct(p.releaseRate)})`], ["Spent", money(p.spent)], ["Performance", pct(p.performance, 1)]].map(([a, b]) => <div key={a} className="card p-3"><div className="label">{a}</div><div className="text-lg font-bold num">{b}</div></div>)}
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card title="Releases (source records)"><table className="tbl"><thead><tr><th>Date</th><th>Quarter</th><th>Reference</th><th className="r">Amount</th></tr></thead><tbody>{rels.sort((a, b) => a.date.localeCompare(b.date)).map((r) => <tr key={r.id}><td>{fmtDate(r.date)}</td><td>Q{r.quarter}</td><td>{r.reference}</td><td className="r">{money(r.amount)}</td></tr>)}</tbody><tfoot><tr><td colSpan={3}>Total</td><td className="r">{money(p.released)}</td></tr></tfoot></table></Card>
-        <Card title="Expenditure (source records)"><table className="tbl"><thead><tr><th>Date</th><th>Quarter</th><th>Reference</th><th className="r">Amount</th></tr></thead><tbody>{exps.sort((a, b) => a.date.localeCompare(b.date)).map((r) => <tr key={r.id}><td>{fmtDate(r.date)}</td><td>Q{r.quarter}</td><td>{r.reference}{r.projectId ? <> · <Link href={`/projects/${r.projectId}`}>project</Link></> : null}</td><td className="r">{money(r.amount)}</td></tr>)}</tbody><tfoot><tr><td colSpan={3}>Total</td><td className="r">{money(p.spent)}</td></tr></tfoot></table></Card>
-        {projs.length > 0 && <Card title="Projects funded from this line"><ul className="text-sm">{projs.map((x) => <li key={x.id}><Link href={`/projects/${x.id}`}>{x.code} · {x.title}</Link></li>)}</ul></Card>}
-        <Card title="Lifecycle & source"><LifecycleActions type="budget_line" id={l.id} item={{ lifecycle: l.lifecycle, prevLifecycle: l.prevLifecycle, mdaId: l.mdaId }} /><div className="mt-3"><SourceNote fileId={l.sourceFileId} sourceRef={l.sourceRef} /></div></Card>
+        <Card icon={Banknote} tone="green" title="Releases (source records)"><table className="tbl"><thead><tr><th>Date</th><th>Quarter</th><th>Reference</th><th className="r">Amount</th></tr></thead><tbody>{rels.sort((a, b) => a.date.localeCompare(b.date)).map((r) => <tr key={r.id}><td>{fmtDate(r.date)}</td><td>Q{r.quarter}</td><td>{r.reference}</td><td className="r">{money(r.amount)}</td></tr>)}</tbody><tfoot><tr><td colSpan={3}>Total</td><td className="r">{money(p.released)}</td></tr></tfoot></table></Card>
+        <Card icon={Receipt} tone="accent" title="Expenditure (source records)"><table className="tbl"><thead><tr><th>Date</th><th>Quarter</th><th>Reference</th><th className="r">Amount</th></tr></thead><tbody>{exps.sort((a, b) => a.date.localeCompare(b.date)).map((r) => <tr key={r.id}><td>{fmtDate(r.date)}</td><td>Q{r.quarter}</td><td>{r.reference}{r.projectId ? <> · <Link href={`/projects/${r.projectId}`}>project</Link></> : null}</td><td className="r">{money(r.amount)}</td></tr>)}</tbody><tfoot><tr><td colSpan={3}>Total</td><td className="r">{money(p.spent)}</td></tr></tfoot></table></Card>
+        {projs.length > 0 && <Card icon={HardHat} tone="brand" title="Projects funded from this line"><ul className="text-sm">{projs.map((x) => <li key={x.id}><Link href={`/projects/${x.id}`}>{x.code} · {x.title}</Link></li>)}</ul></Card>}
+        <Card icon={ListChecks} tone="slate" title="Lifecycle & source"><LifecycleActions type="budget_line" id={l.id} item={{ lifecycle: l.lifecycle, prevLifecycle: l.prevLifecycle, mdaId: l.mdaId }} /><div className="mt-3"><SourceNote fileId={l.sourceFileId} sourceRef={l.sourceRef} /></div></Card>
       </div>
     </div>
   );

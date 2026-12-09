@@ -10,7 +10,7 @@ import { fmtDate, fmtDateTime, pct } from "@/lib/format";
 import { can, canOn, inScope } from "@/lib/rbac";
 import type { VisitCheckPayload } from "@/lib/ai/features";
 import { Card, PageHeader, Progress, RagBadge, StatusChip, Notice, Kpi } from "@/components/ui";
-import { CalendarDays, Coins, Gauge, Receipt, PenLine, HardHat } from "lucide-react";
+import { CalendarDays, Coins, Gauge, Receipt, PenLine, HardHat, Camera, History, ListChecks, MapPin, MessageSquareText, Milestone } from "lucide-react";
 import { projectPhotos, stageTimeline } from "@/lib/media-access";
 import { listStories } from "@/lib/stories";
 import { PageSummary, ProjectImagery, StoryRow } from "@/components/v2/blocks";
@@ -53,7 +53,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const [photos, stories] = await Promise.all([projectPhotos(p.id, false), listStories({ publicOnly: false, projectId: p.id, limit: 3, actor: v!.actor })]);
   return (
     <div>
-      <PageHeader crumbs={<Breadcrumbs crumbs={[...breadcrumbs(f, ctx, "All projects"), { label: p.code, filters: f }]} base="/explore/projects.count" />}
+      <PageHeader icon={HardHat} crumbs={<Breadcrumbs crumbs={[...breadcrumbs(f, ctx, "All projects"), { label: p.code, filters: f }]} base="/explore/projects.count" />}
         title={`${p.code} · ${p.title}`}
         subtitle={<span className="inline-flex flex-wrap items-center gap-2"><RagBadge rag={rag} /><StatusChip>{p.status}</StatusChip><Link href={`/dashboard/mda/${p.mdaId}`}>{lk.byId.get(p.mdaId)?.name}</Link>{area && <>· <Link href={`/dashboard/area/${area.path.split("/").filter(Boolean)[0]}`}>{ctx.areaChain(area.id).map((x) => x.name.replace(/ \(.*\)$/, "")).join(" › ")}</Link></>}</span>}
         actions={can(v?.actor, "visit.create") ? <Link href={`/field?project=${p.id}`} className="btn-primary btn-sm">New site visit</Link> : undefined} />
@@ -74,7 +74,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
-          <Card title="Site visits" id="visits">
+          <Card icon={Camera} tone="sky" title="Site visits" id="visits">
             {!visits.length && <p className="text-sm muted">No visits yet.</p>}
             <div className="space-y-4">
               {visits.map(({ v: vis, officer, photos }) => {
@@ -124,12 +124,12 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               })}
             </div>
           </Card>
-          <Card title="Milestones" id="milestones">
+          <Card icon={Milestone} tone="amber" title="Milestones" id="milestones">
             <table className="tbl"><thead><tr><th>Milestone</th><th className="r">Weight</th><th>Due</th><th className="w-40">Progress</th>{canEdit && <th></th>}</tr></thead>
               <tbody>{ms.map((m) => <tr key={m.id}><td>{m.title}<SourceNote fileId={m.sourceFileId} sourceRef={m.sourceRef} /></td><td className="r">{m.weight}</td><td>{fmtDate(m.dueDate)}</td><td><Progress value={m.progress} /></td>
                 {canEdit && <td><form action={updateMilestone} className="flex gap-1"><input type="hidden" name="id" value={m.id} /><input name="progress" type="number" min={0} max={100} defaultValue={m.progress} className="input w-20 py-1 text-sm" /><input type="hidden" name="recompute" value="1" /><button className="btn-soft btn-sm">Save</button></form></td>}</tr>)}</tbody></table>
           </Card>
-          <Card title="Payments and certificates" id="payments">
+          <Card icon={Receipt} tone="accent" title="Payments and certificates" id="payments">
             <table className="tbl"><thead><tr><th>Certificate</th><th>Date</th><th>Status</th><th className="r">Amount</th></tr></thead>
               <tbody>{pays.map((x) => <tr key={x.id}><td>{x.certificateNo}<SourceNote fileId={x.sourceFileId} sourceRef={x.sourceRef} /></td><td>{fmtDate(x.date)}</td><td><StatusChip tone={x.status === "paid" ? "green" : "amber"}>{x.status}</StatusChip></td><td className="r">{money(x.amount)}</td></tr>)}</tbody>
               <tfoot><tr><td colSpan={3}>Paid (financial progress {pct(fin)})</td><td className="r">{money(paid)}</td></tr></tfoot></table>
@@ -137,10 +137,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           </Card>
         </div>
         <div className="space-y-4">
-          {p.lat != null && p.lng != null && <Card title="Location"><MapView height={240} bubbles={[]} center={{ lat: p.lat, lng: p.lng, zoom: 13 }} points={[{ id: p.id, lat: p.lat, lng: p.lng, title: p.title, sub: p.status, color: RAG_COLORS[rag], href: `/projects/${p.id}` }]} /></Card>}
-          <Card title="Lifecycle"><LifecycleActions type="project" id={p.id} item={{ lifecycle: p.lifecycle, prevLifecycle: p.prevLifecycle, mdaId: p.mdaId, areaPath: sc.path }} /><p className="mt-2 text-xs muted">Only published projects appear on the open-data portal.</p><div className="mt-2"><SourceNote fileId={p.sourceFileId} sourceRef={p.sourceRef} /></div></Card>
+          {p.lat != null && p.lng != null && <Card icon={MapPin} tone="green" title="Location"><MapView height={240} bubbles={[]} center={{ lat: p.lat, lng: p.lng, zoom: 13 }} points={[{ id: p.id, lat: p.lat, lng: p.lng, title: p.title, sub: p.status, color: RAG_COLORS[rag], href: `/projects/${p.id}` }]} /></Card>}
+          <Card icon={ListChecks} tone="slate" title="Lifecycle"><LifecycleActions type="project" id={p.id} item={{ lifecycle: p.lifecycle, prevLifecycle: p.prevLifecycle, mdaId: p.mdaId, areaPath: sc.path }} /><p className="mt-2 text-xs muted">Only published projects appear on the open-data portal.</p><div className="mt-2"><SourceNote fileId={p.sourceFileId} sourceRef={p.sourceRef} /></div></Card>
           {canEdit && (
-            <Card title="Edit contract">
+            <Card icon={PenLine} tone="violet" title="Edit contract">
               <form action={updateProject} className="space-y-2 text-sm"><input type="hidden" name="id" value={p.id} />
                 <div><label className="label">Status</label><select name="status" defaultValue={p.status} className="input py-1">{["planned", "ongoing", "completed", "suspended", "abandoned"].map((x) => <option key={x}>{x}</option>)}</select></div>
                 <div><label className="label">Contractor</label><select name="contractorId" defaultValue={p.contractorId ?? ""} className="input py-1"><option value="">(none)</option>{contractors.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
@@ -150,8 +150,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               </form>
             </Card>
           )}
-          <Card title={`Citizen reports (${reports.length})`}>{reports.length ? <ul className="space-y-1 text-sm">{reports.map((r) => <li key={r.id}><Link href={`/feedback/${r.id}`}>{r.trackingCode}</Link> · {r.title} <StatusChip>{r.status}</StatusChip></li>)}</ul> : <p className="text-sm muted">None.</p>}</Card>
-          <Card title="Change history">{history.length ? <ul className="space-y-1 text-xs">{history.map((h) => <li key={h.a.id}>{fmtDateTime(h.a.at, s.profile.timezone)} · {h.who ?? "system"} · {h.a.action}</li>)}</ul> : <p className="text-xs muted">No changes recorded.</p>}<Link href={`/admin/audit?entity=${p.id}`} className="mt-2 block text-xs">Full audit trail →</Link></Card>
+          <Card icon={MessageSquareText} tone="violet" title={`Citizen reports (${reports.length})`}>{reports.length ? <ul className="space-y-1 text-sm">{reports.map((r) => <li key={r.id}><Link href={`/feedback/${r.id}`}>{r.trackingCode}</Link> · {r.title} <StatusChip>{r.status}</StatusChip></li>)}</ul> : <p className="text-sm muted">None.</p>}</Card>
+          <Card icon={History} tone="slate" title="Change history">{history.length ? <ul className="space-y-1 text-xs">{history.map((h) => <li key={h.a.id}>{fmtDateTime(h.a.at, s.profile.timezone)} · {h.who ?? "system"} · {h.a.action}</li>)}</ul> : <p className="text-xs muted">No changes recorded.</p>}<Link href={`/admin/audit?entity=${p.id}`} className="mt-2 block text-xs">Full audit trail →</Link></Card>
         </div>
       </div>
     </div>

@@ -7,6 +7,7 @@ import { inScope } from "@/lib/rbac";
 import { fmtDateTime } from "@/lib/format";
 import { Card, PageHeader, StatusChip } from "@/components/ui";
 import UploadForm from "@/components/ingest/UploadForm";
+import { FileStack, Files, Upload } from "lucide-react";
 
 export const metadata = { title: "Documents & imports" };
 export default async function Page() {
@@ -16,9 +17,9 @@ export default async function Page() {
     .filter((x) => inScope(v.actor, { mdaId: x.f.mdaId }));
   return (
     <div>
-      <PageHeader title="Documents & imports" subtitle="Upload source files. The worker extracts tables and text, proposes records, and everything waits here for a person to review." />
-      <Card title="Upload a source file" className="mb-4"><UploadForm /></Card>
-      <Card title="Source files" className="overflow-x-auto">
+      <PageHeader icon={FileStack} title="Documents & imports" subtitle="Upload source files. The worker extracts tables and text, proposes records, and everything waits here for a person to review." />
+      <Card icon={Upload} tone="sky" title="Upload a source file" className="mb-4"><UploadForm /></Card>
+      <Card icon={Files} tone="slate" title="Source files" className="overflow-x-auto">
         <table className="tbl">
           <thead><tr><th>File</th><th>Type</th><th>MDA</th><th>Visibility</th><th>Status</th><th className="r">To review</th><th className="r">Approved</th><th>Uploaded</th></tr></thead>
           <tbody>{files.map(({ f, pending, approved }) => (

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUp, Eye, EyeOff, Landmark, Trash2, Users } from "lucide-react";
+import { ArrowDown, ArrowUp, Eye, EyeOff, Landmark, Trash2, Users, UserPlus } from "lucide-react";
 import { one, type Sp } from "@/lib/page";
 import { requireViewer } from "@/lib/auth";
 import { getOffice, officePhoto, listLeaders, LEADER_GROUPS } from "@/lib/office";
@@ -83,7 +83,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
               ))}</ul>
             )}
           </Card>
-          <Card title="Add a person"><form action={saveLeaderAction} className="space-y-2 text-sm"><LeaderFields /><button className="btn-primary btn-sm">Add</button></form></Card>
+          <Card icon={UserPlus} tone="green" title="Add a person"><form action={saveLeaderAction} className="space-y-2 text-sm"><LeaderFields /><button className="btn-primary btn-sm">Add</button></form></Card>
         </div>
       </div>
     </div>

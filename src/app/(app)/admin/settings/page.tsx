@@ -6,7 +6,7 @@ import { setupProfile } from "@/app/actions/setup";
 import { saveRules } from "@/app/actions/admin";
 import { setHeroAction } from "@/app/actions/stories";
 import { getImagery, heroFor, publicPhotos } from "@/lib/imagery";
-import { ImageIcon } from "lucide-react";
+import { ImageIcon, Cog, Landmark, SlidersHorizontal } from "lucide-react";
 
 export const metadata = { title: "Settings" };
 export default async function Page({ searchParams }: { searchParams: Sp }) {
@@ -19,7 +19,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const [im, photos, heroes] = await Promise.all([getImagery(), publicPhotos(12), Promise.all((["home", "open_data", "stories"] as const).map((k) => heroFor(k)))]);
   return (
     <div>
-      <PageHeader title="Settings" subtitle="Everything that makes this deployment specific to one state lives here, not in the code." actions={<div className="flex gap-2"><Link href="/admin/geography" className="btn-soft btn-sm">Geography &amp; MDAs</Link><Link href="/admin/users" className="btn-soft btn-sm">Users</Link><Link href="/admin/ai" className="btn-soft btn-sm">AI</Link><Link href="/setup" className="btn-soft btn-sm">Setup wizard</Link></div>} />
+      <PageHeader icon={Cog} title="Settings" subtitle="Everything that makes this deployment specific to one state lives here, not in the code." actions={<div className="flex gap-2"><Link href="/admin/geography" className="btn-soft btn-sm">Geography &amp; MDAs</Link><Link href="/admin/users" className="btn-soft btn-sm">Users</Link><Link href="/admin/ai" className="btn-soft btn-sm">AI</Link><Link href="/setup" className="btn-soft btn-sm">Setup wizard</Link></div>} />
       {sp.msg && <div className="mb-3"><Notice tone="ok">{one(sp.msg)}</Notice></div>}
       {sp.err && <div className="mb-3"><Notice tone="error">{one(sp.err)}</Notice></div>}
       <Card className="mb-4" title="Hero images" icon={ImageIcon} tone="sky" sub="The big photos on the public home, open data and stories pages. Without a choice, the latest approved site-visit photo is used. Public copies have location data removed.">
@@ -38,11 +38,11 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
         </div>
       </Card>
       <div className="grid gap-4 xl:grid-cols-2">
-        <Card title="State profile and branding">
+        <Card icon={Landmark} title="State profile and branding">
           <form action={setupProfile} className="grid gap-3 text-sm md:grid-cols-2" encType="multipart/form-data">
             <input type="hidden" name="back" value="/admin/settings?msg=Profile%20saved" />
             {field("name", "State name", p.name)}{field("officialName", "Official name", p.officialName)}{field("shortName", "Short name", p.shortName)}{field("country", "Country", p.country)}
-            {field("executiveTitle", "Chief executive title", p.executiveTitle)}{field("meUnitName", "M&E office name", p.meUnitName)}
+            {field("executiveTitle", "Chief executive title", p.executiveTitle)}{field("meUnitName", "M&E office name", p.meUnitName)}{field("meUnitShort", "Short office label (header)", p.meUnitShort ?? "")}{field("meUnitCompact", "Extra-short office label (tight header)", p.meUnitCompact ?? "")}
             <div className="md:col-span-2">{field("tagline", "Portal tagline", p.tagline)}</div>
             {field("planTitle", "Development plan title", p.planTitle)}{field("contactEmail", "Public contact email", p.contactEmail, "email")}{field("contactPhone", "Public contact phone", p.contactPhone)}{field("timezone", "Time zone (IANA)", p.timezone)}
             {field("currencyCode", "Currency code", p.currency.code)}{field("currencySymbol", "Currency symbol", p.currency.symbol)}{field("currencyLocale", "Number locale", p.currency.locale)}{field("currencyName", "Currency name", p.currency.name ?? "")}
@@ -53,7 +53,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
             <div><button className="btn-primary btn-sm">Save profile</button></div>
           </form>
         </Card>
-        <Card title="Rules, categories and hierarchy">
+        <Card icon={SlidersHorizontal} tone="violet" title="Rules, categories and hierarchy">
           <form action={saveRules} className="grid gap-3 text-sm md:grid-cols-2">
             {field("ragGreenGap", "RAG green: progress gap ≤ (points)", String(r.ragGreenGap), "number")}{field("ragAmberGap", "RAG amber: gap ≤ (points)", String(r.ragAmberGap), "number")}
             {field("stalledDays", "Stalled after (days without progress)", String(r.stalledDays), "number")}{field("spendProgressGap", "Anomaly: spend% − progress% above", String(r.spendProgressGap), "number")}

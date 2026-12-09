@@ -8,6 +8,7 @@ import { pct, fmtDate } from "@/lib/format";
 import { toQuery } from "@/lib/drill";
 import { Card, PageHeader, Kpi } from "@/components/ui";
 import SourceNote from "@/components/SourceNote";
+import { Banknote, HardHat, Receipt, Wallet } from "lucide-react";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -26,7 +27,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const f = { fy: l.fiscalYearId, mda: l.mdaId };
   return (
     <div>
-      <PageHeader crumbs={<nav className="mb-2 text-sm"><Link href="/open-data">Open data</Link> › <Link href={`${ex}/budget.revised${toQuery({ fy: l.fiscalYearId })}`}>{row.fy.label}</Link> › <Link href={`${ex}/budget.revised${toQuery(f)}`}>{lk.byId.get(l.mdaId)?.name}</Link></nav>} title={`${l.code} · ${l.description}`}
+      <PageHeader icon={Wallet} crumbs={<nav className="mb-2 text-sm"><Link href="/open-data">Open data</Link> › <Link href={`${ex}/budget.revised${toQuery({ fy: l.fiscalYearId })}`}>{row.fy.label}</Link> › <Link href={`${ex}/budget.revised${toQuery(f)}`}>{lk.byId.get(l.mdaId)?.name}</Link></nav>} title={`${l.code} · ${l.description}`}
         subtitle={<>{l.programmeId ? lk.byId.get(l.programmeId)?.name : ""} · {l.econClassId ? lk.byId.get(l.econClassId)?.name : ""} · {l.areaId ? lk.byId.get(l.areaId)?.name : "statewide"}</>} />
       <div className="grid gap-3 sm:grid-cols-4">
         <Kpi label="Appropriation" value={money(l.appropriation)} href={`${ex}/budget.appropriation${toQuery(f)}`} />
@@ -35,10 +36,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <Kpi label="Spent" value={money(spent)} sub={`${pct(pf.performance)} performance`} href="#spending" />
       </div>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <Card title="Releases" id="releases"><table className="tbl"><thead><tr><th>Date</th><th>Quarter</th><th className="r">Amount</th></tr></thead><tbody>{rel.map((x) => <tr key={x.id}><td>{fmtDate(x.date, s.profile.timezone)}</td><td>Q{x.quarter}</td><td className="r">{money(x.amount)}</td></tr>)}<tr className="font-semibold"><td colSpan={2}>Total</td><td className="r">{money(released)}</td></tr></tbody></table></Card>
-        <Card title="Spending" id="spending"><table className="tbl"><thead><tr><th>Date</th><th>Description</th><th className="r">Amount</th></tr></thead><tbody>{exp.map((x) => <tr key={x.id}><td>{fmtDate(x.date, s.profile.timezone)}</td><td>{x.description}</td><td className="r">{money(x.amount)}</td></tr>)}<tr className="font-semibold"><td colSpan={2}>Total</td><td className="r">{money(spent)}</td></tr></tbody></table></Card>
+        <Card icon={Banknote} tone="green" title="Releases" id="releases"><table className="tbl"><thead><tr><th>Date</th><th>Quarter</th><th className="r">Amount</th></tr></thead><tbody>{rel.map((x) => <tr key={x.id}><td>{fmtDate(x.date, s.profile.timezone)}</td><td>Q{x.quarter}</td><td className="r">{money(x.amount)}</td></tr>)}<tr className="font-semibold"><td colSpan={2}>Total</td><td className="r">{money(released)}</td></tr></tbody></table></Card>
+        <Card icon={Receipt} tone="accent" title="Spending" id="spending"><table className="tbl"><thead><tr><th>Date</th><th>Description</th><th className="r">Amount</th></tr></thead><tbody>{exp.map((x) => <tr key={x.id}><td>{fmtDate(x.date, s.profile.timezone)}</td><td>{x.description}</td><td className="r">{money(x.amount)}</td></tr>)}<tr className="font-semibold"><td colSpan={2}>Total</td><td className="r">{money(spent)}</td></tr></tbody></table></Card>
       </div>
-      {projs.length > 0 && <Card className="mt-4" title="Projects funded from this line"><ul className="text-sm">{projs.map((p) => <li key={p.id}><Link href={`/open-data/projects/${p.id}`}>{p.code} · {p.title}</Link></li>)}</ul></Card>}
+      {projs.length > 0 && <Card icon={HardHat} tone="brand" className="mt-4" title="Projects funded from this line"><ul className="text-sm">{projs.map((p) => <li key={p.id}><Link href={`/open-data/projects/${p.id}`}>{p.code} · {p.title}</Link></li>)}</ul></Card>}
       <div className="mt-2"><SourceNote fileId={l.sourceFileId} sourceRef={l.sourceRef} publicView /></div>
     </div>
   );

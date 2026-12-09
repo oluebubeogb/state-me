@@ -3,7 +3,7 @@ import { Menu } from "lucide-react";
 import { getSettings } from "@/lib/settings";
 import { getViewer } from "@/lib/auth";
 import { can, roleLabel, type Permission } from "@/lib/rbac";
-import { appName } from "@/lib/profile";
+import { appName, brandUnitLabels } from "@/lib/profile";
 import { logout } from "@/app/actions/auth";
 import SearchTrigger from "./v2/SearchTrigger";
 import { StaffNavList, StaffTabBar } from "./StaffNav";
@@ -20,7 +20,7 @@ export default async function AppShell({ children }: { children: React.ReactNode
         <Link href="/dashboard" className="flex items-center gap-3 px-5 pb-6 pt-6 no-underline">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/logo" alt="" className="h-11 w-auto max-w-[60px] shrink-0 object-contain" />
-          <span className="min-w-0 leading-tight"><span className="serif block truncate text-[16px] font-semibold text-[var(--ink)]">{appName(s.profile)}</span><span className="block truncate text-[11.5px] muted2">{s.profile.meUnitName}</span></span>
+          <span className="min-w-0 leading-tight"><span className="serif block truncate text-[16px] font-semibold text-[var(--ink)]">{appName(s.profile)}</span><span className="block truncate text-[11.5px] muted2">{brandUnitLabels(s.profile).short}</span></span>
         </Link>
         <div className="flex-1 px-3 pb-6">{navList}</div>
         {v && <form action={logout} className="m-3 rounded-2xl tone-slate p-3 text-[12.5px]"><div className="font-semibold text-[var(--ink)]">{v.user.displayName}</div><div className="flex items-center justify-between gap-2">{roleLabel(v.user.role, s.areaLevels[0]?.label)}<button className="font-semibold text-[var(--brand)]">Sign out</button></div></form>}

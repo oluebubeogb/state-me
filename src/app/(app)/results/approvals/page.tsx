@@ -7,6 +7,7 @@ import { num, fmtDateTime } from "@/lib/format";
 import { Card, PageHeader, Empty, Notice } from "@/components/ui";
 import { approveActualAction, verifyActualAction } from "@/app/actions/results";
 import { requireViewer } from "@/lib/auth";
+import { Camera, ClipboardCheck, Inbox, Library, Target } from "lucide-react";
 
 export const metadata = { title: "Approvals" };
 export default async function Page({ searchParams }: { searchParams: Sp }) {
@@ -24,25 +25,25 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const myActs = acts.filter((x) => inScope(v.actor, { mdaId: x.ind.mdaId }));
   return (
     <div>
-      <PageHeader title="Approvals" subtitle="Everything waiting for a human decision. Nobody approves their own work." />
+      <PageHeader icon={ClipboardCheck} title="Approvals" subtitle="Everything waiting for a human decision. Nobody approves their own work." />
       {sp.err && <div className="mb-3"><Notice tone="error">{one(sp.err)}</Notice></div>}
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card title={`Indicator values (${myActs.length})`}>
+        <Card icon={Target} title={`Indicator values (${myActs.length})`}>
           {!myActs.length ? <Empty>Nothing waiting.</Empty> : <table className="tbl"><tbody>{myActs.map(({ a, ind }) => (
             <tr key={a.id}><td><Link href={`/results/indicators/${ind.id}#values`}>{ind.code}</Link> {a.period} {Object.values(a.dimension).join("/")}</td><td className="r">{num(a.value, 1)} {ind.unit}</td><td className="text-xs">{a.verifiedAt ? "verified" : "submitted"}</td>
               <td>{!a.verifiedAt && canReview(v.actor, "verify", { submittedBy: a.submittedBy, mdaId: ind.mdaId }) && <form action={verifyActualAction}><input type="hidden" name="id" value={a.id} /><button className="btn-primary btn-sm">Verify</button></form>}
                 {a.verifiedAt && canReview(v.actor, "approve", { submittedBy: a.submittedBy, verifiedBy: a.verifiedBy, mdaId: ind.mdaId }) && <form action={approveActualAction}><input type="hidden" name="id" value={a.id} /><button className="btn-primary btn-sm">Approve</button></form>}</td></tr>
           ))}</tbody></table>}
         </Card>
-        <Card title={`Site visits to verify (${visible.length})`}>
+        <Card icon={Camera} tone="sky" title={`Site visits to verify (${visible.length})`}>
           {!visible.length ? <Empty>Nothing waiting.</Empty> : <table className="tbl"><tbody>{visible.slice(0, 30).map(({ vi, p }) => (
             <tr key={vi.id}><td><Link href={`/projects/${p.id}#visit-${vi.id}`}>{p.code}</Link> <span className="muted">{p.title}</span></td><td className="r">{vi.physicalProgress ?? "–"}%</td><td className="text-xs">{fmtDateTime(vi.visitedAt, s.profile.timezone)}</td></tr>
           ))}</tbody></table>}
         </Card>
-        <Card title={`Content in review (${content.length})`}>
+        <Card icon={Library} tone="amber" title={`Content in review (${content.length})`}>
           {!content.length ? <Empty>Nothing waiting.</Empty> : <ul className="text-sm">{content.map((c) => <li key={c.id}><Link href={`/content/${c.id}`}>{c.title}</Link> <span className="muted">({c.kind.replace(/_/g, " ")}{c.mdaId ? ` · ${lk.byId.get(c.mdaId)?.name}` : ""})</span></li>)}</ul>}
         </Card>
-        <Card title="Other queues">
+        <Card icon={Inbox} tone="slate" title="Other queues">
           <ul className="space-y-1 text-sm">
             <li><Link href="/ingest">Document ingestion review queue</Link>: {pendingIngest.length} proposed records from {new Set(pendingIngest.map((x) => x.sf)).size} file(s)</li>
             <li><Link href="/reports">Narrative drafts</Link>: {narr.length}</li>

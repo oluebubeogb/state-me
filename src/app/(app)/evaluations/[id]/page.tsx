@@ -9,6 +9,7 @@ import LifecycleActions from "@/components/LifecycleActions";
 import SourceNote from "@/components/SourceNote";
 import EvaluationForm from "@/components/EvaluationForm";
 import { saveRecommendation } from "@/app/actions/results";
+import { ClipboardList, FlaskConical, ListChecks, PenLine, Search } from "lucide-react";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -21,13 +22,13 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const mdaSel = (d?: string | null) => <select name="mdaId" defaultValue={d ?? ""} className="input py-1"><option value="">–</option>{lk.mdas.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}</select>;
   return (
     <div>
-      <PageHeader crumbs={<nav className="mb-2 text-sm"><Link href="/evaluations">Evaluations</Link></nav>} title={e.title} subtitle={<>{e.kind} evaluation · {e.mdaId ? lk.byId.get(e.mdaId)?.name : "cross-government"} · {e.plannedStart} → {e.plannedEnd} · <StatusChip tone="blue">{e.stage}</StatusChip> <LifecycleBadge l={e.lifecycle} /></>} actions={<LifecycleActions type="evaluation" id={e.id} item={{ lifecycle: e.lifecycle, prevLifecycle: e.prevLifecycle, mdaId: e.mdaId }} back={`/evaluations/${e.id}`} />} />
+      <PageHeader icon={FlaskConical} crumbs={<nav className="mb-2 text-sm"><Link href="/evaluations">Evaluations</Link></nav>} title={e.title} subtitle={<>{e.kind} evaluation · {e.mdaId ? lk.byId.get(e.mdaId)?.name : "cross-government"} · {e.plannedStart} → {e.plannedEnd} · <StatusChip tone="blue">{e.stage}</StatusChip> <LifecycleBadge l={e.lifecycle} /></>} actions={<LifecycleActions type="evaluation" id={e.id} item={{ lifecycle: e.lifecycle, prevLifecycle: e.prevLifecycle, mdaId: e.mdaId }} back={`/evaluations/${e.id}`} />} />
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card title="Terms of reference"><p className="whitespace-pre-wrap text-sm">{e.tor || "Not written yet."}</p><SourceNote fileId={e.sourceFileId} /></Card>
-        <Card title="Findings"><p className="whitespace-pre-wrap text-sm">{e.findings || "No findings yet."}</p>
+        <Card icon={ClipboardList} tone="sky" title="Terms of reference"><p className="whitespace-pre-wrap text-sm">{e.tor || "Not written yet."}</p><SourceNote fileId={e.sourceFileId} /></Card>
+        <Card icon={Search} tone="amber" title="Findings"><p className="whitespace-pre-wrap text-sm">{e.findings || "No findings yet."}</p>
           {findings.length > 0 && <ul className="mt-2 text-sm">{findings.map((f) => <li key={f.id}><Link href={`/content/${f.id}`}>{f.title}</Link> <LifecycleBadge l={f.lifecycle} /></li>)}</ul>}</Card>
       </div>
-      <Card className="mt-4" title="Recommendations and management response" id="recs">
+      <Card icon={ListChecks} tone="green" className="mt-4" title="Recommendations and management response" id="recs">
         <table className="tbl">
           <thead><tr><th>Recommendation</th><th>Responsible</th><th>Response</th><th>Agreed action</th><th>Due</th><th>Status</th></tr></thead>
           <tbody>{recs.map((r) => edit ? (
@@ -47,7 +48,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </table>
         {edit && <form action={saveRecommendation} className="mt-3 flex gap-2 text-sm"><input type="hidden" name="evaluationId" value={e.id} /><input name="text" required placeholder="New recommendation" className="input py-1" />{mdaSel()}<button className="btn-primary btn-sm">Add</button></form>}
       </Card>
-      {edit && <Card className="mt-4" title="Edit evaluation"><EvaluationForm e={e} lk={lk} /></Card>}
+      {edit && <Card icon={PenLine} tone="violet" className="mt-4" title="Edit evaluation"><EvaluationForm e={e} lk={lk} /></Card>}
     </div>
   );
 }

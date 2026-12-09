@@ -8,7 +8,7 @@ import { num, pct, fmtDateTime } from "@/lib/format";
 import { can, canReview } from "@/lib/rbac";
 import { Card, PageHeader, StatusChip, Notice } from "@/components/ui";
 import { PageSummary } from "@/components/v2/blocks";
-import { Target } from "lucide-react";
+import { Target, ListChecks, PenLine } from "lucide-react";
 import { Lines } from "@/components/charts";
 import LifecycleActions from "@/components/LifecycleActions";
 import SourceNote from "@/components/SourceNote";
@@ -36,7 +36,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       {sp.msg && <div className="mb-3"><Notice tone="ok">{one(sp.msg)}</Notice></div>}
       {ind.published && <div className="mb-5"><PageSummary page="indicator" id={ind.id} publicOnly={false} actor={v?.actor} back={`/results/indicators/${ind.id}`} /></div>}
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card className="lg:col-span-2" title="Target and approved values">
+        <Card icon={Target} className="lg:col-span-2" title="Target and approved values">
           <Lines periods={periods} format={(n) => num(n, 1)} series={[
             { name: "Target", color: "var(--accent)", dashed: true, values: periods.map((p) => targets.find((t) => t.period === p)?.value ?? null) },
             { name: "Actual (approved)", color: "var(--brand)", values: periods.map((p) => head(p)?.value ?? null), hrefs: periods.map((p) => `#p-${p}`) },
@@ -45,7 +45,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             <tbody>{periods.map((p) => { const t = targets.find((x) => x.period === p)?.value ?? null; const a = head(p)?.value ?? null; const st = indicatorStatus(ind, t, a); return <tr key={p}><td><a href={`#p-${p}`}>{p}</a></td><td className="r">{num(t, 1)}</td><td className="r"><a className="drill" href={`#p-${p}`}>{a == null ? "–" : num(a, 1)}</a></td><td className="r">{pct(st.achievement)}</td><td><StatusChip tone={st.status === "on_track" ? "green" : st.status === "at_risk" ? "amber" : st.status === "off_track" ? "red" : "slate"}>{st.status.replace("_", " ")}</StatusChip></td></tr>; })}</tbody></table>
         </Card>
         {can(v?.actor, "actual.submit") && (
-          <Card title="Report a value">
+          <Card icon={PenLine} tone="violet" title="Report a value">
             <form action={addActualAction} className="space-y-2 text-sm" encType="multipart/form-data">
               <input type="hidden" name="indicatorId" value={ind.id} />
               <div className="grid grid-cols-2 gap-2"><div><label className="label">Period</label><input name="period" required className="input py-1" defaultValue={lk.fys.find((y) => y.isCurrent)?.label} /></div><div><label className="label">Value</label><input name="value" type="number" step="any" required className="input py-1" /></div></div>
@@ -58,7 +58,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           </Card>
         )}
       </div>
-      <Card className="mt-4 overflow-x-auto" title="All reported values (verification workflow)" id="values">
+      <Card icon={ListChecks} tone="slate" className="mt-4 overflow-x-auto" title="All reported values (verification workflow)" id="values">
         <table className="tbl">
           <thead><tr><th>Period</th><th>Disaggregation</th><th className="r">Value</th><th>Area</th><th>Submitted</th><th>Verified</th><th>Approved</th><th>Evidence</th><th>Lifecycle</th></tr></thead>
           <tbody>{live.map((a) => (

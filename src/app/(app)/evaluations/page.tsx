@@ -4,6 +4,7 @@ import { db, schema } from "@/db";
 import { pageCtx } from "@/lib/page";
 import { can } from "@/lib/rbac";
 import { Card, PageHeader, LifecycleBadge, StatusChip } from "@/components/ui";
+import { FlaskConical } from "lucide-react";
 
 export const metadata = { title: "Evaluations" };
 export default async function Page() {
@@ -12,7 +13,7 @@ export default async function Page() {
   const recs = await db.select().from(schema.recommendations);
   return (
     <div>
-      <PageHeader title="Evaluations" subtitle="Evaluation plan, terms of reference, findings, recommendations and management response tracking." actions={can(v?.actor, "evaluation.edit") && <Link href="/evaluations/new" className="btn-primary btn-sm">New evaluation</Link>} />
+      <PageHeader icon={FlaskConical} title="Evaluations" subtitle="Evaluation plan, terms of reference, findings, recommendations and management response tracking." actions={can(v?.actor, "evaluation.edit") && <Link href="/evaluations/new" className="btn-primary btn-sm">New evaluation</Link>} />
       <Card>
         <table className="tbl">
           <thead><tr><th>Evaluation</th><th>Type</th><th>MDA</th><th>Stage</th><th>Planned</th><th className="r">Recommendations</th><th className="r">Responded</th><th className="r">Done</th><th>Status</th></tr></thead>

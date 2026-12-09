@@ -20,7 +20,7 @@ const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/);
 export const StateConfigSchema = z.object({
   profile: z.object({
     name: z.string().min(1), shortName: z.string().optional(), officialName: z.string().optional(), country: z.string().optional(),
-    tagline: z.string().optional(), executiveTitle: z.string().optional(), meUnitName: z.string().optional(),
+    tagline: z.string().optional(), executiveTitle: z.string().optional(), meUnitName: z.string().optional(), meUnitShort: z.string().optional(), meUnitCompact: z.string().optional(),
     contactEmail: z.string().optional(), contactPhone: z.string().optional(),
     primaryColor: hex.optional(), accentColor: hex.optional(), logo: z.string().optional(),
     currency: z.object({ code: z.string(), symbol: z.string(), locale: z.string().default("en"), name: z.string().optional() }),
@@ -60,7 +60,7 @@ export async function applyProfile(cfg: StateConfig, opts: ApplyOptions = {}) {
   await setSetting("profile", {
     ...BLANK_PROFILE,
     name: p.name, shortName: p.shortName ?? p.name, officialName: p.officialName ?? p.name, country: p.country ?? "",
-    tagline: p.tagline ?? "", executiveTitle: p.executiveTitle ?? BLANK_PROFILE.executiveTitle, meUnitName: p.meUnitName ?? BLANK_PROFILE.meUnitName,
+    tagline: p.tagline ?? "", executiveTitle: p.executiveTitle ?? BLANK_PROFILE.executiveTitle, meUnitName: p.meUnitName ?? BLANK_PROFILE.meUnitName, meUnitShort: p.meUnitShort ?? "", meUnitCompact: p.meUnitCompact ?? "",
     contactEmail: p.contactEmail ?? "", contactPhone: p.contactPhone ?? "",
     primaryColor: p.primaryColor ?? BLANK_PROFILE.primaryColor, accentColor: p.accentColor ?? BLANK_PROFILE.accentColor,
     logoKey, currency: p.currency, timezone: p.timezone ?? "UTC", mapCenter: p.mapCenter ?? BLANK_PROFILE.mapCenter,

@@ -5,6 +5,7 @@ import { pageCtx, one, type Sp } from "@/lib/page";
 import { mustCan } from "@/lib/auth";
 import { fmtDateTime } from "@/lib/format";
 import { Card, PageHeader } from "@/components/ui";
+import { ScrollText } from "lucide-react";
 
 export const metadata = { title: "Audit trail" };
 export default async function Page({ searchParams }: { searchParams: Sp }) {
@@ -23,7 +24,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const qs = (p: number) => `/admin/audit?${new URLSearchParams({ ...(entity && { entity }), ...(id && { id }), ...(action && { action }), page: String(p) })}`;
   return (
     <div>
-      <PageHeader title="Audit trail" subtitle={`${n} entries${Number(cost) ? ` · AI cost logged: $${Number(cost).toFixed(4)}` : ""}`} />
+      <PageHeader icon={ScrollText} title="Audit trail" subtitle={`${n} entries${Number(cost) ? ` · AI cost logged: $${Number(cost).toFixed(4)}` : ""}`} />
       <form className="mb-3 flex flex-wrap gap-2 text-sm"><input name="entity" defaultValue={entity} placeholder="entity type (e.g. project, ai)" className="input w-48 py-1" /><input name="action" defaultValue={action} placeholder="action prefix (e.g. lifecycle)" className="input w-48 py-1" /><input name="id" defaultValue={id} placeholder="record id" className="input w-72 py-1" /><button className="btn-soft btn-sm">Filter</button><Link href="/admin/audit">clear</Link></form>
       <Card className="overflow-x-auto">
         <table className="tbl"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Record</th><th className="r">AI cost</th><th>Details</th></tr></thead>

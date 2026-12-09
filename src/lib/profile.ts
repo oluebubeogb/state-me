@@ -13,6 +13,10 @@ export interface StateProfile {
   tagline: string;
   executiveTitle: string;
   meUnitName: string;
+  /** Short office label for the header brand block, e.g. "SA, Monitoring & Evaluation". Empty = derived. */
+  meUnitShort?: string;
+  /** Extra-short office label for tight spaces, e.g. "SA, M&E". Empty = derived. */
+  meUnitCompact?: string;
   contactEmail: string;
   contactPhone: string;
   primaryColor: string;
@@ -108,3 +112,14 @@ export const levelLabel = (levels: AreaLevel[], level: number, plural = false) =
   const l = levels[level] ?? levels[levels.length - 1] ?? DEFAULT_LEVELS[0];
   return plural ? l.plural : l.label;
 };
+
+const ABIA_OFFICE = /special adviser to the governor on monitoring and evaluation/i;
+
+/** Header brand-block labels: configured short/extra-short labels, with a code-level fallback so existing deployments need no reseed. */
+export function brandUnitLabels(p: Pick<StateProfile, "meUnitName" | "meUnitShort" | "meUnitCompact">) {
+  const full = (p.meUnitName || "").trim();
+  const abia = ABIA_OFFICE.test(full);
+  const short = (p.meUnitShort || "").trim() || (abia ? "SA, Monitoring & Evaluation" : full);
+  const compact = (p.meUnitCompact || "").trim() || (abia ? "SA, M&E" : short);
+  return { short, compact };
+}

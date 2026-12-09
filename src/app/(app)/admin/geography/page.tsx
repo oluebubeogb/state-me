@@ -4,6 +4,7 @@ import { pageCtx, one, type Sp } from "@/lib/page";
 import { mustCan } from "@/lib/auth";
 import { Card, PageHeader, Notice } from "@/components/ui";
 import { importGeo, saveFiscalYear, saveMda } from "@/app/actions/admin";
+import { Building2, CalendarDays, FileUp, Globe, MapPin } from "lucide-react";
 
 export const metadata = { title: "Geography and MDAs" };
 export default async function Page({ searchParams }: { searchParams: Sp }) {
@@ -13,10 +14,10 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const counts = await db.select({ level: schema.areas.level, n: sql<number>`count(*)::int` }).from(schema.areas).groupBy(schema.areas.level);
   return (
     <div>
-      <PageHeader title="Geography, MDAs and fiscal years" subtitle="Import lists from CSV at any time; rows are matched by code, so re-importing updates names." />
+      <PageHeader icon={Globe} title="Geography, MDAs and fiscal years" subtitle="Import lists from CSV at any time; rows are matched by code, so re-importing updates names." />
       {sp.msg && <div className="mb-3"><Notice tone="ok">{one(sp.msg)}</Notice></div>}
       <div className="grid gap-4 xl:grid-cols-2">
-        <Card title="Admin areas">
+        <Card icon={MapPin} tone="green" title="Admin areas">
           <ul className="mb-3 text-sm">{s.areaLevels.map((l, i) => <li key={l.key}>{l.plural}: <b>{counts.find((c) => c.level === i)?.n ?? 0}</b></li>)}</ul>
           <form action={importGeo} className="space-y-2 text-sm" encType="multipart/form-data">
             <input type="hidden" name="kind" value="areas" />
@@ -25,7 +26,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
             <button className="btn-primary btn-sm">Import areas</button>
           </form>
         </Card>
-        <Card title="Sectors and MDAs (CSV)">
+        <Card icon={FileUp} tone="sky" title="Sectors and MDAs (CSV)">
           {(["sectors", "mdas"] as const).map((k) => (
             <form key={k} action={importGeo} className="mb-3 space-y-2 text-sm" encType="multipart/form-data">
               <input type="hidden" name="kind" value={k} />
@@ -34,7 +35,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
             </form>
           ))}
         </Card>
-        <Card title={`MDAs (${lk.mdas.length})`} className="xl:col-span-2 overflow-x-auto">
+        <Card icon={Building2} tone="sky" title={`MDAs (${lk.mdas.length})`} className="xl:col-span-2 overflow-x-auto">
           <table className="tbl"><thead><tr><th>Code</th><th>Name</th><th>Short</th><th>Kind</th><th>Sector</th><th /></tr></thead>
             <tbody>
               {lk.mdas.map((m) => (
@@ -43,7 +44,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
               <tr><td colSpan={6}><form action={saveMda} className="grid grid-cols-[6rem_3fr_1fr_1fr_2fr_auto] gap-2 text-sm"><input name="code" placeholder="Code" className="input py-1" /><input name="name" placeholder="New MDA name" className="input py-1" /><input name="shortName" placeholder="Short" className="input py-1" /><input name="kind" defaultValue="ministry" className="input py-1" /><select name="sectorId" className="input py-1"><option value="">–</option>{lk.sectors.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select><button className="btn-primary btn-sm">Add</button></form></td></tr>
             </tbody></table>
         </Card>
-        <Card title="Fiscal years">
+        <Card icon={CalendarDays} tone="amber" title="Fiscal years">
           <table className="tbl mb-3"><thead><tr><th>Label</th><th>Start</th><th>End</th><th>Current</th><th>Public</th></tr></thead><tbody>{lk.fys.map((y) => <tr key={y.id}><td>{y.label}</td><td>{y.startDate}</td><td>{y.endDate}</td><td>{y.isCurrent ? "✓" : ""}</td><td>{y.published ? "✓" : ""}</td></tr>)}</tbody></table>
           <form action={saveFiscalYear} className="grid grid-cols-2 gap-2 text-sm">
             <div><label className="label">Label</label><input name="label" required className="input py-1" /></div><div className="flex items-end gap-3"><label><input type="checkbox" name="current" /> Current</label><label><input type="checkbox" name="published" /> Published</label></div>

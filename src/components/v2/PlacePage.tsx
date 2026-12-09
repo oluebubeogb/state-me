@@ -1,6 +1,6 @@
 /** Public MDA / place page: photo hero, approved summary, stories, project cards with photos, then the drill-down dashboard. */
 import Link from "next/link";
-import { ArrowRight, Building2, HardHat, MapPin } from "lucide-react";
+import { ArrowRight, Building2, Coins, HardHat, MapPin } from "lucide-react";
 import { pageCtx } from "@/lib/page";
 import { projectRows } from "@/lib/explore";
 import { projectRag } from "@/lib/budget-math";
@@ -43,7 +43,7 @@ export default async function PlacePage({ kind, id, title, eyebrow, sub, about }
             </div>
           </section>
         )}
-        <section><SectionHead title="Money and results" /><Dashboard f={f} base="/open-data/explore" publicMode /></section>
+        <section><SectionHead icon={Coins} tone="accent" title="Money and results" /><Dashboard f={f} base="/open-data/explore" publicMode /></section>
       </div>
     </>
   );

@@ -10,6 +10,7 @@ import { periodLong } from "@/lib/me-reports";
 import { Card, PageHeader, Notice, LifecycleBadge } from "@/components/ui";
 import LifecycleActions from "@/components/LifecycleActions";
 import MeReportForm from "@/components/MeReportForm";
+import { FileStack, FileText, History } from "lucide-react";
 
 export default async function Page({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Sp }) {
   const { id } = await params;
@@ -22,15 +23,15 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const editable = can(v.actor, "content.edit") && (r.lifecycle === "draft" || r.lifecycle === "in_review");
   return (
     <div>
-      <PageHeader crumbs={<nav className="mb-2 text-sm"><Link href="/publications">M&amp;E reports</Link></nav>} title={r.title} subtitle={<>{periodLong(r, s.profile.fiscalYearStartMonth)} · <LifecycleBadge l={r.lifecycle} /> {r.lifecycle === "published" && <>· <Link href={`/me-reports/${r.slug}`}>public page</Link></>} · <a href={`/api/me-reports/${r.slug}/pdf`}>PDF</a></>}
+      <PageHeader icon={FileStack} crumbs={<nav className="mb-2 text-sm"><Link href="/publications">M&amp;E reports</Link></nav>} title={r.title} subtitle={<>{periodLong(r, s.profile.fiscalYearStartMonth)} · <LifecycleBadge l={r.lifecycle} /> {r.lifecycle === "published" && <>· <Link href={`/me-reports/${r.slug}`}>public page</Link></>} · <a href={`/api/me-reports/${r.slug}/pdf`}>PDF</a></>}
         actions={<LifecycleActions type="me_report" id={r.id} item={{ lifecycle: r.lifecycle, prevLifecycle: r.prevLifecycle, mdaId: r.mdaId }} back={`/publications/${r.id}`} />} />
       {sp.err && <div className="mb-3"><Notice tone="error">{one(sp.err)}</Notice></div>}
       {sp.msg && <div className="mb-3"><Notice tone="ok">{one(sp.msg)}</Notice></div>}
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card className="lg:col-span-2" title={editable ? "Edit" : "Report"}>
+        <Card icon={FileText} className="lg:col-span-2" title={editable ? "Edit" : "Report"}>
           {editable ? <MeReportForm r={r} lk={lk} lockMda={v.actor.role === "mda_officer" ? v.actor.mdaId : null} /> : <><p className="font-medium">{r.summary}</p><div className="mt-3 whitespace-pre-wrap text-sm">{r.body}</div><p className="mt-3 text-xs muted">Unpublish to edit.</p></>}
         </Card>
-        <Card title="History"><ol className="space-y-1 text-xs">{hist.map((h) => <li key={h.id}><b>{h.action}</b> · {fmtDateTime(h.at, s.profile.timezone)}</li>)}</ol></Card>
+        <Card icon={History} tone="slate" title="History"><ol className="space-y-1 text-xs">{hist.map((h) => <li key={h.id}><b>{h.action}</b> · {fmtDateTime(h.at, s.profile.timezone)}</li>)}</ol></Card>
       </div>
     </div>
   );

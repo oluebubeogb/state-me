@@ -6,13 +6,13 @@ export { IconChip, type Tone };
 import type { Rag } from "@/lib/budget-math";
 import { LIFECYCLE_LABEL, type Lifecycle } from "@/lib/lifecycle";
 
-export function PageHeader({ title, subtitle, actions, crumbs, icon, tone = "brand" }: { title: string; subtitle?: React.ReactNode; actions?: React.ReactNode; crumbs?: React.ReactNode; eyebrow?: React.ReactNode; icon?: LucideIcon; tone?: Tone }) {
+export function PageHeader({ title, subtitle, actions, crumbs, icon, tone = "brand" }: { title: string; subtitle?: React.ReactNode; actions?: React.ReactNode; crumbs?: React.ReactNode; eyebrow?: React.ReactNode; icon: LucideIcon; tone?: Tone }) {
   return (
     <div className="mb-6 md:mb-8">
       {crumbs}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          {icon && <span className="shrink-0"><IconChip icon={icon} tone={tone} size={44} /></span>}
+          <span className="shrink-0"><IconChip icon={icon} tone={tone} size={44} /></span>
           <div className="min-w-0">
             <h1 className="text-[var(--ink)]">{title}</h1>
             {subtitle && <div className="mt-1.5 text-[14.5px] muted2">{subtitle}</div>}
@@ -24,13 +24,17 @@ export function PageHeader({ title, subtitle, actions, crumbs, icon, tone = "bra
   );
 }
 
-export function Card({ title, children, className = "", actions, id, icon, tone = "brand", sub }: { title?: React.ReactNode; children: React.ReactNode; className?: string; actions?: React.ReactNode; id?: string; icon?: LucideIcon; tone?: Tone; sub?: React.ReactNode }) {
+type CardBase = { children: React.ReactNode; className?: string; actions?: React.ReactNode; id?: string; tone?: Tone; sub?: React.ReactNode };
+/** A card with a title must carry a tinted icon chip, so every section header looks the same. */
+type CardProps = CardBase & ({ title: React.ReactNode; icon: LucideIcon } | { title?: undefined; icon?: LucideIcon });
+
+export function Card({ title, children, className = "", actions, id, icon, tone = "brand", sub }: CardProps) {
   return (
     <section id={id} className={`card p-5 md:p-6 ${className}`}>
       {(title || actions) && (
         <div className="mb-4 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            {icon && <IconChip icon={icon} tone={tone} size={34} />}
+            {icon && title && <IconChip icon={icon} tone={tone} size={34} />}
             <div className="min-w-0"><h2 className="text-[16px] font-semibold text-[var(--ink)]">{title}</h2>{sub && <p className="text-[13px] muted2">{sub}</p>}</div>
           </div>
           {actions}

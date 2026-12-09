@@ -4,6 +4,7 @@ import { requireViewer } from "@/lib/auth";
 import { pageCtx } from "@/lib/page";
 import { createProject } from "@/app/actions/projects";
 import { Card, PageHeader } from "@/components/ui";
+import { HardHat } from "lucide-react";
 
 export const metadata = { title: "New project" };
 export default async function Page() {
@@ -13,7 +14,7 @@ export default async function Page() {
   const indent = (lvl: number) => "\u00a0\u00a0".repeat(lvl);
   return (
     <div>
-      <PageHeader title="New project" subtitle="Saved as a draft. Submit it for review and the M&E directorate publishes it." />
+      <PageHeader icon={HardHat} title="New project" subtitle="Saved as a draft. Submit it for review and the M&E directorate publishes it." />
       <Card>
         <form action={createProject} className="grid gap-3 md:grid-cols-2">
           <div><label className="label">Code *</label><input name="code" required className="input" /></div>

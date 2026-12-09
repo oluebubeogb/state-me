@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { and, desc, eq } from "drizzle-orm";
-import { BookOpen, ExternalLink } from "lucide-react";
+import { BookOpen, ExternalLink, Eye, FileText, History, Images } from "lucide-react";
 import { db, schema } from "@/db";
 import { requireViewer } from "@/lib/auth";
 import { getStory } from "@/lib/stories";
@@ -36,15 +36,15 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_420px]">
         <StoryEditor story={st} />
         <div className="space-y-4">
-          <Card title="Preview">
+          <Card icon={Eye} tone="sky" title="Preview">
             {hero && <div className="mb-4 aspect-[16/10] overflow-hidden rounded-2xl bg-[var(--brand-mist)]"><img src={hero.url} alt="" className="img-cover" /></div>}
             <div className="serif text-[18px] font-semibold leading-tight">{st.title}</div>
             {st.dek && <p className="mt-2 ink2">{st.dek}</p>}
             <div className="mt-4 text-[15px]"><RichBody text={st.body} publicOnly={false} actor={v.actor} /></div>
           </Card>
-          {st.sources.length > 0 && <Card title="Drafted from"><ul className="space-y-1 text-sm">{st.sources.map((x, i) => <li key={i}>{x.type === "project" ? <Link href={`/projects/${x.id}`}>{x.label}</Link> : x.type === "citizen_report" ? <Link href={`/feedback/${x.id}`}>{x.label}</Link> : x.type === "source_file" ? <Link href={`/ingest/${x.id}`}>{x.label}</Link> : x.label}</li>)}</ul></Card>}
-          {d.gallery.length > 0 && <Card title={`Photos (${d.gallery.length})`}><div className="grid grid-cols-3 gap-2">{d.gallery.map((g) => <a key={g.id} href={g.url} target="_blank" rel="noreferrer" className="block aspect-square overflow-hidden rounded-xl"><img src={g.thumb} alt={g.caption} className="img-cover" /></a>)}</div></Card>}
-          <Card title="History"><ul className="space-y-1 text-xs">{history.map((h) => <li key={h.a.id}>{fmtDateTime(h.a.at, s.profile.timezone)} · {h.who ?? "system"} · {h.a.action}</li>)}</ul></Card>
+          {st.sources.length > 0 && <Card icon={FileText} tone="slate" title="Drafted from"><ul className="space-y-1 text-sm">{st.sources.map((x, i) => <li key={i}>{x.type === "project" ? <Link href={`/projects/${x.id}`}>{x.label}</Link> : x.type === "citizen_report" ? <Link href={`/feedback/${x.id}`}>{x.label}</Link> : x.type === "source_file" ? <Link href={`/ingest/${x.id}`}>{x.label}</Link> : x.label}</li>)}</ul></Card>}
+          {d.gallery.length > 0 && <Card icon={Images} tone="sky" title={`Photos (${d.gallery.length})`}><div className="grid grid-cols-3 gap-2">{d.gallery.map((g) => <a key={g.id} href={g.url} target="_blank" rel="noreferrer" className="block aspect-square overflow-hidden rounded-xl"><img src={g.thumb} alt={g.caption} className="img-cover" /></a>)}</div></Card>}
+          <Card icon={History} tone="slate" title="History"><ul className="space-y-1 text-xs">{history.map((h) => <li key={h.a.id}>{fmtDateTime(h.a.at, s.profile.timezone)} · {h.who ?? "system"} · {h.a.action}</li>)}</ul></Card>
         </div>
       </div>
     </div>

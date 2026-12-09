@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, CalendarDays, CalendarRange, Download, FileText, BookOpenCheck } from "lucide-react";
+import { ArrowRight, CalendarDays, CalendarRange, Download, FileText, BookOpenCheck, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { SectionHead } from "./ui";
 import { IconChip, type Tone } from "./ui";
 import { initials, type Leader } from "@/lib/office";
 import { PERIOD_LABEL, periodLabel, type MeReport, type PeriodType } from "@/lib/me-reports";
@@ -21,10 +22,7 @@ export function LeadershipStrip({ leaders, title = "Leadership", eyebrow = "Who 
   if (!leaders.length) return null;
   return (
     <div>
-      <div className="mb-5 flex items-end justify-between gap-3">
-        <div className="serif text-[18px] font-semibold">{title}</div>
-        <Link href={href} className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] no-underline md:flex">About the office<ArrowRight size={16} /></Link>
-      </div>
+      <SectionHead icon={Users} tone="violet" title={title} action={<Link href={href} className="hidden items-center gap-1 text-[14px] font-medium text-[var(--brand)] no-underline md:flex">About the office<ArrowRight size={16} /></Link>} />
       <div className="snap md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0">
         {leaders.map((l) => (
           <div key={l.id} className="panel flex w-[72vw] flex-none items-center gap-4 p-4 sm:w-[300px] md:w-auto">

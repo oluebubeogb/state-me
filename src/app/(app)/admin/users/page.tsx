@@ -6,6 +6,7 @@ import { ROLES, roleLabel } from "@/lib/rbac";
 import { fmtDateTime } from "@/lib/format";
 import { Card, PageHeader, Notice } from "@/components/ui";
 import { saveUser } from "@/app/actions/admin";
+import { UserPlus, Users } from "lucide-react";
 
 export const metadata = { title: "Users" };
 export default async function Page({ searchParams }: { searchParams: Sp }) {
@@ -24,7 +25,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   );
   return (
     <div>
-      <PageHeader title="Users and roles" subtitle={`Roles: super admin, M&E directorate, MDA officer (scoped to one MDA), field officer, ${top} officer (scoped to an area), viewer.`} />
+      <PageHeader icon={Users} title="Users and roles" subtitle={`Roles: super admin, M&E directorate, MDA officer (scoped to one MDA), field officer, ${top} officer (scoped to an area), viewer.`} />
       {sp.msg && <div className="mb-3"><Notice tone="ok">{one(sp.msg)}</Notice></div>}
       <Card className="overflow-x-auto">
         <table className="tbl"><thead><tr><th>User</th><th>Name / email</th><th>Role · MDA · area</th><th>New password</th><th>Active</th><th>Last login</th><th /></tr></thead>
@@ -44,7 +45,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
           </tbody>
         </table>
       </Card>
-      <Card className="mt-4" title="Add user">
+      <Card icon={UserPlus} tone="green" className="mt-4" title="Add user">
         <form action={saveUser} className="grid gap-2 text-sm md:grid-cols-4">
           <input name="username" placeholder="username" required className="input py-1" /><input name="displayName" placeholder="Full name" className="input py-1" /><input name="email" placeholder="Email" className="input py-1" /><input name="password" type="password" placeholder="Password (10+ characters)" autoComplete="new-password" required className="input py-1" />
           {sel()}<button className="btn-primary btn-sm">Create user</button>

@@ -7,6 +7,7 @@ import { fmtDate } from "@/lib/format";
 import { requireViewer } from "@/lib/auth";
 import { Card, PageHeader, StatusChip, Empty } from "@/components/ui";
 import { anomalyDecision, rescanAnomalies } from "@/app/actions/ai";
+import { TriangleAlert } from "lucide-react";
 
 export const metadata = { title: "Anomaly flags" };
 const RULE: Record<string, string> = { spend_vs_progress: "Spend ahead of progress", payment_above_progress: "Payments above progress", stalled: "Stalled", overdue: "Overdue" };
@@ -21,7 +22,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const decide = can(v.actor, "visit.verify");
   return (
     <div>
-      <PageHeader title="Anomaly flags" subtitle={`Automatic checks: spending or payments ahead of physical progress (gap over ${s.rules.spendProgressGap} points), projects stalled for more than ${s.rules.stalledDays} days, and overdue projects. Flags are prompts for a human check, not findings.`} actions={decide && <form action={rescanAnomalies}><button className="btn-soft btn-sm">Re-scan now</button></form>} />
+      <PageHeader icon={TriangleAlert} tone="amber" title="Anomaly flags" subtitle={`Automatic checks: spending or payments ahead of physical progress (gap over ${s.rules.spendProgressGap} points), projects stalled for more than ${s.rules.stalledDays} days, and overdue projects. Flags are prompts for a human check, not findings.`} actions={decide && <form action={rescanAnomalies}><button className="btn-soft btn-sm">Re-scan now</button></form>} />
       <div className="mb-3 flex flex-wrap gap-2 text-sm">{["open", "confirmed", "dismissed"].map((st) => <Link key={st} href={`/anomalies?status=${st}`} className={st === status ? "font-bold" : ""}>{st} ({mine.filter((x) => x.a.status === st).length})</Link>)}
         <span className="muted">|</span>{Object.entries(RULE).map(([k, l]) => <Link key={k} href={`/anomalies?status=${status}&rule=${k}`}>{l} ({mine.filter((x) => x.a.status === status && x.a.rule === k).length})</Link>)}</div>
       <Card>

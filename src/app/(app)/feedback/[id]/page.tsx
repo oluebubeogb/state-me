@@ -11,6 +11,7 @@ import type { TriagePayload } from "@/lib/ai/features";
 import { Card, PageHeader, StatusChip, Notice, Timeline } from "@/components/ui";
 import MapView from "@/components/MapView";
 import { acceptSuggestion, retriage, statusAction, triageAction } from "@/app/actions/feedback";
+import { ClipboardCheck, History, MapPin, MessageSquareText, ScrollText, Sparkles } from "lucide-react";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -34,11 +35,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const areaName = r.areaId ? lk.byId.get(r.areaId)?.name : null;
   return (
     <div>
-      <PageHeader crumbs={<nav className="mb-2 text-sm"><Link href="/feedback">Citizen feedback</Link></nav>} title={r.title}
+      <PageHeader icon={MessageSquareText} tone="violet" crumbs={<nav className="mb-2 text-sm"><Link href="/feedback">Citizen feedback</Link></nav>} title={r.title}
         subtitle={<><span className="font-mono">{r.trackingCode}</span> · {r.category} · {areaName ?? "no location"} · received {fmtDateTime(r.createdAt, s.profile.timezone)} · <StatusChip tone="blue">{r.status.replace("_", " ")}</StatusChip> · moderation: {r.moderation} {r.urgency === "high" && <StatusChip tone="red">urgent</StatusChip>}</>} />
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
-          <Card title="Report">
+          <Card icon={MessageSquareText} tone="violet" title="Report">
             <p className="whitespace-pre-wrap text-sm">{r.description}</p>
             {r.descriptionEn && <div className="mt-2 rounded bg-slate-50 p-2 text-sm"><b>English ({r.language}):</b> {r.descriptionEn}</div>}
             {proj[0] && <p className="mt-2 text-sm">About project: <Link href={`/projects/${proj[0].id}`}>{proj[0].code} · {proj[0].title}</Link></p>}
@@ -46,8 +47,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             {photos.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{photos.map((m) => <a key={m.id} href={`/api/media/${m.key}`}><img src={`/api/media/${m.thumbKey ?? m.key}`} alt="" className="h-28 rounded object-cover" /></a>)}</div>}
             <div className="mt-3 text-sm muted">Reporter: {r.reporterName || "anonymous"}{triage && (r.phone || r.email) ? ` · ${[r.phone, r.email].filter(Boolean).join(" · ")}` : ""} · follow-up {r.wantsFollowUp ? "requested" : "not requested"}</div>
           </Card>
-          {r.lat != null && r.lng != null && <Card title="Location"><MapView height={240} bubbles={[]} center={{ lat: r.lat, lng: r.lng, zoom: 14 }} points={[{ id: r.id, lat: r.lat, lng: r.lng, title: r.title, sub: r.category, color: "#ef4444", href: `/feedback/${r.id}` }]} /></Card>}
-          <Card title="Updates">
+          {r.lat != null && r.lng != null && <Card icon={MapPin} tone="green" title="Location"><MapView height={240} bubbles={[]} center={{ lat: r.lat, lng: r.lng, zoom: 14 }} points={[{ id: r.id, lat: r.lat, lng: r.lng, title: r.title, sub: r.category, color: "#ef4444", href: `/feedback/${r.id}` }]} /></Card>}
+          <Card icon={History} tone="slate" title="Updates">
             <Timeline items={updates.map((u) => ({ key: u.id, tone: u.isPublic ? "brand" : "slate", when: `${fmtDateTime(u.createdAt, s.profile.timezone)} · ${u.status ?? ""} · ${u.isPublic ? "public" : "internal"}`, body: u.note }))} />
             {respond && (
               <form action={statusAction} className="mt-3 grid gap-2 text-sm sm:grid-cols-[1fr_3fr]">
@@ -61,7 +62,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           </Card>
         </div>
         <div className="space-y-4">
-          <Card title="Triage suggestion" actions={triage && <form action={retriage}><input type="hidden" name="id" value={r.id} /><button className="btn-soft btn-sm">Re-run</button></form>}>
+          <Card icon={Sparkles} tone="violet" title="Triage suggestion" actions={triage && <form action={retriage}><input type="hidden" name="id" value={r.id} /><button className="btn-soft btn-sm">Re-run</button></form>}>
             {!p ? <p className="text-sm muted">No suggestion yet.</p> : (
               <div className="space-y-1 text-sm">
                 <div className="text-xs muted">Prepared by {sg.source === "ai" ? "AI model + rules" : "rules (no AI key set)"} · {sg.status}</div>
@@ -78,7 +79,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             )}
           </Card>
           {triage && (
-            <Card title="Triage and moderation">
+            <Card icon={ClipboardCheck} title="Triage and moderation">
               <form action={triageAction} className="space-y-2 text-sm">
                 <input type="hidden" name="id" value={r.id} />
                 <div><label className="label">Category</label><select name="category" defaultValue={r.category} className="input py-1">{s.citizenCategories.map((c) => <option key={c}>{c}</option>)}</select></div>
@@ -90,7 +91,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               </form>
             </Card>
           )}
-          <Card title="History"><Link href={`/admin/audit?entity=citizen_report&id=${r.id}`} className="text-sm">Audit trail</Link></Card>
+          <Card icon={ScrollText} tone="slate" title="History"><Link href={`/admin/audit?entity=citizen_report&id=${r.id}`} className="text-sm">Audit trail</Link></Card>
         </div>
       </div>
     </div>

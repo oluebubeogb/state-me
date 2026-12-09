@@ -9,6 +9,7 @@ import { fmtDateTime } from "@/lib/format";
 import { requireViewer } from "@/lib/auth";
 import { Card, PageHeader, Notice, Empty } from "@/components/ui";
 import LifecycleActions from "@/components/LifecycleActions";
+import { Library } from "lucide-react";
 
 export const metadata = { title: "Content" };
 interface Row { type: ContentType; id: string; title: string; kind: string; lifecycle: Lifecycle; prevLifecycle: Lifecycle | null; mdaId: string | null; href: string; at: Date | null; generated: boolean }
@@ -39,7 +40,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const q = (st: string, ty: string) => `/content?state=${st}${ty ? `&type=${ty}` : ""}`;
   return (
     <div>
-      <PageHeader title="Content and lifecycle" subtitle="One workflow for everything: draft → in review → published → archived, plus trash with restore and permanent delete. Generated items always start as drafts." actions={can(v.actor, "content.edit") && <Link href="/content/new" className="btn-primary btn-sm">New content</Link>} />
+      <PageHeader icon={Library} title="Content and lifecycle" subtitle="One workflow for everything: draft → in review → published → archived, plus trash with restore and permanent delete. Generated items always start as drafts." actions={can(v.actor, "content.edit") && <Link href="/content/new" className="btn-primary btn-sm">New content</Link>} />
       {sp.err && <div className="mb-3"><Notice tone="error">{one(sp.err)}</Notice></div>}
       {sp.msg && <div className="mb-3"><Notice tone="ok">{one(sp.msg)}</Notice></div>}
       <div className="mb-2 flex flex-wrap gap-1">{LIFECYCLES.map((l) => <Link key={l} href={q(l, type)} className={`chip ${l === state ? "bg-brand text-white" : "bg-slate-100 text-slate-700"} no-underline`}>{LIFECYCLE_LABEL[l]} ({rows.filter((r) => r.lifecycle === l && (!type || r.type === type)).length})</Link>)}</div>

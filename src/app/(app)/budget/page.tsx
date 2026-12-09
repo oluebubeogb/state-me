@@ -10,6 +10,7 @@ import { explore } from "@/lib/explore";
 import { expectedByQuarter, fiscalQuarter, quarterlySeries } from "@/lib/budget-math";
 import { pct } from "@/lib/format";
 import { can } from "@/lib/rbac";
+import { ChartColumn, ChartLine, Wallet } from "lucide-react";
 
 export const metadata = { title: "Budget performance" };
 const BYS: [By, string][] = [["mda", "MDA"], ["sector", "Sector"], ["programme", "Programme"], ["econ", "Economic class"], ["area", "Area"], ["record", "Budget lines"]];
@@ -31,7 +32,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   const levelName = s.areaLevels[0]?.label ?? "Area";
   return (
     <div>
-      <PageHeader title="Budget performance" crumbs={<Breadcrumbs crumbs={breadcrumbs(f, ctx, `${s.profile.name} budget`)} base="/budget" />}
+      <PageHeader icon={Wallet} title="Budget performance" crumbs={<Breadcrumbs crumbs={breadcrumbs(f, ctx, `${s.profile.name} budget`)} base="/budget" />}
         subtitle="Appropriation, working budget (revised where approved), releases and expenditure. Performance = spent ÷ working budget."
         actions={can(v?.actor, "budget.edit") ? <Link href="/budget/import" className="btn-primary btn-sm">Import CSV / Excel</Link> : undefined} />
       <FilterBar f={f} action="/budget" show={["fy", "sector", "mda", "area"]} />
@@ -57,10 +58,10 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
         </table>
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card title="Quarterly releases and spending">
+        <Card icon={ChartColumn} tone="accent" title="Quarterly releases and spending">
           <Columns format={money} series={[{ name: "Released", color: "var(--brand)" }, { name: "Spent", color: "var(--accent)" }]} groups={[1, 2, 3, 4].map((q) => ({ label: `Q${q}`, values: [{ value: rq.quarterly[q - 1], href: E("budget.released", { ...f, quarter: String(q) }) }, { value: sq.quarterly[q - 1], href: E("budget.spent", { ...f, quarter: String(q) }) }] }))} />
         </Card>
-        <Card title="Cumulative against straight-line pace" className="overflow-x-auto">
+        <Card icon={ChartLine} tone="sky" title="Cumulative against straight-line pace" className="overflow-x-auto">
           <table className="tbl">
             <thead><tr><th>Quarter</th><th className="r">Released (cum.)</th><th className="r">Spent (cum.)</th><th className="r">Spent % of budget</th><th className="r">Pace</th></tr></thead>
             <tbody>{[1, 2, 3, 4].map((q) => { const perfQ = t.total.budget ? (sq.cumulative[q - 1] / t.total.budget) * 100 : 0; return (
